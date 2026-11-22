@@ -753,7 +753,8 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
     </div>
     <div style="font-family:'Jua',sans-serif;color:#d8b4fe;font-size:.95rem;text-align:center;margin-bottom:10px">⚖️ "등식의 평형(Balance)"</div>
 
-    <div class="hb" id="hb-eqapp" data-hb-key="toroHeart_eqapp">
+    <div style="display:flex;gap:10px;align-items:stretch;margin-bottom:16px">
+    <div class="hb" id="hb-eqapp" data-hb-key="toroHeart_eqapp" style="flex:1;min-width:0;margin-bottom:0">
     <div class="hb-heart" aria-hidden="true"><span class="hh">❤️</span><span class="sp s1">✨</span><span class="sp s2">✨</span><span class="sp s3">✨</span><span class="sp s4">✨</span></div>
     <div class="hb-head"><div class="hb-title">방정식 활용,<br>이렇게 접근해요</div><svg class="hb-scale" viewBox="0 0 220 135" role="img" aria-label="양쪽이 같아서 수평을 이루는 저울">
         <rect x="78" y="122" width="64" height="7" rx="3.5" fill="#6d5aa8"/>
@@ -820,25 +821,23 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
     <div class="hb-msg" id="hb-msg"></div>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
-      <div style="background:linear-gradient(155deg,rgba(134,239,172,.08),rgba(134,239,172,.03));border:1px solid rgba(134,239,172,.25);border-radius:12px;padding:4px 8px;text-align:center">
-        <div style="font-size:1rem">🔍</div>
-        <div style="font-family:'Jua',sans-serif;color:#86efac;font-size:.7rem;margin:2px 0">발견형</div>
-        <div style="font-size:.6rem;color:#aaa;line-height:1.1">시소·저울 · 현실 연결</div>
-      </div>
-      <div style="background:linear-gradient(155deg,rgba(125,211,252,.08),rgba(125,211,252,.03));border:1px solid rgba(125,211,252,.25);border-radius:12px;padding:4px 8px;text-align:center">
-        <div style="font-size:1rem">📊</div>
-        <div style="font-family:'Jua',sans-serif;color:#7dd3fc;font-size:.7rem;margin:2px 0">시각화형</div>
-        <div style="font-size:.6rem;color:#aaa;line-height:1.1">막대 모델 · x = 빈 칸</div>
-      </div>
-      <div style="background:linear-gradient(155deg,rgba(253,230,138,.08),rgba(253,230,138,.03));border:1px solid rgba(253,230,138,.25);border-radius:12px;padding:4px 8px;text-align:center">
-        <div style="font-size:1rem">💡</div>
-        <div style="font-family:'Jua',sans-serif;color:#fde68a;font-size:.7rem;margin:2px 0">논리형</div>
-        <div style="font-size:.6rem;color:#aaa;line-height:1.1">하브루타 · 변수의 본질</div>
-      </div>
+    <button type="button" onclick="showScreen('eq-cards-list')" style="flex:0 0 84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 6px;font-family:'Jua',sans-serif;font-size:.95rem;line-height:1.4;color:#e9d5ff;background:linear-gradient(155deg,rgba(168,85,247,.3),rgba(168,85,247,.12));border:2px solid rgba(168,85,247,.45);border-radius:16px;cursor:pointer;word-break:keep-all"><span style="font-size:1.8rem">🧩</span><span>문제 풀기와<br>원리 이해</span><span style="font-size:1.2rem">→</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     일차방정식 카드 목록
+══════════════════════════════════ -->
+<div id="eq-cards-list" class="screen">
+  <div style="width:100%;max-width:620px">
+    <div class="nav-bar" style="max-width:620px">
+      <button class="nav-back" onclick="goBack()">← 일차방정식</button>
+      <h2 style="flex:1;font-family:'Jua',sans-serif;font-size:.95rem;text-align:center;color:#d8b4fe">🧩 문제 풀기와 원리 이해</h2>
+      <div style="width:60px"></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
-      <div class="topic-card" onclick="startCards('eq-basic-walk','equation-hub')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(125,211,252,.4);background:linear-gradient(155deg,rgba(125,211,252,.18),rgba(125,211,252,.06))">
+      <div class="topic-card" onclick="startCards('eq-basic-walk','eq-cards-list')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(125,211,252,.4);background:linear-gradient(155deg,rgba(125,211,252,.18),rgba(125,211,252,.06))">
         <div class="ico" style="font-size:2.2rem">🕵️</div>
         <div class="name" style="color:#7dd3fc;font-size:.85rem;margin-top:6px;text-align:center">단계 풀이 10</div>
         <div class="desc" style="font-size:.6rem;color:#94a3b8;text-align:center;margin-top:3px">같은 두 양 · 미지수 찾기</div>
@@ -846,39 +845,39 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
       <div class="topic-card" onclick="showScreen('eq-meaning-list')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(134,239,172,.4);background:rgba(134,239,172,.1)">
         <div class="ico" style="font-size:2.2rem">💡</div>
         <div class="name" style="color:#86efac;font-size:.85rem;margin-top:6px;text-align:center">뜻 (만드는 중)</div>
-        <div class="desc" style="font-size:.6rem;color:#94a3b8;text-align:center;margin-top:3px">카드 3장</div>
+        <div class="desc" style="font-size:.6rem;color:#94a3b8;text-align:center;margin-top:3px">카드 4장</div>
       </div>
-      <div class="topic-card" onclick="startCards('eq-hard','equation-hub')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(248,113,113,.3);background:rgba(248,113,113,.1)">
+      <div class="topic-card" onclick="startCards('eq-hard','eq-cards-list')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(248,113,113,.3);background:rgba(248,113,113,.1)">
         <div class="ico" style="font-size:2.2rem">🔥</div>
         <div class="name" style="color:#f87171;font-size:.85rem;margin-top:6px;text-align:center">심화 문제 ★★</div>
         <div class="desc" style="font-size:.6rem;color:#94a3b8;text-align:center;margin-top:3px">상세 풀이 · "왜?"를 배우는 것</div>
       </div>
-      <div class="topic-card" onclick="startQuiz('equation','equation-hub')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(168,85,247,.4);background:linear-gradient(155deg,rgba(168,85,247,.3),rgba(168,85,247,.12))">
+      <div class="topic-card" onclick="startQuiz('equation','eq-cards-list')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(168,85,247,.4);background:linear-gradient(155deg,rgba(168,85,247,.3),rgba(168,85,247,.12))">
         <div class="ico" style="font-size:2.2rem">📊</div>
         <div class="name" style="color:#e9d5ff;font-size:.85rem;margin-top:6px;text-align:center">기본 퀴즈 ★★</div>
         <div class="desc" style="font-size:.6rem;color:#94a3b8;text-align:center;margin-top:3px">정답만 · "맞혔냐?" 확인</div>
       </div>
-      <div class="topic-card" onclick="startQuizHard('equation','equation-hub')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.15)">
+      <div class="topic-card" onclick="startQuizHard('equation','eq-cards-list')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.15)">
         <div class="ico" style="font-size:2.2rem">🎯</div>
         <div class="name" style="color:#d8b4fe;font-size:.85rem;margin-top:6px;text-align:center">심화 퀴즈 ★★★</div>
         <div class="desc" style="font-size:.6rem;color:#94a3b8;text-align:center;margin-top:3px">정답만 · "맞혔냐?" 확인</div>
       </div>
-      <div class="topic-card" onclick="startCards('eq-guide','equation-hub')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(134,239,172,.3);background:rgba(134,239,172,.1)">
+      <div class="topic-card" onclick="startCards('eq-guide','eq-cards-list')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(134,239,172,.3);background:rgba(134,239,172,.1)">
         <div class="ico" style="font-size:2.2rem">📖</div>
         <div class="name" style="color:#86efac;font-size:.85rem;margin-top:6px;text-align:center">3가지 관점 개념 가이드</div>
         <div class="desc" style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:3px">3장</div>
       </div>
-      <div class="topic-card" onclick="startCards('eq-havruta-lesson','equation-hub')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(253,230,138,.4);background:rgba(253,230,138,.1)">
+      <div class="topic-card" onclick="startCards('eq-havruta-lesson','eq-cards-list')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(253,230,138,.4);background:rgba(253,230,138,.1)">
         <div class="ico" style="font-size:2.2rem">📝</div>
         <div class="name" style="color:#fde68a;font-size:.85rem;margin-top:6px;text-align:center">하브루타 수업안</div>
         <div class="desc" style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:3px">8장</div>
       </div>
-      <div class="topic-card" onclick="startCards('eq-zero-div','equation-hub')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(253,230,138,.3);background:rgba(253,230,138,.08)">
+      <div class="topic-card" onclick="startCards('eq-zero-div','eq-cards-list')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(253,230,138,.3);background:rgba(253,230,138,.08)">
         <div class="ico" style="font-size:2.2rem">💡</div>
         <div class="name" style="color:#fde68a;font-size:.85rem;margin-top:6px;text-align:center">0으로 나누면 안 되는 이유</div>
         <div class="desc" style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:3px">4장</div>
       </div>
-      <div class="topic-card" onclick="startCards('eq-havruta-cards','equation-hub')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(253,230,138,.3);background:rgba(253,230,138,.1)">
+      <div class="topic-card" onclick="startCards('eq-havruta-cards','eq-cards-list')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(253,230,138,.3);background:rgba(253,230,138,.1)">
         <div class="ico" style="font-size:2.2rem">💬</div>
         <div class="name" style="color:#fde68a;font-size:.85rem;margin-top:6px;text-align:center">하브루타 토론관</div>
         <div class="desc" style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:3px">12편</div>
@@ -1862,6 +1861,10 @@ x = 3` },
 <details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 2</b> 그 상태에서 양쪽을 똑같이 반으로 줄이면 어떻게 될까요?</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)"><b style="color:#86efac">그대로 평형이에요.</b> 처음 저울(사과 3개 = 추 1개 + 사과 1개)로 돌아와요.</div></details>
 <details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 3</b> 한쪽만 2배로 늘리면 어떻게 될까요?</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)"><b style="color:#86efac">기울어요.</b> 2배로 늘린 쪽이 더 무거워져요.</div></details>
 <details style="margin:8px 0;background:rgba(134,239,172,.07);border:1px solid rgba(134,239,172,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#86efac">▸ </span><b style="color:#86efac">정리</b></summary><div style="margin-top:6px">양쪽에 같은 수를 곱하거나 나누어도 저울(=)은 그대로예요.<br>이게 바로 <b style="color:#fde68a">등식의 성질</b>이에요. 교재에 나오는 문자표현으로는 이렇게 써요.<div style="background:rgba(0,0,0,.25);border-radius:8px;padding:.6rem .8rem;margin:.5rem 0;text-align:center;line-height:2.2">a = b이면 a × c = b × c<br>a = b이면 <span class="frac"><span class="num">a</span><span class="den">c</span></span> = <span class="frac"><span class="num">b</span><span class="den">c</span></span> (c ≠ 0)</div><div style="font-size:.8rem;color:#cbd5e1;margin-top:4px"><b style="color:#fde68a">a, b</b>는 저울 양쪽의 같은 두 양(등식의 양변)이에요.<br><b style="color:#fde68a">c</b>는 양쪽에 똑같이 곱하거나 나누는 수예요.</div><br>단, 나누는 수는 0이 아니에요. (왜 0이 안 되는지는 "0으로 나누면" 카드에서)</div></details>
+</div>` },
+  { tag:'방정식이란 무엇인가?', tagColor:'#fde68a',
+    bg:'rgba(253,230,138,.07)', bd:'rgba(253,230,138,.3)',
+    fun:'eqmean', body:`<div id="eqm-root"></div>`, ans:null },
   { tag:'오늘 학교 오는 길에 방정식이 있었나요?', tagColor:'#86efac',
     bg:'rgba(134,239,172,.07)', bd:'rgba(134,239,172,.3)',
     body:`<div style="font-size:.85rem;color:#e2e8f0;line-height:1.85">
@@ -1892,10 +1895,6 @@ x = 3` },
 <span style="font-size:.8rem;color:#aaa">방정식의 출발은 교과서가 아니라 내 주변이에요.</span>
 </div>`,
     ans:null },
-</div>` },
-  { tag:'방정식이란 무엇인가?', tagColor:'#fde68a',
-    bg:'rgba(253,230,138,.07)', bd:'rgba(253,230,138,.3)',
-    fun:'eqmean', body:`<div id="eqm-root"></div>`, ans:null },
 ],
 'eq-guide': [
   { tag:'🔍 발견형 1/3 — 이미 쓰고 있었어', tagColor:'#86efac',
