@@ -947,6 +947,10 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
         <div style="background:#fff;border-radius:8px;padding:4px;width:100%"><svg viewBox="8 38 384 196" style="display:block;width:100%;height:auto" aria-hidden="true"><polygon points="150,226 250,226 236,206 164,206" fill="#64748b"/><rect x="196" y="60" width="8" height="150" fill="#94a3b8"/><rect x="52" y="54" width="296" height="8" rx="4" fill="#475569"/><circle cx="200" cy="58" r="9" fill="#334155"/><g stroke="#64748b" stroke-width="2" fill="none"><line x1="60" y1="62" x2="20" y2="150"/><line x1="60" y1="62" x2="100" y2="150"/><line x1="340" y1="62" x2="300" y2="150"/><line x1="340" y1="62" x2="380" y2="150"/></g><path d="M20 150 Q60 188 100 150 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><path d="M300 150 Q340 188 380 150 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><g fill="#ef4444" stroke="#991b1b" stroke-width="1.5"><circle cx="36" cy="139" r="11"/><circle cx="60" cy="139" r="11"/><circle cx="84" cy="139" r="11"/></g><g stroke="#166534" stroke-width="2" stroke-linecap="round"><line x1="36" y1="128" x2="38" y2="123"/><line x1="60" y1="128" x2="62" y2="123"/><line x1="84" y1="128" x2="86" y2="123"/></g><polygon points="308,150 332,150 327,128 313,128" fill="#475569" stroke="#1e293b" stroke-width="1.5"/><circle cx="320" cy="123" r="4.5" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="358" cy="139" r="11" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/><line x1="358" y1="128" x2="360" y2="123" stroke="#166534" stroke-width="2" stroke-linecap="round"/></svg></div>
         <div class="name" style="color:#fde68a;font-size:.85rem;margin-top:6px;text-align:center">등식의 성질이 도대체 뭘까요?</div>
       </div>
+      <div class="topic-card" onclick="eqmOpen(4)" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px;border:1px solid rgba(134,239,172,.4);background:rgba(134,239,172,.1)">
+        <div class="ico" style="font-size:2.2rem">🚌</div>
+        <div class="name" style="color:#86efac;font-size:.85rem;margin-top:6px;text-align:center">오늘 학교 오는 길에 방정식이 있었나요?</div>
+      </div>
     </div>
   </div>
 </div>
@@ -1858,6 +1862,36 @@ x = 3` },
 <details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 2</b> 그 상태에서 양쪽을 똑같이 반으로 줄이면 어떻게 될까요?</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)"><b style="color:#86efac">그대로 평형이에요.</b> 처음 저울(사과 3개 = 추 1개 + 사과 1개)로 돌아와요.</div></details>
 <details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 3</b> 한쪽만 2배로 늘리면 어떻게 될까요?</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)"><b style="color:#86efac">기울어요.</b> 2배로 늘린 쪽이 더 무거워져요.</div></details>
 <details style="margin:8px 0;background:rgba(134,239,172,.07);border:1px solid rgba(134,239,172,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#86efac">▸ </span><b style="color:#86efac">정리</b></summary><div style="margin-top:6px">양쪽에 같은 수를 곱하거나 나누어도 저울(=)은 그대로예요.<br>이게 바로 <b style="color:#fde68a">등식의 성질</b>이에요. 교재에 나오는 문자표현으로는 이렇게 써요.<div style="background:rgba(0,0,0,.25);border-radius:8px;padding:.6rem .8rem;margin:.5rem 0;text-align:center;line-height:2.2">a = b이면 a × c = b × c<br>a = b이면 <span class="frac"><span class="num">a</span><span class="den">c</span></span> = <span class="frac"><span class="num">b</span><span class="den">c</span></span> (c ≠ 0)</div><div style="font-size:.8rem;color:#cbd5e1;margin-top:4px"><b style="color:#fde68a">a, b</b>는 저울 양쪽의 같은 두 양(등식의 양변)이에요.<br><b style="color:#fde68a">c</b>는 양쪽에 똑같이 곱하거나 나누는 수예요.</div><br>단, 나누는 수는 0이 아니에요. (왜 0이 안 되는지는 "0으로 나누면" 카드에서)</div></details>
+  { tag:'오늘 학교 오는 길에 방정식이 있었나요?', tagColor:'#86efac',
+    bg:'rgba(134,239,172,.07)', bd:'rgba(134,239,172,.3)',
+    body:`<div style="font-size:.85rem;color:#e2e8f0;line-height:1.85">
+학생들이 찾아낸 것들:<br><br>
+<div style="background:rgba(0,0,0,.25);border-radius:8px;padding:.8rem 1rem;margin:.5rem 0;font-size:.83rem;line-height:2.3">
+🚌 <b style="color:#c4b5fd">①</b> 정류장까지 600m예요. 분속 100m로 뛰면 몇 분?<br>
+&nbsp;&nbsp;&nbsp;&nbsp;→ 100 × □ = 600
+<details style="margin:2px 0 8px;line-height:1.9"><summary style="cursor:pointer;list-style:none;display:inline-block;font-size:.78rem;color:#86efac;border:1px solid rgba(134,239,172,.4);border-radius:8px;padding:0 10px">▸ 풀이</summary><div style="margin-top:4px;padding:6px 10px;background:rgba(134,239,172,.07);border-radius:8px">
+100 × □ = 600<br>
+&nbsp;&nbsp;&nbsp;&nbsp;□ = <b style="color:#fde68a">6분</b></div></details>
+🚌 <b style="color:#c4b5fd">② (가)</b> 버스가 6분 후 출발해요. 분속 60m로 3분 걷다가 분속 100m로 3분 뛰었더니 딱 도착했어요. 정류장까지 거리는?<br>
+&nbsp;&nbsp;&nbsp;&nbsp;→ 60×3 + 100×3
+<details style="margin:2px 0 8px;line-height:1.9"><summary style="cursor:pointer;list-style:none;display:inline-block;font-size:.78rem;color:#86efac;border:1px solid rgba(134,239,172,.4);border-radius:8px;padding:0 10px">▸ 풀이</summary><div style="margin-top:4px;padding:6px 10px;background:rgba(134,239,172,.07);border-radius:8px">
+60×3 + 100×3 = 180 + 300 = <b style="color:#fde68a">480m</b><br>
+&nbsp;&nbsp;&nbsp;&nbsp;□가 없어서 방정식이 아니라 식의 값을 구한 거예요.</div></details>
+🚌 <b style="color:#c4b5fd">② (나)</b> 정류장까지 480m예요. 분속 60m로 3분 걷고, 나머지는 분속 100m로 뛰었더니 딱 도착했어요. 뛴 시간은 몇 분?<br>
+&nbsp;&nbsp;&nbsp;&nbsp;→ 60×3 + 100×□ = 480
+<details style="margin:2px 0 8px;line-height:1.9"><summary style="cursor:pointer;list-style:none;display:inline-block;font-size:.78rem;color:#86efac;border:1px solid rgba(134,239,172,.4);border-radius:8px;padding:0 10px">▸ 풀이</summary><div style="margin-top:4px;padding:6px 10px;background:rgba(134,239,172,.07);border-radius:8px">
+60×3 + 100×□ = 480<br>
+&nbsp;&nbsp;&nbsp;&nbsp;100×□ = 300 → □ = <b style="color:#fde68a">3분</b></div></details>
+👓 <b style="color:#c4b5fd">③</b> 반 32명 중 안경 쓴 학생이 안 쓴 학생보다 4명 적어요.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;→ □ + (□ + 4) = 32
+<details style="margin:2px 0 0;line-height:1.9"><summary style="cursor:pointer;list-style:none;display:inline-block;font-size:.78rem;color:#86efac;border:1px solid rgba(134,239,172,.4);border-radius:8px;padding:0 10px">▸ 풀이</summary><div style="margin-top:4px;padding:6px 10px;background:rgba(134,239,172,.07);border-radius:8px">
+□ + (□+4) = 32<br>
+&nbsp;&nbsp;&nbsp;&nbsp;2□ = 28 → □ = <b style="color:#fde68a">14명</b> (안경 쓴 학생), 18명 (안 쓴 학생)</div></details>
+</div>
+<b style="color:#fde68a">질문:</b> 각 □에 들어갈 수를 구해보세요.<br><br>
+<span style="font-size:.8rem;color:#aaa">방정식의 출발은 교과서가 아니라 내 주변이에요.</span>
+</div>`,
+    ans:null },
 </div>` },
   { tag:'방정식이란 무엇인가?', tagColor:'#fde68a',
     bg:'rgba(253,230,138,.07)', bd:'rgba(253,230,138,.3)',
