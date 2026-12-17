@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>아고라매 — 생각하는 수학 광장</title>
+<title>생각하는 수학 광장 — 토로매쓰</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0f0f1a;color:#e8e8f0;font-family:'Segoe UI',sans-serif;min-height:100vh}
@@ -15,9 +15,22 @@ body{background:#0f0f1a;color:#e8e8f0;font-family:'Segoe UI',sans-serif;min-heig
 .home-sub{font-size:.78rem;color:rgba(255,255,255,.4);margin-top:6px}
 
 /* 포맷 배지 범례 */
-.legend{display:flex;gap:10px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}
-.legend-item{display:flex;align-items:center;gap:5px;font-size:.72rem;color:rgba(255,255,255,.55)}
-.legend-dot{width:8px;height:8px;border-radius:50%}
+.legend{display:flex;gap:8px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:800;padding:.55rem .8rem;border-radius:10px}
+.legend-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.92em;line-height:1.15;margin:0 2px}
+.frac-n,.frac-d{display:block;padding:0 3px}
+.frac-n{border-bottom:1.5px solid currentColor}
+.format-compare{margin-bottom:22px;text-align:center}
+.compare-toggle{padding:5px 12px;background:none;
+  border:1px solid rgba(255,255,255,.1);border-radius:8px;color:rgba(255,255,255,.4);
+  font-size:.72rem;cursor:pointer;font-family:inherit}
+.compare-toggle:hover{background:rgba(255,255,255,.08)}
+.compare-scroll{overflow-x:auto;margin-top:.6rem}
+.format-compare table{width:100%;border-collapse:collapse;font-size:.72rem;min-width:520px}
+.format-compare th{background:rgba(255,255,255,.06);color:rgba(255,255,255,.85);text-align:left;padding:.5rem .6rem;border:1px solid rgba(255,255,255,.1)}
+.format-compare td{padding:.5rem .6rem;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.65);vertical-align:top}
+.format-compare td:first-child{color:rgba(255,255,255,.9);font-weight:700;white-space:nowrap}
 
 /* Day 카드 목록 */
 .day-list{display:flex;flex-direction:column;gap:10px;max-width:480px;margin:0 auto}
@@ -39,7 +52,7 @@ body{background:#0f0f1a;color:#e8e8f0;font-family:'Segoe UI',sans-serif;min-heig
 
 /* ── 주제 화면 ── */
 #topic{display:none;padding:0 0 40px}
-.topic-header{padding:16px 16px 0;display:flex;align-items:center;gap:10px}
+.topic-header{padding:16px 16px 0;margin-top:44px;display:flex;align-items:center;gap:10px}
 .back-btn{background:rgba(255,255,255,.08);border:none;color:#e8e8f0;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.8rem}
 .topic-title-wrap{flex:1}
 .topic-day-label{font-size:.65rem;color:rgba(255,255,255,.35);letter-spacing:.5px}
@@ -53,6 +66,7 @@ body{background:#0f0f1a;color:#e8e8f0;font-family:'Segoe UI',sans-serif;min-heig
 .fmt-tab.active-m{background:rgba(96,165,250,.15);color:#60a5fa}
 .fmt-tab.active-g{background:rgba(251,113,133,.15);color:#fb7185}
 .fmt-tab.active-e{background:rgba(239,68,68,.2);color:#f87171}
+.fmt-tab.active-r{background:rgba(167,139,250,.15);color:#a78bfa}
 .fmt-tab-icon{font-size:1rem;display:block;margin-bottom:2px}
 
 /* 교실 순간 — 긴급 참조 카드 */
@@ -78,6 +92,7 @@ body{background:#0f0f1a;color:#e8e8f0;font-family:'Segoe UI',sans-serif;min-heig
 .card-body li{margin-bottom:4px}
 .card-body .highlight{background:rgba(167,139,250,.15);border-left:3px solid #a78bfa;padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0}
 .card-body .question{font-size:.95rem;font-weight:700;color:#fbbf24;text-align:center;padding:14px;background:rgba(251,191,36,.08);border-radius:10px;margin:12px 0;line-height:1.6}
+.card-body .key-term{color:#22d3ee;font-weight:800;font-size:1.08em;letter-spacing:.2px}
 .card-body table{width:100%;border-collapse:collapse;font-size:.75rem;margin:10px 0}
 .card-body th{background:rgba(255,255,255,.08);padding:6px 8px;text-align:center}
 .card-body td{padding:5px 8px;text-align:center;border-bottom:1px solid rgba(255,255,255,.06)}
@@ -92,6 +107,7 @@ body{background:#0f0f1a;color:#e8e8f0;font-family:'Segoe UI',sans-serif;min-heig
 .theme-a .card-front{border-color:rgba(52,211,153,.25);background:rgba(52,211,153,.04)}
 .theme-m .card-front{border-color:rgba(96,165,250,.25);background:rgba(96,165,250,.04)}
 .theme-g .card-front{border-color:rgba(251,113,133,.25);background:rgba(251,113,133,.04)}
+.theme-r .card-front{border-color:rgba(167,139,250,.25);background:rgba(167,139,250,.04)}
 /* 가이드 전용 스타일 */
 .card-body .guide-step{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;margin:10px 0}
 .card-body .guide-step h4{font-size:.82rem;color:#fb7185;margin-bottom:6px;font-weight:700}
@@ -112,26 +128,82 @@ body{background:#0f0f1a;color:#e8e8f0;font-family:'Segoe UI',sans-serif;min-heig
 <!-- ══════════════ 홈 ══════════════ -->
 <div id="home">
   <div class="home-header">
-    <div class="home-title">🏛️ 아고라매</div>
-    <div class="home-sub">생각하는 수학 광장 · 3가지 수업 방식으로 탐구하다</div>
+    <div class="home-title">🏛️ 생각하는 수학 광장</div>
+    <div class="home-sub">이어말하기·찬반 대결·거꾸로 세미나로 함께 탐구하기</div>
     <div style="margin-top:10px"><a href="lesson.html" style="font-size:.72rem;color:rgba(255,255,255,.4);text-decoration:none;padding:5px 12px;border:1px solid rgba(255,255,255,.1);border-radius:8px">📄 수업 자료 (원본 형식) →</a></div>
   </div>
 
   <div class="legend">
-    <div class="legend-item"><div class="legend-dot" style="background:#fbbf24"></div>🏛️ 하크니스 원탁</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#34d399"></div>🏛️ 아고라 광장</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#60a5fa"></div>🔬 미네르바 세미나</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#fb7185"></div>🍎 수업 가이드</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#f87171"></div>🚨 교실 순간</div>
+    <div class="legend-item" style="background:rgba(251,191,36,.12);color:#fbbf24"><div class="legend-dot" style="background:#fbbf24"></div>🗣️ 이어말하기 원탁(하크니스)</div>
+    <div class="legend-item" style="background:rgba(52,211,153,.12);color:#34d399"><div class="legend-dot" style="background:#34d399"></div>⚖️ 찬반 대결 광장(아고라)</div>
+    <div class="legend-item" style="background:rgba(96,165,250,.12);color:#60a5fa"><div class="legend-dot" style="background:#60a5fa"></div>🔄 거꾸로 세미나(미네르바)</div>
+    <div class="legend-item" style="background:rgba(251,113,133,.12);color:#fb7185"><div class="legend-dot" style="background:#fb7185"></div>🍎 수업 가이드</div>
+    <div class="legend-item" style="background:rgba(248,113,113,.12);color:#f87171"><div class="legend-dot" style="background:#f87171"></div>🚨 교실 순간</div>
+    <div class="legend-item" style="background:rgba(167,139,250,.12);color:#a78bfa"><div class="legend-dot" style="background:#a78bfa"></div>📝 탐구 보고서</div>
   </div>
 
-  <div class="day-list" id="day-list"></div>
+  <div class="format-compare">
+    <button class="compare-toggle" onclick="toggleCompare()" id="compare-toggle">📊 3형식 비교표 보기 ▾</button>
+    <div class="compare-scroll" id="compare-table" style="display:none">
+      <table>
+        <tr><th></th><th>🗣️ 이어말하기 원탁</th><th>⚖️ 찬반 대결 광장</th><th>🔄 거꾸로 세미나</th></tr>
+        <tr><td>인원 구도</td><td>여러 명이 함께 대화</td><td>두 편으로 나눠 맞섬</td><td>혼자 미리 준비</td></tr>
+        <tr><td>목표</td><td>대화하며 하나의 결론으로 수렴</td><td>논쟁 후 투표로 승자 결정</td><td>예습 확인 + 사고력 점검</td></tr>
+        <tr><td>진행 방식</td><td>4명이 순서대로 발언하며 서로 반박·보완</td><td>두 진영이 각자 주장, 1분씩 발언, 마지막에 표결</td><td>수업 전 혼자 계산·분류 과제 완료 → 교사는 질문만, 실시간 투표</td></tr>
+        <tr><td>수업 중 강의</td><td>없음(토론으로 발견)</td><td>없음(논쟁으로 발견)</td><td>전혀 없음(예습 안 해오면 수업 자체가 안 됨)</td></tr>
+        <tr><td>비유</td><td>원탁회의 — "우리 다 같이 답을 찾자"</td><td>국회 토론 — "어느 쪽이 맞는지 겨루자"</td><td>뒤집힌 교실 — "숙제부터, 수업은 확인용"</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="format-compare">
+    <button class="compare-toggle" onclick="toggleGradeTable()" id="grade-toggle">🎓 학년별 찾아보기 ▾</button>
+    <div class="compare-scroll" id="grade-table" style="display:none">
+      <p style="font-size:.7rem;color:rgba(255,255,255,.4);margin-bottom:.6rem;text-align:left;line-height:1.5">
+        이 숫자는 "이 학년이 되어야 풀 수 있다"는 뜻이 아니라 <strong>참고용 최저학년</strong>입니다. 안 배운 내용이어도 토론하면서 추론해 나갈 수 있으면 얼마든지 도전해도 됩니다.
+        반대로 학년이 낮은 내용이라고 건너뛰지 마세요 — 상위권 학생도 "문제는 풀지만 왜 배우는지, 어디에 쓰이는지는 모르는" 경우가 많아서, 오히려 더 유용할 수 있습니다.
+      </p>
+      <table>
+        <tr><th>Day</th><th>제목</th><th>참고 최저학년</th></tr>
+        <tr><td>day01</td><td>정수와 유리수의 엄밀한 정의</td><td>중1</td></tr>
+        <tr><td>day02</td><td>비율과 백분율의 실전 응용</td><td>초6</td></tr>
+        <tr><td>day02b</td><td>비율 vs 분수</td><td>초6</td></tr>
+        <tr><td>day03</td><td>지수 법칙과 과학적 표기법</td><td>중2</td></tr>
+        <tr><td>day04</td><td>실수 체계와 무리수의 발견</td><td>중3</td></tr>
+        <tr><td>day05</td><td>엑서터식 문제 해결 전략</td><td>학년무관</td></tr>
+        <tr><td>day05-L2</td><td>체스판의 직사각형은 몇 개일까</td><td>학년무관 (확실하지 않음)</td></tr>
+        <tr><td>day06</td><td>변수와 식의 단순화</td><td>중1</td></tr>
+        <tr><td>project01</td><td>프로젝트1 — 부양비</td><td>중2 (지수 활용)</td></tr>
+        <tr><td>day07</td><td>일차방정식의 해법과 활용</td><td>중1</td></tr>
+        <tr><td>day07-L2</td><td>방정식의 해가 없거나 무한</td><td>중1~2</td></tr>
+        <tr><td>day08</td><td>부등식의 성질과 영역</td><td>중2</td></tr>
+        <tr><td>day08-L2</td><td>두 부등식을 동시에 만족</td><td>중2</td></tr>
+        <tr><td>day09</td><td>함수 개념과 좌표평면</td><td>중2</td></tr>
+        <tr><td>day09-rep</td><td>함수를 말하는 네 가지 언어</td><td>중2</td></tr>
+        <tr><td>day09-L2</td><td>합성함수</td><td>고1 (고등 연계 — 중등 범위 아님)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="day-list" id="week-list"></div>
+</div>
+
+<!-- ══════════════ 주차 화면 ══════════════ -->
+<div id="weekview" style="display:none">
+  <div class="topic-header">
+    <button class="back-btn" onclick="backToWeeks()">← 주차 목록</button>
+    <div class="topic-title-wrap">
+      <div class="topic-day-label" id="week-label"></div>
+      <div class="topic-main-title" id="week-theme"></div>
+    </div>
+  </div>
+  <div class="day-list" id="day-list" style="padding:16px"></div>
 </div>
 
 <!-- ══════════════ 주제 화면 ══════════════ -->
 <div id="topic">
   <div class="topic-header">
-    <button class="back-btn" onclick="goHome()">← 목록</button>
+    <button class="back-btn" onclick="backFromTopic()">← 목록</button>
     <div class="topic-title-wrap">
       <div class="topic-day-label" id="topic-day-label">DAY 1</div>
       <div class="topic-main-title" id="topic-main-title"></div>
@@ -140,19 +212,22 @@ body{background:#0f0f1a;color:#e8e8f0;font-family:'Segoe UI',sans-serif;min-heig
 
   <div class="format-tabs">
     <button class="fmt-tab" id="tab-h" onclick="selectFormat('h')">
-      <span class="fmt-tab-icon">🏛️</span>하크니스
+      <span class="fmt-tab-icon">🗣️</span>이어말하기
     </button>
     <button class="fmt-tab" id="tab-a" onclick="selectFormat('a')">
-      <span class="fmt-tab-icon">🏛️</span>아고라
+      <span class="fmt-tab-icon">⚖️</span>찬반 대결
     </button>
     <button class="fmt-tab" id="tab-m" onclick="selectFormat('m')">
-      <span class="fmt-tab-icon">🔬</span>미네르바
+      <span class="fmt-tab-icon">🔄</span>거꾸로
     </button>
     <button class="fmt-tab" id="tab-g" onclick="selectFormat('g')">
       <span class="fmt-tab-icon">🍎</span>수업가이드
     </button>
     <button class="fmt-tab" id="tab-e" onclick="selectFormat('e')">
       <span class="fmt-tab-icon">🚨</span>교실순간
+    </button>
+    <button class="fmt-tab" id="tab-r" onclick="selectFormat('r')">
+      <span class="fmt-tab-icon">📝</span>탐구보고서
     </button>
   </div>
 
@@ -170,6 +245,8 @@ body{background:#0f0f1a;color:#e8e8f0;font-family:'Segoe UI',sans-serif;min-heig
 </div>
 
 <script>
+function frac(n, d){ return "<span class='frac'><span class='frac-n'>"+n+"</span><span class='frac-d'>"+d+"</span></span>"; }
+
 // ══════════════════════════════════════════
 // TOPIC DATA
 // 구조: { id, day, title, desc, cards: { h, a, m } }
@@ -184,10 +261,11 @@ const TOPICS = [
     title: '정수와 유리수의 엄밀한 정의',
     titleEn: 'Integers & Rational Numbers',
     desc: '수직선은 유리수로 완전히 채워지는가 — 수의 체계를 논리적으로 세우다',
+    level: 'mid',
     cards: {
       h: {
-        tag: '🏛️ 하크니스 원탁',
-        body: `<div class="question">우리는 왜 0보다 작은 수가 필요했을까? 그리고 0.333…과 1/3은 정확히 같은 것일까?</div>
+        tag: '🗣️ 이어말하기 원탁',
+        body: `<div class="question">온도계의 영하 5도, 마이너스 통장 잔액 — 우리는 왜 "0보다 작은 수"가 필요했을까?</div>
 
 <h3>📜 오늘의 규칙</h3>
 <ul>
@@ -196,56 +274,84 @@ const TOPICS = [
 <li>반론은 "나는 다르게 생각해"로 시작한다</li>
 </ul>
 
-<h3>🌱 오늘의 탐구 문제 (The Opening Task)</h3>
-<div class="highlight">학생들에게 바로 정의를 알려주기보다, 다음 질문으로 시작합니다:<br><br>
-"우리는 왜 0보다 작은 수가 필요했을까? 그리고 0.333…과 1/3은 정확히 같은 것일까?"</div>
+<h3>🌱 오늘의 탐구 문제</h3>
+<div class="highlight">온도계로 "영하 5도"를 나타낼 때, "영하"라는 말 없이 숫자만으로 "영상 5도"와 구별할 방법이 있을까요?<br><br>
+크기(5)는 똑같은데, 무엇이 다른 걸까요?</div>
 
-<h3>🔑 핵심 개념 (Core Concepts)</h3>
+<h3>🔑 핵심 개념</h3>
 <ul>
-<li><strong>정수 (Integers, ℤ)</strong>: 단순히 '자연수와 그 음수'가 아니라, <strong>방향성(Direction)</strong>과 상대적 크기를 가진 수. 수직선 위에서의 '이동' 개념으로 접근한다.</li>
-<li><strong>유리수 (Rational Numbers, ℚ)</strong>: 핵심은 <strong>비(Ratio)</strong>. 두 정수 a, b (단, b≠0)에 대해 a/b 형태로 나타낼 수 있는 모든 수.</li>
-<li><strong>밀집성 (Density Property)</strong>: 어떤 서로 다른 두 유리수 사이에는 반드시 또 다른 유리수가 존재한다. (예: 0.1과 0.2 사이의 수는 무수히 많다.)</li>
+<li><strong>정수 (Integers, ℤ)</strong>: 방향과 크기를 함께 가진 수 — 수직선 위 0을 기준으로 한 '이동'으로 이해한다</li>
+<li><strong>유리수 (Rational Numbers, ℚ)</strong>: 두 정수의 <strong>비(Ratio)</strong> — ${frac('a','b')}(단, b≠0) 형태로 나타낼 수 있는 모든 수</li>
 </ul>
 
-<h3>🗺️ 심화 활동: 수의 지도 그리기</h3>
-단순한 분류표를 넘어, 각 수의 집합이 서로 어떻게 포함되는지 벤다이어그램으로 시각화하고, '정수는 유리수인가?'라는 명제에 대해 논리적으로 답변하는 훈련.
+<h3>💬 이어말하기 토론 질문</h3>
+<div class="question">"5"라는 숫자 하나만으로는 "영상 5도"와 "영하 5도"를 구별할 수 없습니다. 크기 말고 무엇을 더해야 구별이 될까요?</div>
+<div class="highlight">힌트: 온도계 눈금(수직선)에서 0을 기준으로 생각해보세요.</div>`,
+        ans: `<h3>🗣️ 이어말하기 원탁 — 토론 정리</h3>
 
-<h3>💬 하크니스 토론 질문 (Harkness Discussion)</h3>
-<div class="question">만약 세상에 유리수만 있고 무리수(Irrational Numbers)가 없다면, 우리가 측정할 수 없는 길이는 무엇이 있을까?</div>
-<div class="highlight">목표: 학생들 스스로 유리수의 한계를 느끼게 하고, 다음에 배울 실수의 개념을 궁금해하도록 유도한다.</div>`,
-        ans: `<h3>🏛️ 하크니스 원탁 — 토론 정리</h3>
+<h3>🎙️ 필립스 토론 현장 1부 — 정수: 리암·소피아·레오·마야</h3>
+<div class="guide-step">
+<h4>리암(Liam) — 문제 제기</h4>
+"온도계에 그냥 '5'라고만 쓰여 있으면 영상 5도인지 영하 5도인지 알 수가 없어요. 숫자 크기만으론 부족해요."
+</div>
+<div class="guide-step">
+<h4>소피아(Sophia) — 방향 아이디어</h4>
+"그럼 크기 말고 '방향'이 필요한 거네. 0을 기준으로 위로 5칸 갔는지, 아래로 5칸 갔는지 — 그 방향을 부호(+, −)로 표시하면 어때?"
+</div>
+<div class="guide-step">
+<h4>레오(Leo) — 수직선 연결</h4>
+"그럼 수직선이랑 똑같은 얘기잖아. 0에서 오른쪽으로 5칸 이동하면 +5, 왼쪽으로 5칸 이동하면 −5. '이동'이라는 동작이 곧 정수구나."
+</div>
+<div class="guide-step">
+<h4>마야(Maya) — 상대적 크기로 확장</h4>
+"그럼 −5랑 −10 중에 뭐가 더 커요? 크기(5, 10)만 보면 10이 커 보이는데, 수직선에서는 −5가 −10보다 오른쪽에 있으니까 −5가 더 큰 수예요. 절댓값만으로는 크기를 못 비교하는 거네 — '방향+거리'가 합쳐진 게 정수구나."
+</div>
+
+<h3>🔑 정수 정리</h3>
+<div class="highlight">정수 = 방향(부호) + 크기(거리)를 함께 가진 수. 수직선 위에서 0을 기준으로 한 "이동"으로 이해하면, 왜 −5 &lt; −3인지도 자연스럽게 설명된다(0에서 더 멀리 왼쪽으로 이동했지만, 수직선 위치는 더 작다).</div>
+
+<h3>🎙️ 필립스 토론 현장 2부 — 유리수로 확장</h3>
+<div class="guide-step">
+<h4>리암 — 새로운 질문</h4>
+"근데 ${frac(3,4)} 같은 분수는 정수가 아니잖아. 이것도 수직선 위에 있는 거 맞아?"
+</div>
+<div class="guide-step">
+<h4>소피아 — 비의 정의</h4>
+"분수는 '두 정수의 비'야. ${frac(3,4)}는 3을 4로 나눈 값이고, 수직선 위 0과 1 사이의 한 점으로 정확히 표시할 수 있어."
+</div>
+<div class="guide-step">
+<h4>레오 — 일반화</h4>
+"그럼 유리수는 ${frac('a','b')}(단, b≠0) 형태로 쓸 수 있는 모든 수네. 정수도 ${frac('n','1')}로 쓸 수 있으니까, 정수는 사실 유리수에 포함되는 거고."
+</div>
 
 <h3>🔢 수의 집합 포함 관계</h3>
 <div class="highlight">자연수 ⊂ 정수 ⊂ 유리수 ⊂ 실수<br>
-"정수는 유리수인가?" → <strong>참</strong>. 정수 n = n/1 이므로 유리수의 형태로 표현 가능.</div>
+"정수는 유리수인가?" → <strong>참</strong>. 정수 n = ${frac('n','1')} 이므로 유리수의 형태로 표현 가능.</div>
 
 <h3>밀집성 증명 (간단 버전)</h3>
 <ul>
-<li>두 유리수 a/b 와 c/d 사이에는 (a/b + c/d) ÷ 2 = (ad+bc) / 2bd 가 항상 존재</li>
+<li>두 유리수 ${frac('a','b')} 와 ${frac('c','d')} 사이에는 (${frac('a','b')} + ${frac('c','d')}) ÷ 2 = (ad+bc) / 2bd 가 항상 존재</li>
 <li>이 과정을 무한히 반복 가능 → 유리수는 수직선 위에 빽빽하게 채워져 있다</li>
 </ul>
 
-<h3>💡 실생활 연결 (Real-world Connection)</h3>
+<h3>💡 실생활 연결</h3>
 <ul>
 <li><strong>회계와 수의 체계</strong>: 기업 재무제표에서 '부채(Debt)'를 음의 정수로 표현하는 방식</li>
 <li><strong>주식 시장</strong>: 소수점 넷째 자리까지 사용하는 유리수의 정밀함</li>
 <li>수학이 관념이 아닌 <strong>'약속'</strong>임을 깨닫게 한다</li>
 </ul>
 
-<h3>🎯 수업 마무리 퀴즈 (The Exit Ticket)</h3>
-<div class="question">"모든 정수는 유리수이지만, 모든 유리수는 정수가 아니다."<br>이 문장이 참인지 거짓인지 이유와 함께 설명하시오.</div>
-<div class="highlight">정답: <strong>참</strong><br>
-정수 n = n/1 이므로 모든 정수는 유리수다. (전자 성립)<br>
-유리수 1/2 = 0.5는 정수가 아니다. (후자 성립)<br>
-따라서 두 집합은 포함 관계 (정수 ⊂ 유리수) 이다.</div>
+<h3>🎯 Exit Ticket</h3>
+<div class="question">"수직선 위에서 −7은 −3보다 왼쪽에 있다. 그런데 절댓값(거리)은 −7이 더 크다." 이 두 사실이 모순되지 않는 이유를 "방향"이라는 단어를 써서 설명하시오.</div>
+<div class="highlight">정답: 정수는 방향과 크기를 함께 나타낸다. −7은 0에서 왼쪽으로 7만큼, −3은 왼쪽으로 3만큼 이동한 것이므로 거리(절댓값)는 −7이 크지만, 수직선 위에서는 왼쪽일수록 작은 수이므로 −7 &lt; −3이다.</div>
 
-<div class="highlight">🔙 출발점 요약: "비(Ratio)"라는 개념 하나가 정수를 유리수로 확장시킨다. 이 확장의 논리가 수학 전체의 뼈대다.</div>`
+<div class="highlight">🔙 출발점 요약: 정수는 "방향+크기"로 위치를 나타내는 수직선 위의 이동이고, 유리수는 그 위에 촘촘히 채워지는 "두 정수의 비"다. <span class="key-term">"비(Ratio)"라는 개념 하나가 정수를 유리수로 확장시킨다</span>.</div>`
       },
       a: {
-        tag: '🏛️ 아고라 광장',
-        body: `<div class="question">0.333…과 1/3은 완전히 같은 수인가, 아니면 무한히 가까운 다른 수인가?</div>
+        tag: '⚖️ 찬반 대결 광장',
+        body: `<div class="question">0.333…과 ${frac(1,3)}은 완전히 같은 수인가, 아니면 무한히 가까운 다른 수인가?</div>
 
-<h3>🏛️ 아고라 광장이란?</h3>
+<h3>⚖️ 찬반 대결 광장이란?</h3>
 <div class="highlight">그리스 아테네의 공개 광장. 시민 누구나 발언하고, 두 진영이 대립하며, 진실을 함께 찾아간다. 원탁이 아니라 <strong>광장</strong>이다.</div>
 
 <h3>⚔️ 오늘의 대립</h3>
@@ -264,52 +370,93 @@ const TOPICS = [
 
 <h3>🌿 대화 씨앗</h3>
 <ul>
-<li>1/3을 계산기로 누르면 끝없이 이어진다 — 이것이 수인가?</li>
+<li>${frac(1,3)}을 계산기로 누르면 끝없이 이어진다 — 이것이 수인가?</li>
 <li>0.999… = 1 인가? 왜 그런가 또는 왜 아닌가?</li>
 <li>무한히 이어지는 소수는 "도달할 수 없는 수"인가?</li>
 </ul>
 
 <h3>🔑 핵심 개념 연결</h3>
 <ul>
-<li><strong>유리수</strong>: a/b 형태 → 소수로 표현하면 반드시 유한소수 또는 <strong>순환소수</strong></li>
+<li><strong>유리수</strong>: ${frac('a','b')} 형태 → 소수로 표현하면 반드시 유한소수 또는 <strong>순환소수</strong></li>
 <li><strong>밀집성</strong>: 두 유리수 사이엔 항상 또 다른 유리수가 있다</li>
 <li><strong>무리수</strong>: 순환하지 않는 무한소수 → 유리수가 아니다</li>
 </ul>`,
-        ans: `<h3>🏛️ 아고라 광장 — 논점 정리</h3>
+        ans: `<h3>⚖️ 찬반 대결 광장 — 논점 정리</h3>
+
+<h3>🎤 광장의 실제 발언 — 하윤(A진영) vs 지호(B진영)</h3>
+<div class="guide-step">
+<h4>하윤(A진영) — 나눗셈으로 확인</h4>
+"1을 3으로 직접 나눠보면 0.333…이 계속 나와요. 그럼 ${frac(1,3)} = 0.333…이고, 양쪽에 3을 곱하면 1 = 0.999…이 돼요. 그러니까 완전히 같은 수예요."
+</div>
+<div class="guide-step">
+<h4>지호(B진영) — 반박</h4>
+"근데 아무리 3을 많이 써도 정확히 1이 되는 순간은 안 오잖아요. 0.999는 1이 아니고, 0.9999도 1이 아니고… 그럼 '거의 1'이지 '정확히 1'은 아닌 거 아니에요?"
+</div>
+<div class="guide-step">
+<h4>하윤 — 대수적 증명으로 재반박</h4>
+"'거의'가 아니라 진짜 같다는 걸 식으로 보여줄게요. x = 0.333…이라 하면, 10x = 3.333…이고, 10x − x = 3.333… − 0.333… = 3이니까 9x = 3, 즉 x = ${frac(1,3)}. 그런데 x는 처음부터 0.333…이었으니까 0.333… = ${frac(1,3)}이 확실해요."
+</div>
+<div class="guide-step">
+<h4>지호 — 인정하지만 질문 추가</h4>
+"식은 맞는 것 같은데… 그럼 '0.333…'처럼 끝나지 않는 수를 어떻게 '하나의 정확한 수'라고 부를 수 있어요? 끝이 없는데 어떻게 고정된 값이에요?"
+</div>
 
 <h3>A 진영 — "같다"의 근거</h3>
 <ul>
-<li>수학적 증명: 1/3 × 3 = 1, 0.333… × 3 = 0.999… = 1 → 같음</li>
-<li>대수적 증명: x = 0.333…, 10x = 3.333…, 9x = 3, x = 1/3</li>
-<li>유리수 정의상 1/3과 0.333…은 동일한 실수를 가리킨다</li>
+<li>나눗셈 확인: 1÷3을 실제로 계산하면 0.333…이 반복됨</li>
+<li>대수적 증명: x = 0.333…, 10x = 3.333…, 9x = 3, x = ${frac(1,3)}</li>
+<li>유리수 정의상 ${frac(1,3)}과 0.333…은 동일한 실수를 가리킨다</li>
 </ul>
 
-<h3>B 진영 — "다르다"의 한계</h3>
+<h3>B 진영 — "다르다"의 한계, 그리고 남는 질문</h3>
 <ul>
-<li>직관적으로 "끝나지 않는 수"는 불완전해 보임 — 그러나 이것은 수학적 직관의 함정</li>
-<li>무한급수 합 1/3 = Σ(3/10ⁿ) 은 극한값으로 정확히 수렴</li>
-<li>B 진영의 직관은 수학적으로는 틀렸지만, 무한에 대한 철학적 질문은 유효하다</li>
+<li><strong>"끝나지 않는 수"는 불완전한 게 아니다</strong>: 직관적으로 "소수점이 안 끝나면 값도 확실하지 않다"고 느끼기 쉽지만, 이건 수학적 직관의 함정이다. 앞서 하윤이 보여준 대수적 증명(x=0.333…, 9x=3, x=${frac(1,3)})처럼, "끝나지 않는 소수"라도 정확히 하나의 값(${frac(1,3)})을 가리킨다는 걸 식으로 증명할 수 있다 — "안 끝난다"는 것과 "값이 정해지지 않는다"는 것은 서로 다른 이야기다.</li>
+<li>지호의 마지막 질문("끝없는 수가 어떻게 고정된 값인가")은 사실 정당한 질문이다 — 이걸 엄밀하게 다루는 도구가 <strong>무한급수와 극한(limit)</strong>이다. (참고: ${frac(1,3)} = Σ(${frac(3,10)}ⁿ)처럼 무한히 더한 값이 특정 수로 "수렴"한다는 개념은 <strong>고등학교 이후에 정식으로 배우는 내용</strong>이다. 지금은 "0.333…이 실제로 정확히 ${frac(1,3)}과 같다"는 결론만 대수적 증명으로 확인하고 넘어가면 충분하다.)</li>
 </ul>
 
-<h3>🔑 아고라의 결론</h3>
-<div class="highlight">수학적으로: <strong>0.333… = 1/3 (완전히 같다)</strong><br>
-철학적으로: 무한을 어떻게 다루느냐가 수학의 핵심 논쟁 중 하나였다 (칸토어 집합론)<br>
-→ B 진영의 직관이 틀렸다는 것을 안 순간, 수학이 더 깊어진다.</div>
+<div style="background:rgba(217,119,6,.08);border:1px solid rgba(217,119,6,.3);border-radius:12px;padding:1rem 1.2rem;margin:1rem 0">
+  <h4 style="color:#d97706;margin-bottom:.6rem">📜 역사 속 진짜 논쟁 — 사라진 양들의 유령 (1734)</h4>
+  <p>지호의 질문("끝없는 수가 어떻게 고정된 값인가?")은 사실 130년 넘게 수학자들을 괴롭힌 진짜 역사적 논쟁입니다.</p>
 
-<div class="highlight">🔙 핵심: 유리수는 a/b 라는 비의 언어로 정의된다. 소수 표현은 하나의 '번역'일 뿐이다.</div>`
+  <p style="margin-top:.6rem"><strong>뉴턴의 계산(1660년대)</strong> — x²의 순간 변화율을 구할 때:</p>
+  <div style="background:rgba(0,0,0,.2);border-radius:8px;padding:.8rem 1rem;margin:.5rem 0;font-family:monospace;font-size:.85rem;line-height:1.8">
+    ① x가 o만큼 변해서 x+o가 된다 하면<br>
+    ② (x+o)² = x² + 2xo + o²<br>
+    ③ 증분: 2xo + o²<br>
+    ④ o로 나눈다(o≠0 취급): 2x + o<br>
+    ⑤ "이제 o가 사라지게 하라"(o=0 취급): <strong style="color:#fbbf24">2x</strong>
+  </div>
+  <p>④에서는 o로 나눴으니 0이 아니어야 하는데, ⑤에서는 갑자기 0이 됩니다.</p>
+
+  <p style="margin-top:.6rem"><strong>라이프니츠</strong>는 조금 더 솔직했습니다 — 무한소(dx)가 "실재한다"고 우기지 않고 "계산을 편하게 하는 유용한 허구(useful fictions)"라고 불렀습니다.</p>
+
+  <p style="margin-top:.6rem"><strong>버클리 주교의 반격(1734, "The Analyst")</strong>:</p>
+  <div style="border-left:3px solid #d97706;padding-left:.8rem;margin:.5rem 0;font-style:italic;color:#fde68a">
+    "그럼 이 유율(fluxions)이란 대체 무엇인가? 사라져가는 증분들의 속도인가? 그럼 그 사라져가는 증분들은 또 무엇인가? 그것들은 유한한 양도 아니고, 무한히 작은 양도 아니고, 그렇다고 아예 없는 것도 아니다. 우리는 이것들을 '사라진 양들의 유령'이라고 불러야 하지 않겠는가?"
+  </div>
+
+  <p style="margin-top:.6rem">이 질문에 완전히 답한 건 <strong>130년 뒤인 1860년대, 바이어슈트라스의 엡실론-델타 정의</strong>였습니다. 지호가 오늘 느낀 혼란을, 뉴턴과 라이프니츠 이후 최고의 수학자들도 100년 넘게 풀지 못했던 겁니다.</p>
+</div>
+
+<h3>🔑 찬반 대결의 결론</h3>
+<div class="highlight">수학적으로: <strong>0.333… = ${frac(1,3)} (완전히 같다)</strong><br>
+철학적으로: 무한을 어떻게 다루느냐가 수학의 핵심 논쟁 중 하나였다 (칸토어 집합론)<br>
+→ B 진영(지호)의 직관은 결론에서는 틀렸지만, 그 질문("무한이 어떻게 하나의 값인가")은 틀린 게 아니라 아직 안 배운 것일 뿐이다.</div>
+
+<div class="highlight">🔙 핵심: 유리수는 ${frac('a','b')} 라는 비의 언어로 정의된다. <span class="key-term">소수 표현은 하나의 '번역'일 뿐이다</span>.</div>`
       },
       m: {
-        tag: '🔬 미네르바 세미나',
+        tag: '🔄 거꾸로 세미나',
         body: `<div class="question">🔬 사전 과제 (세미나 전 반드시 완료)</div>
 
 <h3>① 다음을 분류하시오</h3>
-<div class="highlight">-7, 0, 3/4, √2, 0.25, 0.333…, π, -2/3<br>
+<div class="highlight">-7, 0, ${frac(3,4)}, √2, 0.25, 0.333…, π, ${frac(-2,3)}<br>
 → 정수 / 유리수 / 해당 없음 으로 분류하고 이유를 한 줄씩 쓰기</div>
 
 <h3>② 벤다이어그램 완성</h3>
 자연수 ⊂ ? ⊂ ? ⊂ 실수 — 빈칸에 수의 집합 이름 채우기
 
-<h3>🔬 미네르바 세미나 방식</h3>
+<h3>🔄 거꾸로 세미나 방식</h3>
 <div class="highlight">강의 없음. 사전 학습 완료 후 세미나. 교사는 질문만 한다. 모든 학생이 반드시 발언한다.</div>
 
 <h3>📊 실시간 Poll</h3>
@@ -329,19 +476,19 @@ const TOPICS = [
 
 <h3>🗺️ 심화 활동: 수의 지도 그리기</h3>
 각 수의 집합이 서로 어떻게 포함되는지 벤다이어그램으로 시각화하고, '정수는 유리수인가?'라는 명제에 대해 논리적으로 답변하는 훈련.`,
-        ans: `<h3>🔬 미네르바 세미나 — 정리</h3>
+        ans: `<h3>🔄 거꾸로 세미나 — 정리</h3>
 
 <h3>① 분류 정답</h3>
 <table>
 <tr><th>수</th><th>정수?</th><th>유리수?</th><th>이유</th></tr>
-<tr><td>-7</td><td>✓</td><td>✓</td><td>-7/1 형태 가능</td></tr>
-<tr><td>0</td><td>✓</td><td>✓</td><td>0/1 형태 가능</td></tr>
-<tr><td>3/4</td><td>✗</td><td>✓</td><td>a/b 형태, 소수점 있음</td></tr>
+<tr><td>-7</td><td>✓</td><td>✓</td><td>${frac(-7,1)} 형태 가능</td></tr>
+<tr><td>0</td><td>✓</td><td>✓</td><td>${frac(0,1)} 형태 가능</td></tr>
+<tr><td>${frac(3,4)}</td><td>✗</td><td>✓</td><td>${frac('a','b')} 형태, 소수점 있음</td></tr>
 <tr><td>√2</td><td>✗</td><td>✗</td><td>순환하지 않는 무한소수</td></tr>
-<tr><td>0.25</td><td>✗</td><td>✓</td><td>1/4 = 0.25 유한소수</td></tr>
-<tr><td>0.333…</td><td>✗</td><td>✓</td><td>1/3 순환소수</td></tr>
+<tr><td>0.25</td><td>✗</td><td>✓</td><td>${frac(1,4)} = 0.25 유한소수</td></tr>
+<tr><td>0.333…</td><td>✗</td><td>✓</td><td>${frac(1,3)} 순환소수</td></tr>
 <tr><td>π</td><td>✗</td><td>✗</td><td>3.14159… 비순환 무한소수</td></tr>
-<tr><td>-2/3</td><td>✗</td><td>✓</td><td>a/b 형태 성립</td></tr>
+<tr><td>${frac(-2,3)}</td><td>✗</td><td>✓</td><td>${frac('a','b')} 형태 성립</td></tr>
 </table>
 
 <h3>② 벤다이어그램 정답</h3>
@@ -349,18 +496,19 @@ const TOPICS = [
 
 <h3>🧠 HC 정리</h3>
 <ul>
-<li><strong>유리수 소수 패턴</strong>: 유리수 = 유한소수 or 순환소수. 반드시 둘 중 하나.</li>
-<li><strong>밀집성의 현실 의미</strong>: 두 값 사이엔 항상 중간값이 있다 → 연속성의 기초</li>
+<li><strong>정밀성 — 정수 vs 유리수 구분이 필요한 이유</strong>: 정수는 "방향+칸 수"만으로 정해지는 수직선 위의 이동이지만, 유리수는 그 사이사이 무한히 많은 점까지 표현해야 한다. 정수만으로는 ${frac(3,4)} 같은 위치를 절대 나타낼 수 없다 — 그래서 "비(${frac('a','b')})"라는 새 정의가 필요했다.</li>
+<li><strong>일반화 — 유리수 소수 패턴</strong>: 유리수 = 유한소수 or 순환소수. 반드시 둘 중 하나.</li>
+<li><strong>전이 — 밀집성의 현실 의미</strong>: 두 값 사이엔 항상 중간값이 있다 → 온도·시간처럼 "끊김 없이 변하는 양"을 다룰 때 유리수(나아가 실수)가 필요한 이유.</li>
 </ul>
 
 <h3>🎯 수업 마무리 퀴즈 (The Exit Ticket)</h3>
 <div class="question">"모든 정수는 유리수이지만, 모든 유리수는 정수가 아니다."<br>이 문장이 참인지 거짓인지 이유와 함께 설명하시오.</div>
 <div class="highlight">정답: <strong>참</strong><br>
-정수 n = n/1 이므로 모든 정수는 유리수 (a/b 형태). ✓<br>
-유리수 1/2 = 0.5 는 정수가 아니다. ✓<br>
+정수 n = ${frac('n','1')} 이므로 모든 정수는 유리수 (${frac('a','b')} 형태). ✓<br>
+유리수 ${frac(1,2)} = 0.5 는 정수가 아니다. ✓<br>
 → 정수 ⊂ 유리수 이지만, 유리수 ⊄ 정수.</div>
 
-<div class="highlight">🔙 FC (핵심 개념): 수의 체계는 단순 분류가 아니라 <strong>포함(⊂) 관계</strong>다. 이 구조를 이해하면 이후 실수·복소수 확장도 같은 논리로 따라온다.</div>`
+<div class="highlight">🔙 FC (핵심 개념): 수의 체계는 단순 분류가 아니라 <strong>포함(⊂) 관계</strong>다. <span class="key-term">이 구조를 이해하면 이후 실수·복소수 확장도 같은 논리로 따라온다</span>.</div>`
       },
       e: `<div class="emergency-card">
 
@@ -435,7 +583,7 @@ const TOPICS = [
 <p><strong>(1) 유리수(Rational Number)의 진짜 의미</strong><br>
 많은 학생이 유리수를 단순히 '분수'라고만 압니다. 하지만 그 어원을 짚어주면 수준이 달라집니다.</p>
 <p>설명: 유리수의 영어 표현 'Rational'은 '이성적'이라는 뜻도 있지만, 수학에서는 <strong>'Ratio(비)'</strong>에서 왔습니다.</p>
-<p>정의: 즉, 유리수는 <strong>"두 정수의 비(a/b 형태, b≠0)로 나타낼 수 있는 수"</strong>를 말합니다.</p>
+<p>정의: 즉, 유리수는 <strong>"두 정수의 비(${frac('a','b')} 형태, b≠0)로 나타낼 수 있는 수"</strong>를 말합니다.</p>
 <p><strong>(2) '밀집성(Density)' 실험</strong><br>
 아이들에게 생각할 거리를 던지세요.</p>
 <ul>
@@ -446,11 +594,11 @@ const TOPICS = [
 </div>
 
 <div class="guide-step">
-<h4>🕐 3. 하크니스 토론 (Harkness Discussion) (15분)</h4>
+<h4>🕐 3. 이어말하기 토론 (Harkness Discussion) (15분)</h4>
 <p><strong>주제: 0.999…은 정말로 1인가?</strong></p>
 <p>이 질문은 미국 사립학교 수학 수업의 단골 소재입니다. 아이들이 서로 논쟁하게 두세요.</p>
 <ul>
-<li><strong>논리 A (유리수적 접근):</strong> 1/3 = 0.333… 이다. 양변에 3을 곱하면 3/3 = 0.999… 이 된다. 그런데 3/3은 1이다. 따라서 0.999… = 1이다.</li>
+<li><strong>논리 A (유리수적 접근):</strong> ${frac(1,3)} = 0.333… 이다. 양변에 3을 곱하면 ${frac(3,3)} = 0.999… 이 된다. 그런데 ${frac(3,3)}은 1이다. 따라서 0.999… = 1이다.</li>
 <li><strong>논리 B (직관적 접근):</strong> "아무리 9가 많아도 1보다는 아주 조금이라도 작지 않을까요?"</li>
 </ul>
 <p><strong>교사의 개입:</strong> "유리수의 정의에 따르면, 두 수 사이에 다른 유리수가 존재하지 않는다면 그 두 수는 같은 수야. 0.999…와 1 사이에 다른 숫자를 넣을 수 있니?"</p>
@@ -470,12 +618,12 @@ const TOPICS = [
 
 <div class="answer-box">
 <strong>[정답 가이드]</strong><br>
-1, 2, 3은 모두 유리수입니다. (−5 = −5/1, 0 = 0/1, 0.333… = 1/3)<br>
+1, 2, 3은 모두 유리수입니다. (−5 = −${frac(5,1)}, 0 = ${frac(0,1)}, 0.333… = ${frac(1,3)})<br>
 하지만 <strong>π</strong>는 아무리 노력해도 정수/정수 꼴로 만들 수 없으므로 유리수가 아닙니다.<br>
 (이것이 다음 날 배울 내용의 복선이 됩니다.)
 </div>
 
-<h3>🗣️ 하크니스 토론 실전 시나리오: "유리수는 완벽한가?"</h3>
+<h3>🗣️ 이어말하기 토론 실전 시나리오: "유리수는 완벽한가?"</h3>
 
 <div class="highlight">칠판에는 딱 한 문장만 적혀 있습니다:<br>
 <strong>"수직선 위의 모든 점은 유리수로 나타낼 수 있는가?"</strong><br>
@@ -488,7 +636,7 @@ const TOPICS = [
 
 <div class="guide-step">
 <h4>학생 B (반론)</h4>
-"A의 말도 일리가 있지만, '무수히 많다'는 게 '빈틈이 없다'는 뜻은 아니라고 생각해. 예를 들어, 피타고라스 정리를 써서 한 변이 1인 직사각형의 대각선 길이를 구하면 √2가 나오잖아. 이 길이는 분명히 수직선 위에 존재하는데, 이걸 정수 분의 정수(a/b) 꼴로 나타낼 수 있어? 난 없다고 들었어."
+"A의 말도 일리가 있지만, '무수히 많다'는 게 '빈틈이 없다'는 뜻은 아니라고 생각해. 예를 들어, 피타고라스 정리를 써서 한 변이 1인 직사각형의 대각선 길이를 구하면 √2가 나오잖아. 이 길이는 분명히 수직선 위에 존재하는데, 이걸 정수 분의 정수(${frac('a','b')}) 꼴로 나타낼 수 있어? 난 없다고 들었어."
 </div>
 
 <div class="guide-step">
@@ -498,7 +646,7 @@ const TOPICS = [
 
 <div class="guide-step">
 <h4>학생 D (심화 질문)</h4>
-"잠깐, 그럼 우리가 아까 논쟁한 0.999… = 1 문제는 어떻게 돼? 0.999…는 유리수야? 만약 유리수라면, 1과의 사이에 '빈틈'이 없으니까 두 수는 같은 점이어야 해. 하지만 유리수가 아닌 무언가가 그 사이에 끼어들 여지가 있다면?"
+"잠깐, 그럼 우리가 아까 논쟁한 0.999… = 1 문제는 어떻게 돼? 만약 0.999…와 1이 서로 다른 두 유리수라면, 아까 배운 밀집성에 의해 그 둘 사이에 반드시 또 다른 유리수가 있어야 하잖아. 근데 그 사이에 들어갈 수 있는 수를 아무리 찾아도 안 나와 — 그럼 애초에 이 둘이 다른 두 점이 아니었다는 뜻 아닐까?"
 </div>
 
 <div class="guide-step">
@@ -520,7 +668,7 @@ const TOPICS = [
 </div>
 
 <div class="tip-box">
-<strong>② 하크니스 테이블(Harkness Table) 기록</strong><br>
+<strong>② 이어말하기 테이블(Harkness Table) 기록</strong><br>
 토론하는 동안 누가 누구에게 질문했는지, 누가 대화를 주도했는지 선으로 연결하며 기록하세요. 수업 후 이 '대화 지도'를 보여주면 아이들은 자신의 참여도를 객관적으로 보게 됩니다.
 </div>
 
@@ -543,7 +691,7 @@ const TOPICS = [
 
 <div class="guide-step">
 <h4>1. Problem-Based Learning (문제 기반 학습)</h4>
-<p><strong>반영 내용:</strong> 수업 시작 부분의 <strong>"0.333…과 1/3은 정확히 같은 것일까?"</strong>라는 질문입니다.</p>
+<p><strong>반영 내용:</strong> 수업 시작 부분의 <strong>"0.333…과 ${frac(1,3)}은 정확히 같은 것일까?"</strong>라는 질문입니다.</p>
 <p><strong>효과:</strong> 단순히 "유리수는 분수다"라고 정의를 암기시키는 대신, 아이들이 이미 알고 있는 소수와 분수의 관계에 의문을 갖게 하여 스스로 논리를 세우게 유도했습니다.</p>
 </div>
 
@@ -575,10 +723,10 @@ const TOPICS = [
   }
   ,
   // ── 1주차: 수의 체계와 논리적 사고 ──
-  { id:'day02', day:2, week:1, title:'비율과 백분율의 실전 응용', titleEn:'Ratios, Rates & Percents', desc:'두 양의 관계를 수로 표현하는 법 — 금융·건축·과학의 공통 언어', locked:false,
+  { id:'day02', day:2, week:1, title:'비율과 백분율의 실전 응용', titleEn:'Ratios, Rates & Percents', desc:'두 양의 관계를 수로 표현하는 법 — 금융·건축·과학의 공통 언어', level:'mid', locked:false,
     cards: {
       h: {
-        tag: '🏛️ 하크니스 원탁',
+        tag: '🗣️ 이어말하기 원탁',
         body: `<div class="question">할인율 20%에 추가 할인 10%를 하면 총 30% 할인일까?</div>
 
 <h3>📜 오늘의 규칙</h3>
@@ -599,10 +747,10 @@ const TOPICS = [
 <li><strong>기준값(Base Value)</strong>: 퍼센트가 적용되는 기준 — 이것이 바뀌면 결과도 바뀐다</li>
 </ul>
 
-<h3>💬 하크니스 토론 질문</h3>
+<h3>💬 이어말하기 토론 질문</h3>
 <div class="question">비율(Ratio)과 분수(Fraction)는 같은 개념일까, 다른 개념일까?</div>
-<div class="highlight">힌트: 남녀 비율 3:2를 분수로 쓰면 3/2인데, 이것이 "전체의 3/2"를 의미하는가?</div>`,
-        ans: `<h3>🏛️ 하크니스 원탁 — 토론 정리</h3>
+<div class="highlight">힌트: 남녀 비율 3:2를 분수로 쓰면 ${frac(3,2)}인데, 이것이 "전체의 ${frac(3,2)}"를 의미하는가?</div>`,
+        ans: `<h3>🗣️ 이어말하기 원탁 — 토론 정리</h3>
 
 <h3>🎙️ 필립스 토론 현장: 마야·리암·소피아·노아</h3>
 <div class="guide-step">
@@ -619,26 +767,26 @@ const TOPICS = [
 </div>
 <div class="guide-step">
 <h4>노아(Noah) — 계산</h4>
-"80에서 100으로 가려면 20이 더 필요하니까, 80에 대한 20의 비 = 20/80 = 1/4 → 25%를 올려야 하네!"
+"80에서 100으로 가려면 20이 더 필요하니까, 80에 대한 20의 비 = ${frac(20,80)} = ${frac(1,4)} → 25%를 올려야 하네!"
 </div>
 
 <h3>🔑 핵심 결론</h3>
 <div class="highlight">비율(Ratio) ≠ 분수(Fraction)<br>
 비: 부분 대 부분 (Part-to-Part) — 예: 남녀 3:2<br>
-분수: 부분 대 전체 (Part-to-Whole) — 예: 전체의 3/5<br>
+분수: 부분 대 전체 (Part-to-Whole) — 예: 전체의 ${frac(3,5)}<br>
 → 문맥에 따라 다른 개념이지만 수학적으로 같은 형태로 쓸 수 있다</div>
 
 <h3>🎯 Exit Ticket</h3>
 <div class="highlight">주식이 첫날 50% 폭락, 둘째 날 50% 폭등 → 본전인가 손해인가?<br>
 <strong>정답: 손해.</strong> 100 × 0.5 = 50 → 50 × 1.5 = 75. 기준값이 달라졌기 때문.</div>
 
-<div class="highlight">🔙 출발점: 퍼센트의 '기준값(Base)'이 무엇인지 항상 확인하라. 같은 숫자라도 기준이 다르면 결과가 다르다.</div>`
+<div class="highlight">🔙 출발점: 퍼센트의 '기준값(Base)'이 무엇인지 항상 확인하라. <span class="key-term">같은 숫자라도 기준이 다르면 결과가 다르다</span>.</div>`
       },
       a: {
-        tag: '🏛️ 아고라 광장',
+        tag: '⚖️ 찬반 대결 광장',
         body: `<div class="question">20% 할인 후 10% 추가 할인 = 총 30% 할인인가, 28% 할인인가?</div>
 
-<h3>🏛️ 아고라 광장이란?</h3>
+<h3>⚖️ 찬반 대결 광장이란?</h3>
 <div class="highlight">그리스 아테네의 공개 광장. 두 진영이 대립하며, 투표로 승자를 결정한다.</div>
 
 <h3>⚔️ 오늘의 대립</h3>
@@ -666,7 +814,7 @@ const TOPICS = [
 <li><strong>기준값 이동</strong>: 100 → 80(−20%) → 72(−10% of 80) = 총 28% 할인</li>
 <li><strong>퍼센트포인트(%p) vs 퍼센트(%)</strong>: 20%+10%=30%p 이지만, 결과는 28%</li>
 </ul>`,
-        ans: `<h3>🏛️ 아고라 광장 — 논점 정리</h3>
+        ans: `<h3>⚖️ 찬반 대결 광장 — 논점 정리</h3>
 
 <h3>B 진영 — "28%"의 증명</h3>
 <div class="highlight">100 × (1 − 0.20) × (1 − 0.10) = 100 × 0.80 × 0.90 = 72<br>
@@ -679,15 +827,15 @@ const TOPICS = [
 <li>A 진영의 직관은 단순 덧셈의 함정 — 퍼센트는 상대적이다</li>
 </ul>
 
-<h3>🔑 아고라의 결론</h3>
+<h3>🔑 찬반 대결의 결론</h3>
 <div class="highlight">수학적으로: <strong>B 진영 승리 (28%)</strong><br>
 실생활 적용: 광고의 "추가 할인"은 항상 바뀐 기준에 적용된다 → 소비자 주의<br>
 → "기준값이 무엇인가?"를 먼저 묻는 습관이 수학적 사고의 핵심이다.</div>
 
-<div class="highlight">🔙 핵심: 퍼센트(%)는 언제나 기준값(Base)에 상대적이다. 기준이 바뀌면 같은 숫자도 다른 결과를 낳는다.</div>`
+<div class="highlight">🔙 핵심: 퍼센트(%)는 언제나 기준값(Base)에 상대적이다. <span class="key-term">기준이 바뀌면 같은 숫자도 다른 결과를 낳는다</span>.</div>`
       },
       m: {
-        tag: '🔬 미네르바 세미나',
+        tag: '🔄 거꾸로 세미나',
         body: `<div class="question">🔬 사전 과제 (세미나 전 반드시 완료)</div>
 
 <h3>① 다음을 계산하시오</h3>
@@ -701,7 +849,7 @@ const TOPICS = [
 남녀 비율 3:2 / 합격률 75% / 속력 60km/h / 농도 10%<br>
 → Ratio(비) / Rate(율) / Percent(백분율) 로 분류하고 이유 쓰기
 
-<h3>🔬 미네르바 세미나 방식</h3>
+<h3>🔄 거꾸로 세미나 방식</h3>
 <div class="highlight">강의 없음. 사전 학습 완료 후 세미나. 교사는 질문만 한다.</div>
 
 <h3>📊 실시간 Poll</h3>
@@ -717,7 +865,7 @@ const TOPICS = [
 <li><strong>일반화(Generalizing)</strong>: a% 할인 후 b% 할인의 최종 할인율 공식은?</li>
 <li><strong>전이(Transfer)</strong>: 이 원리가 복리 계산에서 어떻게 나타나는가?</li>
 </ul>`,
-        ans: `<h3>🔬 미네르바 세미나 — 정리</h3>
+        ans: `<h3>🔄 거꾸로 세미나 — 정리</h3>
 
 <h3>① 계산 정답</h3>
 <table>
@@ -735,11 +883,11 @@ const TOPICS = [
 
 <h3>🧠 HC 정리</h3>
 <ul>
-<li><strong>일반화 공식</strong>: a% 후 b% 할인 = (1−a/100)(1−b/100) 적용 → a+b보다 항상 작다</li>
-<li><strong>복리와의 연결</strong>: 매년 r%씩 성장 = (1+r/100)ⁿ — 기준값이 매번 바뀐다</li>
+<li><strong>일반화 공식</strong>: a% 후 b% 할인 = (1−${frac('a','100')})(1−${frac('b','100')}) 적용 → a+b보다 항상 작다</li>
+<li><strong>복리와의 연결</strong>: 매년 r%씩 성장 = (1+${frac('r','100')})ⁿ — 기준값이 매번 바뀐다</li>
 </ul>
 
-<div class="highlight">🔙 FC (핵심 개념): 퍼센트는 반드시 기준값(Base)이 있다. 기준값을 먼저 확인하는 것이 비율 문제의 출발점이다.</div>`
+<div class="highlight">🔙 FC (핵심 개념): 퍼센트는 반드시 기준값(Base)이 있다. <span class="key-term">기준값을 먼저 확인하는 것이 비율 문제의 출발점이다</span>.</div>`
       },
       e: `<div class="emergency-card">
 
@@ -811,10 +959,10 @@ const TOPICS = [
 </div>
 
 <div class="guide-step">
-<h4>🕐 3. 하크니스 토론 (20분)</h4>
+<h4>🕐 3. 이어말하기 토론 (20분)</h4>
 <p><strong>토론 시나리오 — 마야·리암·소피아·노아</strong></p>
 <p>학생 A: "비율은 단순한 분수랑 달라요. 분수는 전체 중의 일부(Part-to-Whole)를 말하지만, 비는 부분과 부분(Part-to-Part)을 비교할 수도 있잖아요?"</p>
-<p>학생 B: "맞아. 남녀 비율이 3:2인 건 분수로 3/2라고 쓸 수 있지만, 그게 '전체의 3/5'를 의미하진 않지."</p>
+<p>학생 B: "맞아. 남녀 비율이 3:2인 건 분수로 ${frac(3,2)}라고 쓸 수 있지만, 그게 '전체의 ${frac(3,5)}'를 의미하진 않지."</p>
 <p>학생 C: "그럼 백분율은 왜 쓰는 걸까? 그냥 분수로 쓰면 안 돼?"</p>
 <p>학생 D: "기준이 다르면 비교가 안 되니까! 만점이 각각 80점, 100점이라면 백분율로 바꿔야 누가 더 잘했는지 보이지."</p>
 </div>
@@ -847,10 +995,283 @@ const TOPICS = [
       }
     }
   },
-  { id:'day03', day:3, week:1, title:'지수 법칙과 과학적 표기법', titleEn:'Exponents & Scientific Notation', desc:'10억을 10⁹으로 쓰는 이유 — 수의 크기를 다루는 새로운 언어', locked:false,
+  { id:'day02b', day:'2B', week:1, title:'비율 vs 분수 — 부분 대 부분인가, 부분 대 전체인가', titleEn:'Ratio vs Fraction', desc:'3:2를 3/2라고 쓰면 안 되는 이유 — 비교 대상이 다르다', level:'mid', locked:false,
     cards: {
       h: {
-        tag: '🏛️ 하크니스 원탁',
+        tag: '🗣️ 이어말하기 원탁',
+        body: `<div class="question">어느 마을에 일하는 사람(생산가능인구) 100명과, 일하지 않고 보살핌을 받는 사람(부양인구) 40명이 있다. 이 마을의 "부양비"는 얼마일까?</div>
+
+<h3>📜 오늘의 규칙</h3>
+<ul>
+<li>발언 전 앞 사람의 말을 한 문장으로 요약한다</li>
+<li>수식보다 이유를 먼저 말한다</li>
+<li>반론은 "나는 다르게 생각해"로 시작한다</li>
+</ul>
+
+<h3>🌱 오늘의 탐구 문제</h3>
+<div class="highlight">부양비(dependency ratio)는 통계청·국제기구가 실제로 인구 구조를 나타낼 때 쓰는 지표다. 생산가능인구 100명, 부양인구 40명인 마을의 부양비를 구하려고 한다. 전체 인구는 100+40=140명인데, 40을 무엇으로 나눠야 할까 — 140일까, 100일까?</div>
+
+<h3>🔑 핵심 개념</h3>
+<ul>
+<li><strong>Ratio(비)</strong>: 두 양의 "몇 배 관계"를 나타낸다. 비교하는 대상 두 개를 무엇으로 정하느냐에 따라 같은 상황도 다른 수치가 된다.</li>
+<li><strong>기준량</strong>: "무엇을 1(또는 100)로 볼 것인가" — 전체가 항상 기준량인 것은 아니다.</li>
+</ul>
+
+<h3>💬 이어말하기 토론 질문</h3>
+<div class="question">부양비는 왜 "부양인구 ÷ 전체 인구"가 아니라 "부양인구 ÷ 생산가능인구"로 정의될까?</div>
+<div class="highlight">힌트: 부양비가 알려주고 싶은 것은 "일하는 사람 한 명이 몇 명을 먹여살리는가"이다.</div>`,
+        ans: `<h3>🗣️ 이어말하기 원탁 — 토론 정리</h3>
+
+<h3>🎙️ 필립스 토론 현장: 마야·리암·소피아·노아</h3>
+<div class="guide-step">
+<h4>마야 — 첫 시도</h4>
+"전체 인구가 140명이니까, 부양비는 부양인구 40 나누기 전체 140 아니야? ${frac(40,140)}"
+</div>
+<div class="guide-step">
+<h4>리암 — 문제 발견</h4>
+"어? 그런데 실제 통계에서 부양비를 찾아보니 그렇게 안 나와 있어. '생산가능인구 100명당 부양인구 수'라고 정의돼 있던데? 그럼 ${frac(40,100)}이야."
+</div>
+<div class="guide-step">
+<h4>소피아 — 원인 분석</h4>
+"둘이 답이 다른 이유는 '무엇을 기준으로 삼았는지'가 다르기 때문이야. 마야는 '전체 중 부양인구의 비중'을 구했고, 리암이 찾은 정의는 '일하는 사람 한 명이 몇 명을 부양하는가'를 구한 거야. 질문 자체가 다른 거지."
+</div>
+<div class="guide-step">
+<h4>노아 — 재정의</h4>
+"그러니까 기준량은 '전체'가 아니라 '내가 알고 싶은 질문에 맞는 대상'이어야 하는구나. 부양비가 궁금한 건 '일하는 사람의 부담'이니까, 기준량도 '일하는 사람 수'가 되는 거야. 전체 인구로 나누면 다른 질문(전체 중 부양인구 비중)에 대한 답이 되는 거고."
+</div>
+
+<h3>🔑 핵심 결론</h3>
+<div class="highlight">부양비 = 부양인구 ÷ 생산가능인구 = ${frac(40,100)} = 40%<br>
+(전체 인구로 나눈 ${frac(40,140)}은 다른 개념 — "전체 중 부양인구의 비중"이다)<br>
+→ 기준량은 저절로 정해지는 게 아니라, "어떤 질문에 답하려는가"에 따라 선택된다</div>
+
+<h3>🌍 실제 세계에서도</h3>
+<div class="highlight">실업률(unemployment rate)도 똑같은 함정이 있다. 실업률은 "전체 인구 중 실업자 비율"이 아니라, "경제활동인구(일할 의사가 있는 사람) 중 실업자 비율"로 정의된다. 전체 인구로 나누면 실업률이 실제보다 훨씬 낮게 나와버린다 — 어린이·은퇴자처럼 애초에 구직 의사가 없는 사람까지 분모에 들어가기 때문이다.</div>
+
+<h3>🎯 Exit Ticket</h3>
+<div class="question">어느 지역의 경제활동인구가 500명이고, 그중 실업자가 25명이다. 실업률을 구하시오. (먼저 기준량이 무엇인지 밝히고 계산할 것)</div>
+<div class="highlight">기준량: 경제활동인구(500명) — 전체 인구가 아니다.<br>
+실업률 = ${frac(25,500)} = 5%</div>
+
+<div class="highlight">🔙 출발점: 비율의 두 수는 "서로를 비교"하지만, 분수는 "부분을 전체와 비교"한다. 그런데 "전체"가 항상 자연스럽게 정해지는 건 아니다 — <span class="key-term">기준량은 "어떤 질문에 답하려는가"에 따라 선택해야 한다</span>(부양비는 생산가능인구, 실업률은 경제활동인구가 기준량).</div>`
+      },
+      a: {
+        tag: '⚖️ 찬반 대결 광장',
+        body: `<div class="question">20% 할인 후 10% 추가 할인 = 총 30% 할인인가, 28% 할인인가?</div>
+
+<h3>⚖️ 찬반 대결 광장이란?</h3>
+<div class="highlight">그리스 아테네의 공개 광장. 두 진영이 대립하며, 투표로 승자를 결정한다.</div>
+
+<h3>⚔️ 오늘의 대립</h3>
+<ul>
+<li><strong>A 진영 — "30%와 같다"</strong>: 20+10=30이니까 결과는 같다</li>
+<li><strong>B 진영 — "28%로 다르다"</strong>: 기준값이 바뀌므로 30%가 아니다</li>
+</ul>
+
+<h3>📣 광장의 규칙</h3>
+<ul>
+<li>발언 시간: 최대 1분</li>
+<li>수, 계산, 실생활 사례로 근거를 댄다</li>
+<li>마지막엔 전체 표결</li>
+</ul>
+
+<h3>🌿 대화 씨앗</h3>
+<ul>
+<li>100원짜리 물건을 20% 깎으면 80원. 80원의 10%는 8원. 그럼 최종 가격은?</li>
+<li>쇼핑몰이 "처음부터 28% 할인"이 아닌 "20% + 추가 10%"라고 광고하는 이유는?</li>
+<li>복리와 단리의 차이도 같은 원리인가?</li>
+</ul>
+
+<h3>🔑 핵심 개념 연결</h3>
+<ul>
+<li><strong>기준값 이동</strong>: 100 → 80(−20%) → 72(−10% of 80) = 총 28% 할인</li>
+<li><strong>퍼센트포인트(%p) vs 퍼센트(%)</strong>: 20%+10%=30%p 이지만, 결과는 28%</li>
+</ul>`,
+        ans: `<h3>⚖️ 찬반 대결 광장 — 논점 정리</h3>
+
+<h3>B 진영 — "28%"의 증명</h3>
+<div class="highlight">100 × (1 − 0.20) × (1 − 0.10) = 100 × 0.80 × 0.90 = 72<br>
+→ 100 − 72 = 28 → <strong>총 28% 할인</strong></div>
+
+<h3>A 진영 — 직관의 함정</h3>
+<ul>
+<li>20+10=30이라는 산술은 기준값이 고정되어 있다고 가정한다</li>
+<li>첫 번째 할인 후 기준값(Base)이 80으로 바뀐다는 것을 놓쳤다</li>
+<li>A 진영의 직관은 단순 덧셈의 함정 — 퍼센트는 상대적이다</li>
+</ul>
+
+<h3>🔑 찬반 대결의 결론</h3>
+<div class="highlight">수학적으로: <strong>B 진영 승리 (28%)</strong><br>
+실생활 적용: 광고의 "추가 할인"은 항상 바뀐 기준에 적용된다 → 소비자 주의<br>
+→ "기준값이 무엇인가?"를 먼저 묻는 습관이 수학적 사고의 핵심이다.</div>
+
+<div class="highlight">🔙 핵심: 퍼센트(%)는 언제나 기준값(Base)에 상대적이다. <span class="key-term">기준이 바뀌면 같은 숫자도 다른 결과를 낳는다</span>.</div>`
+      },
+      m: {
+        tag: '🔄 거꾸로 세미나',
+        body: `<div class="question">🔬 사전 과제 (세미나 전 반드시 완료)</div>
+
+<h3>① 다음을 계산하시오</h3>
+<div class="highlight">
+1. 10만 원짜리 상품을 30% 할인하면 얼마인가?<br>
+2. 70만 원에서 10% 할인 후 다시 10% 할인하면 최종 가격은?<br>
+3. 어떤 수의 25%가 50이라면, 그 수는?
+</div>
+
+<h3>② 비율 분류</h3>
+남녀 비율 3:2 / 합격률 75% / 속력 60km/h / 농도 10%<br>
+→ Ratio(비) / Rate(율) / Percent(백분율) 로 분류하고 이유 쓰기
+
+<h3>🔄 거꾸로 세미나 방식</h3>
+<div class="highlight">강의 없음. 사전 학습 완료 후 세미나. 교사는 질문만 한다.</div>
+
+<h3>📊 실시간 Poll</h3>
+<ul>
+<li>① 20% 할인 + 10% 할인 = 30% 할인이다</li>
+<li>② 20% 할인 + 10% 할인 = 28% 할인이다</li>
+<li>③ 상황에 따라 다르다</li>
+</ul>
+
+<h3>🧠 HC (사고 습관) 체크</h3>
+<ul>
+<li><strong>정밀성(Precision)</strong>: "퍼센트"와 "퍼센트포인트"는 다른가?</li>
+<li><strong>일반화(Generalizing)</strong>: a% 할인 후 b% 할인의 최종 할인율 공식은?</li>
+<li><strong>전이(Transfer)</strong>: 이 원리가 복리 계산에서 어떻게 나타나는가?</li>
+</ul>`,
+        ans: `<h3>🔄 거꾸로 세미나 — 정리</h3>
+
+<h3>① 계산 정답</h3>
+<table>
+<tr><th>문제</th><th>정답</th><th>풀이</th></tr>
+<tr><td>10만 원 30% 할인</td><td>7만 원</td><td>100,000 × 0.7 = 70,000</td></tr>
+<tr><td>70만 원 10%↓ 후 10%↓</td><td>567,000원</td><td>700,000 × 0.9 × 0.9 = 567,000</td></tr>
+<tr><td>25%가 50인 수</td><td>200</td><td>x × 0.25 = 50 → x = 200</td></tr>
+</table>
+
+<h3>② 비율 분류 정답</h3>
+<div class="highlight">남녀 3:2 → Ratio(비, Part-to-Part)<br>
+합격률 75% → Percent(백분율)<br>
+속력 60km/h → Rate(율, 다른 단위 비교)<br>
+농도 10% → Percent(백분율)</div>
+
+<h3>🧠 HC 정리</h3>
+<ul>
+<li><strong>일반화 공식</strong>: a% 후 b% 할인 = (1−${frac('a','100')})(1−${frac('b','100')}) 적용 → a+b보다 항상 작다</li>
+<li><strong>복리와의 연결</strong>: 매년 r%씩 성장 = (1+${frac('r','100')})ⁿ — 기준값이 매번 바뀐다</li>
+</ul>
+
+<div class="highlight">🔙 FC (핵심 개념): 퍼센트는 반드시 기준값(Base)이 있다. <span class="key-term">기준값을 먼저 확인하는 것이 비율 문제의 출발점이다</span>.</div>`
+      },
+      e: `<div class="emergency-card">
+
+  <div class="em-row" style="border-color:#6366f1">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#818cf8;font-size:.8rem;margin-bottom:6px">🔇 순간 1. "그냥 더하면 되잖아요" — 직관에 갇힌 학생</div>
+      <div style="font-size:.72rem;color:rgba(239,68,68,.9);margin-bottom:6px">✗ 하지 말 것: "틀렸어. 20+10은 28이야"<br>
+      <span style="color:rgba(255,255,255,.4);font-size:.68rem">→ 정정해줘도 왜 틀렸는지 모릅니다.</span></div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것: 직접 계산하게 한다.</div>
+      <div class="em-action">"100원짜리 물건을 실제로 계산기로 해봐. 20% 깎고, 그 가격에서 10% 깎아봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">72가 나오면 "그럼 100에서 28% 깎은 거네?"라고 물어봅니다. 스스로 발견하게 합니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#f59e0b">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#fbbf24;font-size:.8rem;margin-bottom:6px">❌ 순간 2. 퍼센트와 퍼센트포인트를 혼동한다</div>
+      <div style="font-size:.72rem;color:rgba(255,255,255,.5);margin-bottom:4px;font-style:italic">"금리가 2%에서 3%로 올랐어요. 50% 오른 건가요, 1% 오른 건가요?"</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"둘 다 맞아. 단위가 다를 뿐이야. 뉴스에서는 뭐라고 할 것 같아?"</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">퍼센트포인트(%p) = 절대적 차이 / 퍼센트(%) = 상대적 변화율. 둘 다 옳지만 의미가 다릅니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#10b981">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#34d399;font-size:.8rem;margin-bottom:6px">📢 순간 3. "이걸 실제로 어디서 써요?" — 동기 저하</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"지금 당장 쇼핑몰 앱 켜봐. '최대 50% + 추가 10%' 광고 있지? 실제 할인율이 몇 %인지 계산해봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">실시간 실생활 연결이 가장 강력한 동기부여입니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#3b82f6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#60a5fa;font-size:.8rem;margin-bottom:6px">🔀 순간 4. 계산에만 집중하고 개념을 놓친다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"계산기 치우고 — 왜 28%가 되는지 말로 설명해봐. '기준값'이라는 단어를 써서."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">수식 없이 언어로 설명할 수 있어야 개념을 이해한 것입니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#8b5cf6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#a78bfa;font-size:.8rem;margin-bottom:6px">🏁 순간 5. 수업을 끝내야 한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"오늘 배운 것 중 내일 부모님한테 자랑할 수 있는 것 하나만 말해봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">설명할 수 있으면 배운 것이고, 설명 못 하면 더 배워야 합니다.</div>
+    </div>
+  </div>
+
+</div>`,
+      g: {
+        tag: '🍎 수업 가이드',
+        body: `<div class="question">Day 2 수업 지도안 · 비율과 백분율 — 원장님 스크립트</div>
+
+<div class="guide-step">
+<h4>🕐 1. 도입: 생각 열기 (5분)</h4>
+<p><strong>(교사 질문)</strong> "여러분, A 백화점은 모든 품목 30% 할인이고, B 백화점은 20% 할인한 뒤에 계산대에서 추가로 10%를 더 깎아준대요. 두 백화점의 할인 혜택은 같을까요?"</p>
+<p>아이들의 반응: "똑같이 30% 아니에요?", "아니요, 뭔가 다를 것 같아요!"</p>
+<p><strong>해설:</strong> 실제 계산(100×0.8×0.9=72)을 통해 추가 할인이 28% 할인임을 보여주며, '기준값의 변화'가 왜 중요한지 일깨워줍니다.</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 2. 핵심 개념 (15분)</h4>
+<p><strong>Ratio(비)</strong>: 두 양의 크기를 비교하는 것 (a:b)</p>
+<p><strong>Rate(율)</strong>: 서로 다른 단위의 비 (예: 속력 — km/h)</p>
+<p><strong>Percent(백분율)</strong>: 기준(분모)을 100으로 고정한 비</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 3. 이어말하기 토론 (20분)</h4>
+<p><strong>토론 시나리오 — 마야·리암·소피아·노아</strong></p>
+<p>학생 A: "비율은 단순한 분수랑 달라요. 분수는 전체 중의 일부(Part-to-Whole)를 말하지만, 비는 부분과 부분(Part-to-Part)을 비교할 수도 있잖아요?"</p>
+<p>학생 B: "맞아. 남녀 비율이 3:2인 건 분수로 ${frac(3,2)}라고 쓸 수 있지만, 그게 '전체의 ${frac(3,5)}'를 의미하진 않지."</p>
+<p>학생 C: "그럼 백분율은 왜 쓰는 걸까? 그냥 분수로 쓰면 안 돼?"</p>
+<p>학생 D: "기준이 다르면 비교가 안 되니까! 만점이 각각 80점, 100점이라면 백분율로 바꿔야 누가 더 잘했는지 보이지."</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 4. 마무리 (5분)</h4>
+<p><strong>Exit Ticket:</strong> "어떤 주식이 첫날 50% 폭락하고, 둘째 날 50% 폭등했다. 이 주식을 산 사람은 본전일까, 아니면 손해일까? 계산 과정 없이 '기준값'의 원리로 설명하시오."</p>
+</div>`,
+        ans: `<h3>🍎 수업 가이드 — 정답 및 교사 팁</h3>
+
+<div class="answer-box">
+<strong>[Exit Ticket 정답]</strong><br>
+손해. 100 × 0.5 = 50 → 50 × 1.5 = 75<br>
+50% 폭락의 기준은 100, 50% 폭등의 기준은 50. 기준값이 달라졌으므로 손해다.
+</div>
+
+<h3>💡 수업 운영 팁</h3>
+<div class="tip-box">
+<strong>① 계산기 활용</strong><br>
+복잡한 퍼센트 계산은 계산기를 쓰게 해도 좋습니다. 중요한 건 "어떤 식을 세워야 하는가"입니다.
+</div>
+<div class="tip-box">
+<strong>② 뉴스 기사 활용</strong><br>
+인플레이션 5% 상승, 시청률 10%p 하락 — '퍼센트'와 '퍼센트포인트'의 차이를 토론하게 해보세요.
+</div>
+<div class="tip-box">
+<strong>③ 마무리 질문</strong><br>
+"설탕물 10%와 20%를 섞으면 왜 15%가 되지 않을까? (양이 다를 때)" — 기준값 개념 심화.
+</div>`
+      }
+    }
+  },
+  { id:'day03', day:3, week:1, title:'지수 법칙과 과학적 표기법', titleEn:'Exponents & Scientific Notation', desc:'10억을 10⁹으로 쓰는 이유 — 수의 크기를 다루는 새로운 언어', level:'mid', locked:false,
+    cards: {
+      h: {
+        tag: '🗣️ 이어말하기 원탁',
         body: `<div class="question">종이 한 장을 42번 반으로 접으면 어디까지 닿을까?</div>
 
 <h3>📜 오늘의 규칙</h3>
@@ -871,10 +1292,10 @@ const TOPICS = [
 <li><strong>과학적 표기법</strong>: 1.5 × 10⁸ km (태양-지구 거리), 5.0 × 10⁻¹¹ m (수소 원자 반지름)</li>
 </ul>
 
-<h3>💬 하크니스 토론 질문</h3>
+<h3>💬 이어말하기 토론 질문</h3>
 <div class="question">0의 0제곱(0⁰)은 무엇인가? 1인가, 0인가, 아니면 정의할 수 없는가?</div>
 <div class="highlight">레오: "0은 아무리 곱해도 0이니까 0⁰=0 아닌가?"<br>에밀리: "지수법칙으로 나누면 0으로 나누게 되는데, 그건 금지야. 정의 불가능?"</div>`,
-        ans: `<h3>🏛️ 하크니스 원탁 — 토론 정리</h3>
+        ans: `<h3>🗣️ 이어말하기 원탁 — 토론 정리</h3>
 
 <h3>🎙️ 필립스 토론 현장: 레오·에밀리·조슈아·소피아</h3>
 <div class="guide-step">
@@ -900,16 +1321,16 @@ const TOPICS = [
 → 수학의 규칙이 항상 모든 곳에서 통하지는 않는다는 것이 오늘의 진짜 수업이다.</div>
 
 <h3>🎯 Exit Ticket</h3>
-<div class="highlight">세균이 1분마다 2배로 증식, 병이 가득 차는 데 60분이 걸렸다면 절반(1/2)만큼 찬 시간은?<br>
+<div class="highlight">세균이 1분마다 2배로 증식, 병이 가득 차는 데 60분이 걸렸다면 절반(${frac(1,2)})만큼 찬 시간은?<br>
 <strong>정답: 59분.</strong> 60분에 가득 찼으므로 59분에 절반이었다. (지수적 성장의 역방향 사고)</div>
 
-<div class="highlight">🔙 출발점: 지수는 '반복 곱셈'의 압축 표기다. 이 압축이 우주의 크기와 원자의 세계를 같은 언어로 다루게 해준다.</div>`
+<div class="highlight">🔙 출발점: 지수는 '반복 곱셈'의 압축 표기다. <span class="key-term">이 압축이 우주의 크기와 원자의 세계를 같은 언어로 다루게 해준다</span>.</div>`
       },
       a: {
-        tag: '🏛️ 아고라 광장',
+        tag: '⚖️ 찬반 대결 광장',
         body: `<div class="question">지수적 성장(Exponential Growth)은 인류에게 축복인가, 위협인가?</div>
 
-<h3>🏛️ 아고라 광장</h3>
+<h3>⚖️ 찬반 대결 광장</h3>
 <div class="highlight">오늘은 수식이 아니라 지수가 현실에서 만들어내는 결과를 놓고 토론합니다.</div>
 
 <h3>⚔️ 오늘의 대립</h3>
@@ -930,7 +1351,7 @@ const TOPICS = [
 <li><strong>기하급수적 성장</strong>: 초반엔 느리다가 어느 순간 폭발적으로 커진다</li>
 <li><strong>과학적 표기법</strong>: 극단적인 큰 수와 작은 수를 같은 언어로 다룰 수 있다</li>
 </ul>`,
-        ans: `<h3>🏛️ 아고라 광장 — 논점 정리</h3>
+        ans: `<h3>⚖️ 찬반 대결 광장 — 논점 정리</h3>
 
 <h3>A 진영 — 축복의 근거</h3>
 <ul>
@@ -946,15 +1367,15 @@ const TOPICS = [
 <li>자원 고갈: 지수적 소비 증가는 선형적 자원 증가를 앞선다</li>
 </ul>
 
-<h3>🔑 아고라의 결론</h3>
+<h3>🔑 찬반 대결의 결론</h3>
 <div class="highlight">지수적 성장은 도구이다. 복리는 저축자에겐 축복, 대출자에겐 위협.<br>
 같은 수학이 맥락에 따라 완전히 다른 결과를 낳는다.<br>
 → 수학을 아는 것이 왜 중요한지 — 오늘의 진짜 답이다.</div>
 
-<div class="highlight">🔙 핵심: 지수는 중립이다. 그것을 어떻게 쓰느냐가 축복과 위협을 가른다.</div>`
+<div class="highlight">🔙 핵심: 지수는 중립이다. <span class="key-term">그것을 어떻게 쓰느냐가 축복과 위협을 가른다</span>.</div>`
       },
       m: {
-        tag: '🔬 미네르바 세미나',
+        tag: '🔄 거꾸로 세미나',
         body: `<div class="question">🔬 사전 과제 (세미나 전 반드시 완료)</div>
 
 <h3>① 지수 법칙 패턴 찾기</h3>
@@ -972,7 +1393,7 @@ const TOPICS = [
 2. 0.000000001 (1나노미터, m)<br>
 3. 6,022,000,000,000,000,000,000,000 (아보가드로 수)
 
-<h3>🔬 미네르바 방식</h3>
+<h3>🔄 거꾸로 방식</h3>
 <div class="highlight">강의 없음. 사전 과제 기반 토론. 교사는 "왜?"만 묻는다.</div>
 
 <h3>📊 실시간 Poll</h3>
@@ -988,13 +1409,13 @@ const TOPICS = [
 <li><strong>정밀성(Precision)</strong>: 1.5 × 10⁸과 15 × 10⁷은 같은 수인가?</li>
 <li><strong>전이(Transfer)</strong>: 이 표기법이 왜 과학자들에게 필수인가?</li>
 </ul>`,
-        ans: `<h3>🔬 미네르바 세미나 — 정리</h3>
+        ans: `<h3>🔄 거꾸로 세미나 — 정리</h3>
 
 <h3>① 지수 법칙 패턴 정답</h3>
 <div class="highlight">
 (가) 지수가 1 늘어나면 값은 2배 → 지수끼리 더하기(xᵃ · xᵇ = xᵃ⁺ᵇ)<br>
 (나) 2⁰ = 1 → 2¹÷2 = 1 (나누기 패턴에서 자연스럽게 도출)<br>
-(다) 2⁻¹ = 1/2 → 음의 지수 = 역수 (xⁿ = 1/x⁻ⁿ)
+(다) 2⁻¹ = ${frac(1,2)} → 음의 지수 = 역수 (xⁿ = 1/x⁻ⁿ)
 </div>
 
 <h3>② 과학적 표기법 정답</h3>
@@ -1011,7 +1432,7 @@ const TOPICS = [
 <li>지수는 '0의 개수'를 관리한다 — 극단적인 수를 인간이 다룰 수 있게 해준다</li>
 </ul>
 
-<div class="highlight">🔙 FC (핵심 개념): 지수 법칙은 외우는 것이 아니라 '반복 곱셈'에서 패턴을 발견하는 것이다. 패턴을 발견하면 음수 지수, 분수 지수까지 자연스럽게 확장된다.</div>`
+<div class="highlight">🔙 FC (핵심 개념): 지수 법칙은 외우는 것이 아니라 '반복 곱셈'에서 패턴을 발견하는 것이다. <span class="key-term">패턴을 발견하면 음수 지수, 분수 지수까지 자연스럽게 확장된다</span>.</div>`
       },
       e: `<div class="emergency-card">
 
@@ -1082,7 +1503,7 @@ const TOPICS = [
 </div>
 
 <div class="guide-step">
-<h4>🕐 3. 하크니스 토론 (15분)</h4>
+<h4>🕐 3. 이어말하기 토론 (15분)</h4>
 <p><strong>주제: "0의 0제곱(0⁰)은 무엇인가?"</strong></p>
 <p>레오: "0은 아무리 곱해도 0이니까 0⁰=0 아닌가요?"</p>
 <p>에밀리: "지수법칙으로 나누면 0으로 나누게 되는데, 그건 금지야. 정의 불가능?"</p>
@@ -1122,21 +1543,21 @@ const TOPICS = [
       }
     }
   },
-  { id:'day04', day:4, week:1, title:'실수 체계와 무리수의 발견', titleEn:'The Real Number System & Irrationals', desc:'유리수로 채울 수 없는 수직선의 구멍 — √2는 어디에 있는가', locked:false, cards:{
+  { id:'day04', day:4, week:1, title:'실수 체계와 무리수의 발견', titleEn:'The Real Number System & Irrationals', desc:'유리수로 채울 수 없는 수직선의 구멍 — √2는 어디에 있는가', level:'mid', locked:false, cards:{
     h:{
-      tag:'🏛️ 하크니스 원탁',
+      tag:'🗣️ 이어말하기 원탁',
       body:'<strong>토론 질문:</strong> "√2는 수직선 위에 분명히 존재한다. 그렇다면 무리수는 발견된 것인가, 발명된 것인가?"<br><br><strong>레오(Leo):</strong> "수직선에 점이 찍히는데 숫자로 쓰려면 1.4142135... 끝이 안 나. 이건 비율(Ratio)의 세계를 벗어난 거잖아?"<br><br><strong>클로이(Chloe):</strong> "유리수만 알고 살았다면, 이 대각선의 길이는 존재하지만 잴 수 없는 것이 됐을 거야. 수직선에 미세한 구멍이 뚫려 있는 셈이지."<br><br><strong>조슈아(Joshua):</strong> "π도 마찬가지겠네. 세상에는 유리수보다 이름 없는 수들이 더 많은 거 아닐까?"<br><br><strong>소피아(Sophia):</strong> "유리수는 셀 수 있는 느낌인데, 무리수는 셀 수 없는 안개 같아요. 수직선은 이 안개가 걷히면서 완성되는 건가요?"',
       ans:'칸토어의 결론: 유리수보다 무리수가 훨씬 더 거대한 무한이다. 수직선은 유리수라는 점들과 무리수라는 안개가 합쳐져 빈틈없이 이어진 실선이 된다. 히파소스는 무리수의 존재를 누설했다는 이유로 수장당했다 — 수학이 목숨을 건 진리 탐구였던 시대.'
     },
     a:{
-      tag:'🏛️ 아고라',
-      body:'<strong>아고라 화두:</strong> "수직선 위에서 눈을 감고 점을 찍으면 유리수일 확률이 높을까, 무리수일 확률이 높을까?"<br><br><strong>A측 (유리수 우세):</strong> 두 정수의 비로 무한히 만들 수 있다. 어떤 두 점 사이에도 유리수가 존재한다. 이렇게 촘촘한데 어떻게 무리수가 더 많을 수 있나?<br><br><strong>B측 (무리수 우세):</strong> √2, √3, √5, π, e... 셀 수 없이 많다. 칸토어는 무리수의 무한이 유리수의 무한보다 훨씬 크다는 것을 증명했다. 유리수는 수직선에서 점유율이 사실상 0%다.',
+      tag:'⚖️ 찬반 대결',
+      body:'<strong>찬반 대결 화두:</strong> "수직선 위에서 눈을 감고 점을 찍으면 유리수일 확률이 높을까, 무리수일 확률이 높을까?"<br><br><strong>A측 (유리수 우세):</strong> 두 정수의 비로 무한히 만들 수 있다. 어떤 두 점 사이에도 유리수가 존재한다. 이렇게 촘촘한데 어떻게 무리수가 더 많을 수 있나?<br><br><strong>B측 (무리수 우세):</strong> √2, √3, √5, π, e... 셀 수 없이 많다. 칸토어는 무리수의 무한이 유리수의 무한보다 훨씬 크다는 것을 증명했다. 유리수는 수직선에서 점유율이 사실상 0%다.',
       ans:'결론: 무리수가 압도적으로 많다. 유리수는 가산 무한(셀 수 있는), 무리수는 비가산 무한(셀 수 없는). 수직선의 거의 모든 점은 무리수다. 유리수는 촘촘하지만 수직선에서 차지하는 비율은 0에 가깝다.'
     },
     m:{
-      tag:'🔬 미네르바',
-      body:'<strong>사전 과제 — 실수 체계 탐험</strong><br><br>① 컴파스 실험: 한 변이 1인 정사각형을 그리고 대각선 길이를 수직선에 옮겨라. 계산기로 그 값을 확인하라.<br><br>② 분류 게임: 유리수 / 무리수로 분류하라.<br>· √4 = ?<br>· √9 = ?<br>· √2 = ?<br>· √(1/4) = ?<br>· 0.333... = ?<br>· π = ?<br><br>③ 반례 찾기: "무리수 + 무리수 = 항상 무리수인가?" 반례를 만들어보라.',
-      ans:'② √4=2 (유리수), √9=3 (유리수), √2 (무리수), √(1/4)=1/2 (유리수), 0.333...=1/3 (유리수), π (무리수). 루트가 있다고 무조건 무리수가 아님. ③ √2+(−√2)=0 → 유리수. 반례 성립.'
+      tag:'🔄 거꾸로',
+      body:`<strong>사전 과제 — 실수 체계 탐험</strong><br><br>① 컴파스 실험: 한 변이 1인 정사각형을 그리고 대각선 길이를 수직선에 옮겨라. 계산기로 그 값을 확인하라.<br><br>② 분류 게임: 유리수 / 무리수로 분류하라.<br>· √4 = ?<br>· √9 = ?<br>· √2 = ?<br>· √(${frac(1,4)}) = ?<br>· 0.333... = ?<br>· π = ?<br><br>③ 반례 찾기: "무리수 + 무리수 = 항상 무리수인가?" 반례를 만들어보라.`,
+      ans:`② √4=2 (유리수), √9=3 (유리수), √2 (무리수), √(${frac(1,4)})=${frac(1,2)} (유리수), 0.333...=${frac(1,3)} (유리수), π (무리수). 루트가 있다고 무조건 무리수가 아님. ③ √2+(−√2)=0 → 유리수. 반례 성립.`
     },
     e:`<div class="e-card-title">🚨 Day 4 교실순간</div>
 <div class="e-situation">
@@ -1165,13 +1586,2743 @@ const TOPICS = [
       ans:'핵심 메시지: 유리수는 촘촘하지만 수직선을 채우지 못한다. 무리수는 그 빈틈의 안개다. √2+(−√2)=0이 보여주듯, 수학적 직관은 반례로 검증해야 한다. 히파소스의 비극 — 진리는 기존 질서를 위협한다.'
     }
   }},
-  { id:'day05', day:5, week:1, title:'엑서터식 문제 해결 전략', titleEn:'Problem Solving Strategies: Exeter Style', desc:'정답이 아닌 과정 — 막혔을 때 수학자는 무엇을 하는가', locked:true, cards:null },
+  { id:'day05', day:5, week:1, title:'엑서터식 문제 해결 전략', titleEn:'Problem Solving Strategies: Exeter Style', desc:'정답이 아닌 과정 — 막혔을 때 수학자는 무엇을 하는가', level:'mid', locked:false,
+    cards: {
+      h: {
+        tag: '🗣️ 이어말하기 원탁',
+        body: `<div class="question">체스판(8×8)에는 정사각형이 몇 개 있을까?</div>
+
+<h3>📜 오늘의 규칙</h3>
+<ul>
+<li>발언 전 앞 사람의 말을 한 문장으로 요약한다</li>
+<li>수식보다 이유를 먼저 말한다</li>
+<li>반론은 "나는 다르게 생각해"로 시작한다</li>
+</ul>
+
+<h3>🌱 오늘의 탐구 문제</h3>
+<svg viewBox="0 0 224 224" width="100%" style="max-width:260px;display:block;margin:10px auto" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="208" height="208" fill="rgba(255,255,255,.04)"/><line x1="8" y1="8" x2="216" y2="8" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="8" y1="8" x2="8" y2="216" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="8" y1="34" x2="216" y2="34" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="34" y1="8" x2="34" y2="216" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="8" y1="60" x2="216" y2="60" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="60" y1="8" x2="60" y2="216" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="8" y1="86" x2="216" y2="86" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="86" y1="8" x2="86" y2="216" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="8" y1="112" x2="216" y2="112" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="112" y1="8" x2="112" y2="216" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="8" y1="138" x2="216" y2="138" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="138" y1="8" x2="138" y2="216" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="8" y1="164" x2="216" y2="164" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="164" y1="8" x2="164" y2="216" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="8" y1="190" x2="216" y2="190" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="190" y1="8" x2="190" y2="216" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="8" y1="216" x2="216" y2="216" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="216" y1="8" x2="216" y2="216" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg>
+<div class="highlight">대부분 "64개"라고 답한다(칸 수). 그런데 2칸×2칸 크기의 정사각형도, 3칸×3칸 크기의 정사각형도 똑같이 "정사각형"이다. 전부 세면 몇 개일까?</div>
+
+<h3>🔑 핵심 개념</h3>
+<ul>
+<li><strong>폴리아의 문제해결 4단계</strong>: ①문제 이해 ②계획 세우기 ③계획 실행 ④돌아보기 — 1945년 수학자 조지 폴리아가 정리한 틀</li>
+<li><strong>엑서터 전략</strong>: "더 쉬운 문제를 먼저 풀어봐라" — 미국 필립스 엑서터 고등학교 수학과가 학생들에게 실제로 주는 조언</li>
+</ul>
+
+<h3>💬 이어말하기 토론 질문</h3>
+<div class="question">8×8은 너무 커서 한눈에 안 보인다. 어떻게 접근해야 할까?</div>
+<div class="highlight">힌트: 막혔을 때 수학자는 무엇을 할까?</div>`,
+        ans: `<h3>🗣️ 이어말하기 원탁 — 토론 정리</h3>
+
+<h3>🎙️ 필립스 토론 현장: 마야·리암·소피아·노아</h3>
+<div class="guide-step">
+<h4>마야 — 첫 시도</h4>
+"64개요! 칸이 64개니까요."
+</div>
+<div class="guide-step">
+<h4>리암 — 문제 발견</h4>
+"근데 2칸×2칸짜리도 정사각형이잖아요? 그것도 세야 하는 거 아니에요?"
+</div>
+<div class="guide-step">
+<h4>소피아 — 전략 제안(엑서터식)</h4>
+"8×8은 너무 복잡해요. 더 쉬운 문제부터 해볼까요? 2×2 보드로 먼저 해봐요."
+<svg viewBox="0 0 120 120" width="100%" style="max-width:160px;display:block;margin:8px auto" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="100" height="100" fill="rgba(255,255,255,.04)"/><line x1="10" y1="10" x2="110" y2="10" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="10" y1="10" x2="10" y2="110" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="10" y1="60" x2="110" y2="60" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="60" y1="10" x2="60" y2="110" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="10" y1="110" x2="110" y2="110" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="110" y1="10" x2="110" y2="110" stroke="rgba(255,255,255,.35)" stroke-width="1"/><text x="35" y="40" font-size="14" fill="#fbbf24" text-anchor="middle">1</text><text x="85" y="40" font-size="14" fill="#fbbf24" text-anchor="middle">2</text><text x="35" y="90" font-size="14" fill="#fbbf24" text-anchor="middle">3</text><text x="85" y="90" font-size="14" fill="#fbbf24" text-anchor="middle">4</text><rect x="12" y="12" width="96" height="96" fill="none" stroke="#60a5fa" stroke-width="3"/></svg>
+"2×2 보드엔 1×1짜리 4개, 그리고 보드 전체인 2×2짜리 1개. 합쳐서 5개!"
+</div>
+<div class="guide-step">
+<h4>노아 — 패턴 확장</h4>
+"그럼 3×3 보드는요? 1×1은 9개, 2×2는..."
+<svg viewBox="0 0 128 128" width="100%" style="max-width:180px;display:block;margin:8px auto" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="108" height="108" fill="rgba(255,255,255,.04)"/><rect x="13" y="13" width="66" height="66" fill="none" stroke="#f87171" stroke-width="2.5" stroke-dasharray="4,2"/><rect x="49" y="13" width="66" height="66" fill="none" stroke="#34d399" stroke-width="2.5" stroke-dasharray="4,2"/><rect x="13" y="49" width="66" height="66" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4,2"/><rect x="49" y="49" width="66" height="66" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="4,2"/><line x1="10" y1="10" x2="118" y2="10" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="10" y1="10" x2="10" y2="118" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="10" y1="46" x2="118" y2="46" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="46" y1="10" x2="46" y2="118" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="10" y1="82" x2="118" y2="82" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="82" y1="10" x2="82" y2="118" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="10" y1="118" x2="118" y2="118" stroke="rgba(255,255,255,.35)" stroke-width="1"/><line x1="118" y1="10" x2="118" y2="118" stroke="rgba(255,255,255,.35)" stroke-width="1"/><rect x="11" y="11" width="106" height="106" fill="none" stroke="#a78bfa" stroke-width="3"/></svg>
+"2×2짜리가 들어갈 수 있는 자리가 색깔별로 4곳이에요. 거기에 3×3짜리 전체 1개. 9+4+1=14개!"
+</div>
+
+<h3>🔑 핵심 결론</h3>
+<div class="highlight">패턴이 보인다: 2×2보드=1²+2²=5개, 3×3보드=1²+2²+3²=14개<br>
+→ n×n 보드의 정사각형 개수 = 1²+2²+3²+...+n²<br>
+8×8 보드 = 1²+2²+3²+4²+5²+6²+7²+8² = 1+4+9+16+25+36+49+64 = <strong>204개</strong></div>
+
+<h3>🎯 Exit Ticket</h3>
+<div class="question">4×4 체스판에는 정사각형이 몇 개 있을까? (힌트: 패턴 공식을 써보자)</div>
+<div class="highlight">정답: 1²+2²+3²+4² = 1+4+9+16 = 30개</div>
+
+<div class="highlight">🔙 출발점: 복잡한 문제 앞에서 막막할 때, <span class="key-term">"더 쉬운 경우부터 해보자"는 것 자체가 전략이다</span> — 이게 폴리아의 2단계(계획 세우기)이자 엑서터 수학과가 학생들에게 실제로 주는 첫 번째 조언이다.</div>`
+      },
+      a: {
+        tag: '⚖️ 찬반 대결 광장',
+        body: `<div class="question">수학을 잘한다는 것은 "정답을 빨리 맞히는 것"인가, "막혔을 때 포기하지 않는 것"인가?</div>
+
+<h3>⚖️ 찬반 대결 광장이란?</h3>
+<div class="highlight">그리스 아테네의 공개 광장. 두 진영이 대립하며, 투표로 승자를 결정한다.</div>
+
+<h3>⚔️ 오늘의 대립</h3>
+<ul>
+<li><strong>A 진영 — "정답이 핵심"</strong>: 시험은 결국 정답을 요구한다. 빠르고 정확하게 푸는 게 진짜 실력이다</li>
+<li><strong>B 진영 — "과정이 핵심"</strong>: 막혔을 때 무엇을 했는지가 실력을 가른다. 정답은 그 과정의 결과일 뿐이다</li>
+</ul>
+
+<h3>📣 광장의 규칙</h3>
+<ul>
+<li>발언 시간: 최대 1분</li>
+<li>실제 경험·사례로 근거를 댄다</li>
+<li>마지막엔 전체 표결</li>
+</ul>
+
+<h3>🌿 대화 씨앗</h3>
+<ul>
+<li>체스판 문제에서 "64개"라는 첫 답은 틀렸다. 이 틀린 답은 쓸모없었을까?</li>
+<li>시험 중엔 "과정 점수"가 있는 경우가 많다. 왜 정답이 아닌데도 점수를 줄까?</li>
+<li>운동선수가 "결과"만큼 "훈련 과정"을 중요하게 여기는 것과 비슷한 점이 있을까?</li>
+</ul>
+
+<h3>🔑 핵심 개념 연결</h3>
+<ul>
+<li><strong>엑서터 수학과의 실제 원칙</strong>: "풀이 방법, 수정한 과정, 검증 방식, 설명하는 능력이 정답 자체만큼 중요하다"</li>
+</ul>`,
+        ans: `<h3>⚖️ 찬반 대결 광장 — 논점 정리</h3>
+
+<h3>A 진영 — "정답이 핵심"의 근거</h3>
+<ul>
+<li>시험·경시대회는 결국 정답으로 채점된다</li>
+<li>같은 시간에 더 많이, 더 정확히 푸는 게 실전에서 유리하다</li>
+</ul>
+
+<h3>B 진영 — "과정이 핵심"의 근거</h3>
+<ul>
+<li>체스판 문제에서 "64개"는 틀렸지만, 그 틀림이 "아, 큰 정사각형도 세야 하는구나"라는 발견으로 이어졌다 — 틀린 답이 다음 단계의 재료가 됐다</li>
+<li>필립스 엑서터 수학과가 학생들에게 실제로 주는 안내문: "풀이 방법, 수정한 과정, 검증 방식, 설명 능력이 정답 자체만큼 중요하다"</li>
+<li>처음 보는 어려운 문제는 "막힘 없이 바로 정답"이 거의 불가능하다 — 막혔을 때의 전략(쉬운 경우부터, 패턴 찾기)이 없으면 새로운 문제 앞에서 그냥 멈춘다</li>
+</ul>
+
+<h3>🔑 찬반 대결의 결론</h3>
+<div class="highlight">둘 다 필요하지만 순서가 있다: <strong>막혔을 때의 전략(과정)이 있어야 정답에 도달할 수 있다.</strong><br>
+"정답이 핵심"은 결과이고, "과정이 핵심"은 그 결과를 만드는 방법이다 — 방법을 모르면 결과도 없다.</div>
+
+<div class="highlight">🔙 핵심: 틀린 첫 시도("64개")는 실패가 아니라 문제를 이해하는 과정의 일부였다. <span class="key-term">막혔을 때 무엇을 하는지가, 결국 정답에 도달하는 유일한 길이다</span>.</div>`
+      },
+      m: {
+        tag: '🔄 거꾸로 세미나',
+        body: `<div class="question">🔬 사전 과제 (세미나 전 반드시 완료)</div>
+
+<h3>① 다각형의 대각선 개수 세기</h3>
+<div class="highlight">
+사각형(4각형), 오각형(5각형), 육각형(6각형)을 직접 그리고, 각 꼭짓점을 이어 만들 수 있는 대각선을 전부 그어서 개수를 세시오.<br><br>
+(대각선: 서로 붙어있지 않은 두 꼭짓점을 잇는 선. 변은 대각선이 아님)
+</div>
+
+<h3>② 패턴 표로 정리</h3>
+사각형·오각형·육각형의 대각선 개수를 표로 정리하고, 칠각형(7각형)은 몇 개일지 패턴으로 예측해보시오.
+
+<h3>🔄 거꾸로 세미나 방식</h3>
+<div class="highlight">강의 없음. 사전 학습 완료 후 세미나. 교사는 질문만 한다.</div>
+
+<h3>📊 실시간 Poll</h3>
+<ul>
+<li>① 대각선 개수는 꼭짓점 수와 정비례한다</li>
+<li>② 대각선 개수는 꼭짓점 수의 제곱에 비례한다</li>
+<li>③ 정비례도 제곱 비례도 아니다</li>
+</ul>
+
+<h3>🧠 HC (사고 습관) 체크</h3>
+<ul>
+<li><strong>패턴 찾기(Pattern Seeking)</strong>: 사각형→오각형→육각형, 대각선이 몇 개씩 늘어나는가?</li>
+<li><strong>전이(Transfer)</strong>: 체스판 문제에서 썼던 "더 쉬운 경우부터" 전략이 여기서도 통했는가?</li>
+</ul>`,
+        ans: `<h3>🔄 거꾸로 세미나 — 정리</h3>
+
+<h3>① 대각선 개수 정답</h3>
+<table>
+<tr><th>도형</th><th>꼭짓점 수</th><th>대각선 개수</th></tr>
+<tr><td>사각형</td><td>4</td><td>2</td></tr>
+<tr><td>오각형</td><td>5</td><td>5</td></tr>
+<tr><td>육각형</td><td>6</td><td>9</td></tr>
+<tr><td>칠각형</td><td>7</td><td>14(예측)</td></tr>
+</table>
+<div class="highlight">실제로 칠각형은 14개가 맞다. 패턴: 각 꼭짓점에서 자기 자신과 양옆 2개를 뺀 (n−3)개의 대각선이 나가고, 이걸 두 번씩 세었으므로 2로 나눈다 → 대각선 개수 = n(n−3)÷2</div>
+
+<h3>🧠 HC 정리</h3>
+<ul>
+<li>정비례도 제곱 비례도 아니었다 — 정답은 ③. 실제로는 n(n−3)/2라는 "이차식"에 가까운 패턴</li>
+<li><strong>전이</strong>: 체스판 문제와 똑같은 전략(작은 경우 몇 개를 직접 세어 패턴을 찾고, 공식으로 일반화)이 완전히 다른 문제(도형의 대각선)에서도 그대로 통했다</li>
+</ul>
+
+<div class="highlight">🔙 FC (핵심 개념): "더 쉬운 경우부터 시도한다"는 하나의 전략이, 체스판 정사각형 세기와 다각형 대각선 세기라는 서로 다른 두 문제에 똑같이 적용됐다 — <span class="key-term">전략은 문제마다 새로 발명하는 게 아니라, 배우면 계속 재사용하는 도구다</span>.</div>`
+      },
+      e: `<div class="emergency-card">
+
+  <div class="em-row" style="border-color:#6366f1">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#818cf8;font-size:.8rem;margin-bottom:6px">🔇 순간 1. "64개 맞잖아요"라고 끝까지 우긴다</div>
+      <div style="font-size:.72rem;color:rgba(239,68,68,.9);margin-bottom:6px">✗ 하지 말 것: "아니야, 틀렸어"<br>
+      <span style="color:rgba(255,255,255,.4);font-size:.68rem">→ 방어적이 되어 더 안 들으려 합니다.</span></div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것: 그림으로 직접 세게 한다.</div>
+      <div class="em-action">"2칸짜리 정사각형 하나만 체스판 위에 직접 손가락으로 그려봐. 그것도 정사각형 맞지?"</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">말로 설득하지 말고, 직접 그리게 해서 스스로 깨닫게 합니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#f59e0b">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#fbbf24;font-size:.8rem;margin-bottom:6px">❌ 순간 2. 패턴을 못 찾고 2×2, 3×3을 각각 다시 처음부터 센다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"2×2는 1²+2²이었지? 3×3은 1²+2²+뭐가 더 붙을까?"</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">매번 처음부터 세게 두지 말고, 직전 결과와 비교하도록 질문을 좁혀줍니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#10b981">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#34d399;font-size:.8rem;margin-bottom:6px">📢 순간 3. 그림을 안 그리고 머릿속으로만 풀려고 한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"엑서터 수학과 학생들도 제일 먼저 하는 게 '정확한 그림 그리기'래. 머릿속 생각을 종이에 옮겨봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">그림 없이 암산으로 풀려다 막히는 경우가 많습니다. 그리는 습관 자체를 칭찬해주세요.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#3b82f6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#60a5fa;font-size:.8rem;margin-bottom:6px">🔀 순간 4. "모르겠어요, 그냥 답 알려주세요"</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것: 포기 직전이 가장 중요한 순간입니다.</div>
+      <div class="em-action">"너만 막힌 거 아니야. 엑서터 학생들도 매번 막혀. 대신 더 쉬운 판으로 한 번만 더 해볼까?"</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"막힘=실패"가 아니라 "막힘=다음 전략을 쓸 때"라는 걸 반복해서 알려주세요.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#8b5cf6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#a78bfa;font-size:.8rem;margin-bottom:6px">🏁 순간 5. 수업을 끝내야 한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"오늘 막혔을 때 네가 실제로 썼던 방법 하나만 말해봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">정답이 아니라 "전략을 썼다는 경험" 자체를 언어화시켜 기억에 남게 합니다.</div>
+    </div>
+  </div>
+
+</div>`,
+      g: {
+        tag: '🍎 수업 가이드',
+        body: `<div class="question">Day 5 수업 지도안 · 엑서터식 문제 해결 전략 — 원장님 스크립트</div>
+
+<div class="guide-step">
+<h4>🕐 1. 도입: 생각 열기 (5분)</h4>
+<p><strong>(교사 질문)</strong> "체스판엔 정사각형이 몇 개 있을까요?"</p>
+<p>아이들의 반응: 거의 전원 "64개"</p>
+<p><strong>해설:</strong> "사실은 204개예요. 오늘은 정답을 맞히는 날이 아니라, '막혔을 때 수학자는 뭘 하는지'를 배우는 날입니다."</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 2. 핵심 개념: 폴리아 4단계 + 엑서터 전략 (10분)</h4>
+<p><strong>폴리아(1945)</strong>: ①이해 ②계획 ③실행 ④돌아보기</p>
+<p><strong>엑서터 수학과 실제 원칙</strong>: "더 쉬운 문제를 먼저 풀어봐라", "막히면 되돌아가서 다시 시작해라", "풀이 방법·검증 방식이 정답만큼 중요하다"</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 3. 이어말하기 토론 (25분)</h4>
+<p><strong>토론 시나리오 — 마야·리암·소피아·노아</strong></p>
+<p>마야: "64개요!" → 리암: "2×2짜리도 정사각형 아니에요?" → 소피아: "2×2 보드부터 해볼까요?"(전략 제안) → 노아: "3×3도 해보니 패턴이 보여요"</p>
+<p>최종: 1²+2²+...+8² = 204개</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 4. 마무리 (5분)</h4>
+<p><strong>Exit Ticket:</strong> "4×4 체스판의 정사각형 개수는?" (정답: 30개)</p>
+</div>`,
+        ans: `<h3>🍎 수업 가이드 — 정답 및 교사 팁</h3>
+
+<div class="answer-box">
+<strong>[Exit Ticket 정답]</strong><br>
+30개. 1²+2²+3²+4² = 1+4+9+16 = 30.
+</div>
+
+<h3>💡 수업 운영 팁</h3>
+<div class="tip-box">
+<strong>① 그림을 반드시 그리게 하세요</strong><br>
+이 수업의 핵심은 "말로 설명"이 아니라 "직접 세어보기"입니다. 2×2, 3×3 보드를 종이에 그려서 색연필로 정사각형을 하나씩 표시하게 하세요.
+</div>
+<div class="tip-box">
+<strong>② 출처</strong><br>
+"더 쉬운 문제부터" 전략과 "그림을 정확히 그리는 것이 중요하다"는 원칙은 실제 미국 필립스 엑서터 고등학교 수학과가 학생들에게 배포하는 안내문에 그대로 적혀 있는 내용입니다 — 지어낸 격언이 아닙니다.
+</div>
+<div class="tip-box">
+<strong>③ 전이 연습(선택)</strong><br>
+시간이 남으면 m카드의 "다각형 대각선 세기" 문제로 같은 전략을 한 번 더 연습시켜보세요. 같은 전략이 다른 문제에도 통한다는 걸 직접 경험하는 게 핵심입니다.
+</div>`
+      }
+    }
+  },
   // ── 2주차: 대수학의 기초 ──
-  { id:'day06', day:6, week:2, title:'변수와 식의 단순화', titleEn:'Variables & Expressions', desc:'미지수를 문자로 쓰는 순간 — 수학이 언어가 된다', locked:true, cards:null },
-  { id:'day07', day:7, week:2, title:'일차방정식의 해법과 활용', titleEn:'Solving Linear Equations', desc:'등호의 균형 — 방정식은 저울이다', locked:true, cards:null },
-  { id:'day08', day:8, week:2, title:'부등식의 성질과 영역', titleEn:'Linear Inequalities', desc:'같지 않은 것들의 관계 — 해가 점이 아니라 영역인 이유', locked:true, cards:null },
-  { id:'day09', day:9, week:2, title:'함수 개념과 좌표평면', titleEn:'Introduction to Functions', desc:'입력이 출력을 결정한다 — 함수는 세상을 예측하는 도구', locked:true, cards:null },
-  { id:'day10', day:10, week:2, title:'직선의 방정식과 기울기', titleEn:'Linear Functions & Slope', desc:'기울기는 변화의 속도다 — 그래프가 말하는 것을 읽는 법', locked:true, cards:null },
+  { id:'day05-L2', day:'5심화', week:1, title:'체스판의 직사각형은 몇 개일까', titleEn:'Counting All Rectangles', desc:'[심화] 정사각형 공식이 안 통하는 더 큰 문제 — 폴리아의 4단계(돌아보기·확장하기)', level:'hard', locked:false,
+    cards: {
+      h: {
+        tag: '🗣️ 이어말하기 원탁',
+        body: `<div class="question">지난 시간, 체스판의 정사각형은 204개였다. 그럼 정사각형이 아닌 것까지 포함해서, 직사각형은 전부 몇 개일까?</div>
+
+<h3>📜 오늘의 규칙</h3>
+<ul>
+<li>발언 전 앞 사람의 말을 한 문장으로 요약한다</li>
+<li>수식보다 이유를 먼저 말한다</li>
+<li>반론은 "나는 다르게 생각해"로 시작한다</li>
+</ul>
+
+<h3>🌱 오늘의 탐구 문제</h3>
+<div class="highlight">폴리아의 4단계 중 마지막은 "돌아보기(Look Back)" — 풀고 끝나는 게 아니라, "이 문제를 확장하면 뭐가 나올까?"를 묻는 단계다. 정사각형(가로=세로)만 셌던 지난 문제를, 가로≠세로인 직사각형까지 넓히면 어떻게 될까?</div>
+
+<h3>🔑 핵심 개념</h3>
+<ul>
+<li><strong>폴리아 4단계</strong>: ①이해 ②계획 ③실행 ④돌아보기(확장) — 오늘은 4단계를 직접 체험한다</li>
+<li><strong>격자선</strong>: 8×8 체스판은 칸이 8개지만, 그 칸을 나누는 선은 9개(0부터 8까지의 경계)다</li>
+</ul>
+
+<h3>💬 이어말하기 토론 질문</h3>
+<div class="question">정사각형을 셀 때 썼던 "1²+2²+...+8²" 공식을, 직사각형에도 그대로 쓸 수 있을까?</div>
+<div class="highlight">힌트: 정사각형은 가로와 세로 크기가 항상 같았다. 직사각형은?</div>`,
+        ans: `<h3>🗣️ 이어말하기 원탁 — 토론 정리</h3>
+
+<h3>🎙️ 필립스 토론 현장: 마야·리암·소피아·노아</h3>
+<div class="guide-step">
+<h4>마야 — 기존 방법 재시도</h4>
+"정사각형처럼 1×1이 몇 개, 1×2가 몇 개, 2×3이 몇 개... 이렇게 크기별로 다 세워봐야 하나? 조합이 너무 많을 것 같아."
+</div>
+<div class="guide-step">
+<h4>리암 — 기존 공식의 한계 발견</h4>
+"맞아, 정사각형은 가로세로가 항상 같아서 '1²+2²+...'처럼 한 줄로 셀 수 있었는데, 직사각형은 가로세로가 따로 놀아서 그 공식이 그대로는 안 통해. 완전히 다른 방법이 필요해."
+</div>
+<div class="guide-step">
+<h4>소피아 — 새로운 접근(격자선)</h4>
+"정사각형 '개수'가 아니라 '선'으로 생각해보자. 체스판엔 가로선도 9개, 세로선도 9개 있어. 직사각형 하나는 가로선 중 2개(위·아래 경계)랑 세로선 중 2개(좌·우 경계)를 고르면 자동으로 하나 정해져."
+</div>
+<div class="guide-step">
+<h4>노아 — 계산으로 마무리</h4>
+"가로선 9개 중 2개 고르는 방법이 36가지, 세로선도 똑같이 36가지. 그럼 36×36=1296개! 204개였던 정사각형은 사실 이 1296개 중에서 '가로세로가 우연히 같은 경우'만 모은 거였네."
+</div>
+
+<h3>🔑 핵심 결론</h3>
+<div class="highlight">8×8 체스판의 직사각형 개수 = (가로선 2개 고르는 방법) × (세로선 2개 고르는 방법) = 36×36 = <strong>1296개</strong><br>
+정사각형(204개)은 이 1296개 중 "가로=세로"인 특수한 경우만 모은 부분집합이다.</div>
+
+<h3>🎯 Exit Ticket</h3>
+<div class="question">4×4 체스판(선은 5개)의 직사각형 개수는?</div>
+<div class="highlight">정답: 5개 중 2개 고르는 방법은 10가지. 10×10=100개.</div>
+
+<div class="highlight">🔙 출발점: 지난 문제(정사각형 세기)에서 성공했던 방법(1²+2²+...)이 이번엔 안 통했다. 전략이 하나 성공했다고 모든 문제에 그대로 복사되는 건 아니다 — <span class="key-term">문제가 바뀌면 도구도 새로 찾아야 한다</span>.</div>`
+      },
+      a: {
+        tag: '⚖️ 찬반 대결 광장',
+        body: `<div class="question">이미 성공한 방법을 어떻게든 다시 쓰려고 애쓰는 것과, 안 통하면 바로 새 방법을 찾는 것 — 어느 쪽이 더 나은 전략일까?</div>
+
+<h3>⚖️ 찬반 대결 광장이란?</h3>
+<div class="highlight">그리스 아테네의 공개 광장. 두 진영이 대립하며, 투표로 승자를 결정한다.</div>
+
+<h3>⚔️ 오늘의 대립</h3>
+<ul>
+<li><strong>A 진영 — "기존 방법을 끝까지 밀어붙여야 한다"</strong>: 성공한 전략엔 이유가 있다. 포기가 너무 빠르면 배울 기회를 놓친다</li>
+<li><strong>B 진영 — "안 통하면 빨리 전환해야 한다"</strong>: 직사각형 문제에서 정사각형 공식을 억지로 변형하려 했다면 시간만 낭비했을 것이다</li>
+</ul>
+
+<h3>🌿 대화 씨앗</h3>
+<ul>
+<li>리암은 "공식이 안 통한다"는 걸 꽤 빨리 알아챘다. 만약 그 판단이 틀렸다면?</li>
+<li>"안 통한다"는 걸 알아채는 데도 사실 시간이 걸린다 — 바로 아는 게 아니라 "1×1이 몇 개, 1×2가 몇 개..."를 조금은 시도해본 뒤였다</li>
+<li>엑서터 안내문의 "막히면 되돌아가서 다시 시작하라"는 "새 방법을 찾으라"는 뜻일까, "같은 방법을 더 끈질기게 해보라"는 뜻일까?</li>
+</ul>`,
+        ans: `<h3>⚖️ 찬반 대결 광장 — 논점 정리</h3>
+
+<h3>A 진영 — 끈기의 근거</h3>
+<ul>
+<li>마야가 "1×1, 1×2, 2×3..."을 조금이라도 세어보지 않았다면, "이 방법이 왜 안 통하는지"조차 몰랐을 것이다</li>
+<li>때로는 기존 방법을 변형해서 쓸 수 있는 경우도 있다(완전히 다른 방법이 항상 필요한 건 아니다)</li>
+</ul>
+
+<h3>B 진영 — 전환의 근거</h3>
+<ul>
+<li>직사각형은 "가로=세로"라는 정사각형의 핵심 전제 자체가 깨진 문제다 — 변형이 아니라 새 설계가 필요했다</li>
+<li>소피아의 "격자선으로 세자"는 발상 전환이 없었다면 영원히 못 풀었을 것이다</li>
+</ul>
+
+<h3>🔑 찬반 대결의 결론</h3>
+<div class="highlight">완전히 반대로 보이지만 사실 순서의 문제다: <strong>먼저 짧게 시도해보고(마야), 안 통하는 이유를 정확히 짚은 뒤(리암), 빠르게 새 도구로 전환한다(소피아).</strong><br>
+"끈기"와 "전환"은 적이 아니라, 끈기가 전환의 타이밍을 알려주는 신호다.</div>
+
+<div class="highlight">🔙 핵심: 폴리아의 "돌아보기" 단계는 "풀었던 방법을 재활용하라"가 아니라, "<span class="key-term">문제의 어떤 부분이 바뀌었는지 보고 그에 맞는 새 도구를 찾으라</span>"는 뜻이다.</div>`
+      },
+      m: {
+        tag: '🔄 거꾸로 세미나',
+        body: `<div class="question">🔬 사전 과제 (세미나 전 반드시 완료)</div>
+
+<h3>① 2×2 보드의 직사각형을 전부 세기</h3>
+<div class="highlight">
+2×2 크기의 격자(칸 4개)에서 만들 수 있는 모든 직사각형(정사각형 포함)을 하나씩 찾아 개수를 세시오. 빠짐없이 세려면 크기별로(1×1, 1×2, 2×1, 2×2) 나눠 세어보시오.
+</div>
+
+<h3>② 격자선 공식으로 검증</h3>
+2×2 보드는 가로선·세로선이 각각 3개다. "3개 중 2개 고르기"가 몇 가지인지 구해, ①에서 직접 센 값과 같은지 확인하시오.
+
+<h3>🔄 거꾸로 세미나 방식</h3>
+<div class="highlight">강의 없음. 사전 과제 기반 토론. 교사는 "왜?"만 묻는다.</div>
+
+<h3>📊 실시간 Poll</h3>
+<ul>
+<li>① 직사각형 개수는 정사각형 개수보다 항상 많다</li>
+<li>② 직사각형 개수는 정사각형 개수와 같다</li>
+<li>③ 직사각형 개수가 더 적을 수도 있다</li>
+</ul>
+
+<h3>🧠 HC (사고 습관) 체크</h3>
+<ul>
+<li><strong>검증(Verification)</strong>: 직접 세기와 공식 계산, 두 결과가 같은가? 다르다면 어디서 틀렸는가?</li>
+<li><strong>전이(Transfer)</strong>: "격자선 2개씩 고르기"라는 아이디어를 다른 모양(삼각형 격자 등)에도 쓸 수 있을까?</li>
+</ul>`,
+        ans: `<h3>🔄 세미나 — 정리</h3>
+
+<h3>① 직접 세기 정답</h3>
+<div class="highlight">1×1: 4개, 1×2(가로로 넓은 것): 2개, 2×1(세로로 긴 것): 2개, 2×2: 1개. 합계 4+2+2+1=<strong>9개</strong>.</div>
+
+<h3>② 공식 검증</h3>
+<div class="highlight">가로선 3개 중 2개 고르기 = 3가지, 세로선도 3가지. 3×3=9개. <strong>직접 센 값(9개)과 정확히 일치한다.</strong></div>
+
+<h3>🧠 HC 정리</h3>
+<ul>
+<li>정답은 ①: 직사각형은 정사각형을 포함하는 더 큰 범주이므로, 정사각형 개수(2×2보드에서는 4+1=5개)보다 항상 많거나 같다</li>
+<li><strong>전이</strong>: "경계선 2개씩 고르면 영역 하나가 정해진다"는 아이디어는 사각형 격자뿐 아니라, 여러 평행선이 교차하는 모든 상황에 쓸 수 있는 일반적인 도구다</li>
+</ul>
+
+<div class="highlight">🔙 FC (핵심 개념): 작은 경우(2×2)로 공식을 검증한 뒤에 큰 경우(8×8)에 적용하는 것 — 이것도 "돌아보기" 단계의 일부다. <span class="key-term">공식을 만들고 끝나는 게 아니라, 검산까지 해야 완성이다</span>.</div>`
+      },
+      e: `<div class="emergency-card">
+
+  <div class="em-row" style="border-color:#6366f1">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#818cf8;font-size:.8rem;margin-bottom:6px">🔇 순간 1. 칸 개수(8)와 선 개수(9)를 혼동한다</div>
+      <div style="font-size:.72rem;color:rgba(239,68,68,.9);margin-bottom:6px">✗ 하지 말 것: "그냥 외워, 선은 칸보다 1개 많아"<br>
+      <span style="color:rgba(255,255,255,.4);font-size:.68rem">→ 암기는 다른 크기의 격자에서 또 틀립니다.</span></div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것: 손가락으로 직접 세게 한다.</div>
+      <div class="em-action">"울타리 말뚝 문제랑 똑같아. 칸(구간)이 3개면 말뚝(경계선)은 몇 개일까? 손가락으로 직접 그려서 세봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"울타리 말뚝" 비유는 "칸 수+1=선 수" 오류를 막는 고전적인 방법입니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#f59e0b">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#fbbf24;font-size:.8rem;margin-bottom:6px">❌ 순간 2. 정사각형 공식(1²+2²+...)을 직사각형에 그대로 쓰려고 한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"그 공식에서 '2'는 가로와 세로가 똑같이 2라는 뜻이었어. 직사각형은 가로 2, 세로 3처럼 다를 수 있는데, 그 공식이 그런 경우까지 포함하고 있을까?"</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">공식의 "숨은 전제"(가로=세로)를 스스로 찾아내게 유도합니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#10b981">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#34d399;font-size:.8rem;margin-bottom:6px">📢 순간 3. 1296개가 너무 커서 "이게 맞나" 의심한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"작은 보드(2×2, 3×3)로 먼저 검증해봤잖아. 그 방법이 맞았으면, 숫자가 커져도 같은 공식이 맞을 수밖에 없어."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">작은 경우에서의 검증 경험을 "큰 수에 대한 믿음의 근거"로 다시 연결시킵니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#3b82f6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#60a5fa;font-size:.8rem;margin-bottom:6px">🔀 순간 4. 정사각형과 직사각형의 관계를 헷갈린다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"정사각형은 직사각형 중에서 가로세로가 '우연히' 같은 특별한 경우야. 직사각형이 더 큰 그룹이고, 정사각형은 그 안에 쏙 들어가 있어."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">포함 관계(부분집합)를 그림으로 그려주면 더 명확해집니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#8b5cf6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#a78bfa;font-size:.8rem;margin-bottom:6px">🏁 순간 5. 수업을 끝내야 한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"지난 시간 방법이 이번엔 왜 안 통했는지, 한 문장으로 말해봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"문제의 전제가 바뀌면 방법도 바뀌어야 한다"를 스스로 말할 수 있으면 성공입니다.</div>
+    </div>
+  </div>
+
+</div>`,
+      g: {
+        tag: '🍎 수업 가이드',
+        body: `<div class="question">Day 5 심화 수업 지도안 · 직사각형 세기 — 원장님 스크립트</div>
+
+<div class="guide-step">
+<h4>🕐 1. 도입: 생각 열기 (5분)</h4>
+<p><strong>(교사 질문)</strong> "지난 시간 정사각형은 204개였죠. 그럼 직사각형(정사각형도 포함)은 몇 개일까요?"</p>
+<p><strong>해설:</strong> "오늘은 폴리아의 마지막 단계, '돌아보기(확장하기)'를 체험합니다."</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 2. 핵심 개념: 격자선으로 세기 (15분)</h4>
+<p>정사각형 공식(1²+2²+...)이 직사각형엔 안 통하는 이유를 먼저 확인시킨 뒤, "가로선 2개+세로선 2개 고르기"라는 새 아이디어를 제시합니다.</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 3. 이어말하기 토론 (25분)</h4>
+<p><strong>시나리오 — 마야·리암·소피아·노아</strong></p>
+<p>마야: 기존 방법 재시도 → 리암: 한계 발견 → 소피아: 격자선 아이디어 제안 → 노아: 36×36=1296 계산, 정사각형과의 관계 정리</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 4. 마무리 (5분)</h4>
+<p><strong>Exit Ticket:</strong> "4×4 체스판의 직사각형 개수는?" (정답: 100개)</p>
+</div>`,
+        ans: `<h3>🍎 수업 가이드 — 정답 및 교사 팁</h3>
+
+<div class="answer-box">
+<strong>[Exit Ticket 정답]</strong><br>
+100개. 5개 선 중 2개 고르기=10가지, 10×10=100.
+</div>
+
+<h3>💡 수업 운영 팁</h3>
+<div class="tip-box">
+<strong>① 작은 보드로 반드시 검증시키세요</strong><br>
+1296이라는 큰 수를 바로 믿기 어려워하는 학생이 많습니다. m카드의 2×2 보드 직접 세기를 꼭 먼저 시켜서, "방법이 맞다"는 확신을 갖게 한 뒤 8×8로 넘어가세요.
+</div>
+<div class="tip-box">
+<strong>② 정사각형(day05)과의 관계를 벤 다이어그램으로</strong><br>
+"직사각형 ⊃ 정사각형"이라는 포함 관계를 원 두 개로 그려 보여주면, 204와 1296의 관계가 한눈에 들어옵니다.
+</div>`
+      }
+    }
+  },
+  { id:'day06', day:6, week:2, title:'변수와 식의 단순화', titleEn:'Variables & Expressions', desc:'미지수를 문자로 쓰는 순간 — 수학이 언어가 된다', level:'mid', locked:false,
+    cards: {
+      h: {
+        tag: '🗣️ 이어말하기 원탁',
+        body: `<div class="question">어떤 수를 생각하고 이 순서를 따라해보세요: ①3을 더한다 ②2를 곱한다 ③원래 생각한 수의 2배를 뺀다. 답이 얼마인가요?</div>
+
+<h3>📜 오늘의 규칙</h3>
+<ul>
+<li>발언 전 앞 사람의 말을 한 문장으로 요약한다</li>
+<li>수식보다 이유를 먼저 말한다</li>
+<li>반론은 "나는 다르게 생각해"로 시작한다</li>
+</ul>
+
+<h3>🌱 오늘의 탐구 문제</h3>
+<div class="highlight">이 "생각하는 수" 트릭을 3번 이상 서로 다른 수로 해보세요. 매번 답이 6이 나오나요?<br><br>
+몇 번을 해봐도 답이 항상 6이라면, 이건 "증명"된 걸까요? 아니면 우연일까요?</div>
+
+<h3>🔑 핵심 개념</h3>
+<ul>
+<li><strong>변수(Variable)</strong>: "생각한 수"처럼 정해지지 않은 값을 대신하는 문자</li>
+<li><strong>항(Term)·계수(Coefficient)·동류항(Like Terms)</strong>: 식을 전개하고 정리(단순화)하는 데 필요한 도구</li>
+<li><strong>분배법칙</strong>: 2(x+3) = 2x+6</li>
+</ul>
+
+<h3>💬 이어말하기 토론 질문</h3>
+<div class="question">숫자 대입으로 100번을 확인해도 "항상 6이 나온다"고 완전히 확신할 수 없는 이유는 무엇일까요?</div>
+<div class="highlight">힌트: 숫자는 무한히 많은데, 우리는 유한한 횟수만 확인할 수 있습니다.</div>`,
+        ans: `<h3>🗣️ 이어말하기 원탁 — 토론 정리</h3>
+
+<h3>🎙️ 필립스 토론 현장: 마야·노아·에밀리·조슈아</h3>
+<div class="guide-step">
+<h4>마야(Maya) — 직접 확인</h4>
+"난 5, 10, −3으로 해봤는데 셋 다 6이 나왔어. 이 정도면 충분히 증명된 거 아니야?"
+</div>
+<div class="guide-step">
+<h4>노아(Noah) — 반론</h4>
+"세 번 해봤다고 모든 수에 대해 성립한다고 할 순 없지. 숫자는 무한한데 우리가 시도한 건 겨우 3개잖아. 아직 안 해본 수에서 갑자기 답이 달라질 수도 있어."
+</div>
+<div class="guide-step">
+<h4>에밀리(Emily) — 문자로 증명하자는 제안</h4>
+"그럼 특정 숫자가 아니라 '생각한 수'를 그냥 x라고 놓고 순서대로 따라가보자. x → x+3 → 2(x+3) → 2(x+3)−2x."
+</div>
+<div class="guide-step">
+<h4>조슈아(Joshua) — 전개와 단순화</h4>
+"2(x+3) = 2x+6이야(분배법칙). 여기서 2x를 빼면 2x+6−2x = 6. x가 완전히 사라지고 6만 남았어! x가 무엇이든 상관없이 항상 6이라는 게 문자로 증명됐어."
+</div>
+
+<h3>🔑 핵심 결론</h3>
+<div class="highlight">몇 번 숫자로 확인하는 것(귀납적 확인)은 "그럴듯하다"는 증거일 뿐, 모든 경우를 증명하지 못한다.<br>
+문자 x로 놓고 식을 세워 단순화하면, x가 어떤 값이든 상관없이 항상 성립함을 한 번에 증명할 수 있다 — 이것이 문자를 쓰는 진짜 이유다.</div>
+
+<h3>🎯 Exit Ticket</h3>
+<div class="highlight">"생각한 수에 4를 더하고, 3배를 한 다음, 원래 수의 3배를 빼면 항상 얼마가 나올까요?" 문자식으로 증명하시오.<br>
+<strong>정답: 12.</strong> x → x+4 → 3(x+4)=3x+12 → 3x+12−3x = 12.</div>
+
+<div class="highlight">🔙 출발점: 숫자로 여러 번 확인하는 것과 문자로 증명하는 것은 다르다. <span class="key-term">문자는 "모든 경우"를 한 번에 다루게 해주는 도구다</span>.</div>`
+      },
+      a: {
+        tag: '⚖️ 찬반 대결 광장',
+        body: `<div class="question">"생각하는 수" 트릭을 5번 확인해서 전부 6이 나왔다 — 이걸로 "항상 6이다"라고 결론 내려도 될까?</div>
+
+<h3>⚖️ 찬반 대결 광장이란?</h3>
+<div class="highlight">그리스 아테네의 공개 광장. 두 진영이 대립하며, 투표로 승자를 결정한다.</div>
+
+<h3>⚔️ 오늘의 대립</h3>
+<ul>
+<li><strong>A 진영 — "충분하다"</strong>: 5번이나 확인했는데 전부 같은 결과면 믿을 수 있다</li>
+<li><strong>B 진영 — "충분하지 않다"</strong>: 몇 번을 해봐도 확인 안 한 수가 무한히 남아있다</li>
+</ul>
+
+<h3>📣 광장의 규칙</h3>
+<ul>
+<li>발언 시간: 최대 1분</li>
+<li>수, 계산, 실생활 사례로 근거를 댄다</li>
+<li>마지막엔 전체 표결</li>
+</ul>
+
+<h3>🌿 대화 씨앗</h3>
+<ul>
+<li>과학자가 "실험을 100번 해서 성공했다"와 "수학적으로 증명했다"는 왜 다른 무게를 가질까?</li>
+<li>이 트릭에서 딱 한 개의 수만 답이 6이 아니라면, "항상 성립한다"는 주장은 무너질까?</li>
+<li>프랑스 중학교에서는 이런 "생각하는 수" 문제를 "계산 프로그램(programme de calcul)"이라 부르며 대수를 처음 배울 때 쓴다. 왜 이런 문제로 대수를 시작할까?</li>
+</ul>
+
+<h3>🔑 핵심 개념 연결</h3>
+<ul>
+<li><strong>귀납적 추론(Induction)</strong>: 여러 사례를 보고 일반적 규칙을 추측하는 것 — 반례 하나로 무너질 수 있다</li>
+<li><strong>연역적 증명(Deduction)</strong>: 문자를 이용해 모든 경우를 한 번에 다루는 것 — 반례가 있을 수 없다</li>
+</ul>`,
+        ans: `<h3>⚖️ 찬반 대결 광장 — 논점 정리</h3>
+
+<h3>B 진영 — "충분하지 않다"의 증명</h3>
+<div class="highlight">x → x+3 → 2(x+3) = 2x+6 → 2x+6−2x = 6<br>
+→ x가 사라지고 6만 남으므로, <strong>모든 수에 대해 항상 성립함이 증명된다</strong>(반례가 존재할 수 없음)</div>
+
+<h3>A 진영 — 직관의 함정</h3>
+<ul>
+<li>"5번 확인했다"는 5개의 사례일 뿐, 나머지 무한히 많은 수는 확인하지 못했다</li>
+<li>수학의 역사에는 "많은 사례에서 성립했지만 결국 반례가 나온" 경우들이 있다</li>
+<li>귀납은 강력한 "추측의 도구"이지만 "증명의 도구"는 아니다</li>
+</ul>
+
+<h3>🔑 찬반 대결의 결론</h3>
+<div class="highlight">수학적으로: <strong>B 진영 승리</strong> — 문자를 이용한 증명만이 "모든 경우"를 보장한다<br>
+→ 숫자 대입은 "맞는 것 같다"는 추측에 도움을 주지만, 문자식 증명이 최종 확인이다.</div>
+
+<div class="highlight">🔙 핵심: 프랑스에서는 이런 유형을 "programme de calcul"(계산 프로그램)이라 부르며, <span class="key-term">두 계산 절차가 항상 같은 결과를 내는지 판별하는 것이 대수를 처음 배우는 핵심 과제다</span>.</div>`
+      },
+      m: {
+        tag: '🔄 거꾸로 세미나',
+        body: `<div class="question">🔬 사전 과제 (세미나 전 반드시 완료)</div>
+
+<h3>① "생각하는 수" 트릭을 직접 해보시오</h3>
+<div class="highlight">
+순서: 수를 하나 생각한다 → 5를 더한다 → 2를 곱한다 → 원래 수의 2배를 뺀다.<br>
+1. 시작하는 수를 3으로 해서 끝까지 계산하시오.<br>
+2. 시작하는 수를 10으로 해서 끝까지 계산하시오.<br>
+3. 시작하는 수를 −4로 해서 끝까지 계산하시오.
+</div>
+
+<h3>② 식 세우기</h3>
+시작하는 수를 x라 하고, 위 순서를 그대로 식으로 쓰시오(계산은 하지 않아도 됨)
+
+<h3>🔄 거꾸로 세미나 방식</h3>
+<div class="highlight">강의 없음. 사전 학습 완료 후 세미나. 교사는 질문만 한다.</div>
+
+<h3>📊 실시간 Poll</h3>
+<ul>
+<li>① 이 트릭은 항상 10이 나온다</li>
+<li>② 이 트릭은 항상 10이 아닌 다른 고정된 수가 나온다</li>
+<li>③ 시작하는 수에 따라 답이 달라진다</li>
+</ul>
+
+<h3>🧠 HC (사고 습관) 체크</h3>
+<ul>
+<li><strong>정밀성(Precision)</strong>: "항상 성립한다"와 "여러 번 확인해봤다"는 정확히 어떻게 다른가?</li>
+<li><strong>일반화(Generalizing)</strong>: 더하는 수·곱하는 수를 바꾸면 결과로 나오는 고정된 수는 어떻게 달라지는가?</li>
+<li><strong>전이(Transfer)</strong>: 이 원리(문자로 증명)가 다른 수학 분야(기하 증명 등)에서도 쓰이는가?</li>
+</ul>`,
+        ans: `<h3>🔄 거꾸로 세미나 — 정리</h3>
+
+<h3>① 계산 정답</h3>
+<table>
+<tr><th>시작하는 수</th><th>+5</th><th>×2</th><th>−(원래수×2)</th></tr>
+<tr><td>3</td><td>8</td><td>16</td><td>10</td></tr>
+<tr><td>10</td><td>15</td><td>30</td><td>10</td></tr>
+<tr><td>−4</td><td>1</td><td>2</td><td>10</td></tr>
+</table>
+<div class="highlight">항상 10이 나온다 → 정답은 ①</div>
+
+<h3>② 식 정답</h3>
+<div class="highlight">x → x+5 → 2(x+5) → 2(x+5)−2x = 2x+10−2x = 10</div>
+
+<h3>🧠 HC 정리</h3>
+<ul>
+<li><strong>정밀성</strong>: "여러 번 확인"은 유한한 사례, "항상 성립"은 무한한 모든 경우를 문자로 증명한 것</li>
+<li><strong>일반화</strong>: 더하는 수가 a, 곱하는 수가 b라면 결과는 항상 ab가 된다 — x→x+a→b(x+a)→b(x+a)−bx = ab</li>
+</ul>
+
+<div class="highlight">🔙 FC (핵심 개념): 숫자 대입으로는 "확인"만 가능하고, <span class="key-term">문자식으로 전개·단순화해야 "증명"이 된다</span>.</div>`
+      },
+      e: `<div class="emergency-card">
+
+  <div class="em-row" style="border-color:#6366f1">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#818cf8;font-size:.8rem;margin-bottom:6px">🔇 순간 1. "두 번 해봤는데 똑같이 나왔어요, 이제 믿어도 되죠?"</div>
+      <div style="font-size:.72rem;color:rgba(239,68,68,.9);margin-bottom:6px">✗ 하지 말 것: "아니야, 더 확인해야 해"<br>
+      <span style="color:rgba(255,255,255,.4);font-size:.68rem">→ "몇 번이면 충분한지"에 대한 답이 없어서 논쟁만 반복됩니다.</span></div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것: 무한을 직접 느끼게 한다.</div>
+      <div class="em-action">"1부터 100까지 다 해볼까? 아니, 1000까지? ...그래도 안 해본 수가 남지? 그럼 몇 번을 해야 '완전히' 확신할 수 있을까?"</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">숫자로는 절대 "전부"를 확인할 수 없다는 걸 스스로 깨닫게 만듭니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#f59e0b">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#fbbf24;font-size:.8rem;margin-bottom:6px">❌ 순간 2. 2(x+3)을 2x+3으로 계산한다</div>
+      <div style="font-size:.72rem;color:rgba(255,255,255,.5);margin-bottom:4px;font-style:italic">괄호 안의 3에는 2를 안 곱하고 넘어감</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"괄호 안에 사탕이 x개, 초콜릿이 3개 들어있는 봉지가 2개 있어. 사탕은 총 몇 개, 초콜릿은 총 몇 개?" 각각 2배가 된다는 걸 눈으로 세어보게 합니다.</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">분배법칙(2×x, 2×3 둘 다)을 그림·구체물로 확인시키면 실수가 줄어듭니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#10b981">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#34d399;font-size:.8rem;margin-bottom:6px">📢 순간 3. "이거 완전 마술 같아요! 근데 왜 배워요?"</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"이 마술의 '트릭'을 아는 사람은 누구일까? 바로 문자식을 쓸 줄 아는 사람이야. 친구들 앞에서 이 마술을 보여주고, 어떻게 항상 맞는지 설명할 수 있어?"</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"마술의 비밀을 아는 사람"이라는 동기부여가 대수를 배우는 이유를 체감시킵니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#3b82f6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#60a5fa;font-size:.8rem;margin-bottom:6px">🔀 순간 4. "x가 없어졌어요, 계산이 틀린 거 아니에요?"</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"x가 없어진 게 바로 핵심이야! x가 사라졌다는 건 '어떤 x를 넣어도 상관없다'는 뜻이거든. 오히려 x가 안 사라지면 이 트릭은 실패한 거야."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"문자가 사라짐 = 모든 경우에 성립"이라는 역발상을 짚어줍니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#8b5cf6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#a78bfa;font-size:.8rem;margin-bottom:6px">🏁 순간 5. 수업을 끝내야 한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"동류항이 뭔지, 오늘 배운 말로 옆 친구한테 한 문장으로 설명해봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">설명할 수 있으면 배운 것이고, 설명 못 하면 더 배워야 합니다.</div>
+    </div>
+  </div>
+
+</div>`,
+      g: {
+        tag: '🍎 수업 가이드',
+        body: `<div class="question">Day 6 수업 지도안 · 변수와 식의 단순화 — 원장님 스크립트</div>
+
+<div class="guide-step">
+<h4>🕐 1. 도입: 생각 열기 (5분)</h4>
+<p><strong>(교사 시연)</strong> "숫자를 하나 생각하세요. 말하지 마세요! 그 수에 3을 더하고, 2를 곱하고, 원래 생각한 수의 2배를 빼보세요. 여러분의 답은... 6이죠?"</p>
+<p>아이들의 반응: "어떻게 알았어요?!", "저도 6이 나왔어요!"</p>
+<p><strong>해설:</strong> 이건 마술이 아니라 수학입니다. 오늘은 이게 왜 항상 성립하는지 문자로 증명해볼 겁니다.</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 2. 핵심 개념 (15분)</h4>
+<p><strong>변수(Variable)</strong>: "생각한 수"를 대신하는 문자 x</p>
+<p><strong>항·계수·동류항</strong>: 식을 전개하고 정리(단순화)하는 데 필요한 도구</p>
+<p><strong>분배법칙</strong>: 2(x+3) = 2x+6</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 3. 이어말하기 토론 (20분)</h4>
+<p><strong>토론 시나리오 — 마야·노아·에밀리·조슈아</strong></p>
+<p>학생 A: "3번 확인했는데 다 6이 나왔어요. 충분한 거 아니에요?"</p>
+<p>학생 B: "아직 안 해본 수가 무한히 많잖아. 그걸로는 부족해."</p>
+<p>학생 C: "그럼 x로 놓고 순서대로 써보자: x → x+3 → 2(x+3)."</p>
+<p>학생 D: "2(x+3) = 2x+6이고, 여기서 2x를 빼면 6만 남아! x가 뭐든 상관없이 항상 6이야."</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 4. 마무리 (5분)</h4>
+<p><strong>Exit Ticket:</strong> "생각한 수에 4를 더하고 3배를 한 다음 원래 수의 3배를 빼면 항상 얼마가 나오는지, 문자식으로 증명하시오."</p>
+</div>`,
+        ans: `<h3>🍎 수업 가이드 — 정답 및 교사 팁</h3>
+
+<div class="answer-box">
+<strong>[Exit Ticket 정답]</strong><br>
+항상 12. x → x+4 → 3(x+4)=3x+12 → 3x+12−3x = 12.
+</div>
+
+<h3>💡 수업 운영 팁</h3>
+<div class="tip-box">
+<strong>① 출처</strong><br>
+이 "생각하는 수" 유형은 프랑스 중학교에서 대수를 도입할 때 쓰는 "programme de calcul"(계산 프로그램) 기법입니다 — 검증된 실제 교수법입니다.
+</div>
+<div class="tip-box">
+<strong>② 트릭 직접 만들어보기</strong><br>
+"더하는 수, 곱하는 수를 바꾸면 결과가 어떻게 달라질까?" — 학생들이 자기만의 "생각하는 수" 마술을 직접 설계해보게 하세요.
+</div>
+<div class="tip-box">
+<strong>③ 마무리 질문</strong><br>
+"만약 순서를 바꿔서 '2를 곱한 다음 3을 더한다'로 하면 결과가 똑같을까?" — 연산 순서의 중요성을 다음 시간 예고편으로 던져보세요.
+</div>`
+      },
+      r: {
+        tag: '📝 탐구 보고서',
+        body: `<div class="question">📝 오늘 배운 것을 "탐구 보고서" 형식으로 정리해봅시다.</div>
+
+<h3>📋 보고서 양식</h3>
+<div class="guide-step">
+<h4>① 탐구 질문</h4>
+<p>오늘 이어말하기·찬반 대결·거꾸로에서 다룬 질문 중 하나를 골라 적으세요.<br>
+(예시: "생각하는 수 트릭이 왜 항상 같은 답이 나올까?")</p>
+</div>
+<div class="guide-step">
+<h4>② 나의 가설</h4>
+<p>토론을 시작하기 전, 나는 어떻게 생각했나요? (정답이 아니어도 됩니다 — 처음 생각이 중요합니다)</p>
+</div>
+<div class="guide-step">
+<h4>③ 검증 과정</h4>
+<p>어떤 숫자·계산·예시로 확인했나요? 최소 2개 이상의 구체적 예시를 적으세요.</p>
+</div>
+<div class="guide-step">
+<h4>④ 다른 관점</h4>
+<p>친구(또는 반대 진영)는 어떻게 생각했나요? 나와 다른 관점을 최소 1개 적으세요.</p>
+</div>
+<div class="guide-step">
+<h4>⑤ 결론</h4>
+<p>최종적으로 무엇을 알게 됐나요? 오늘 배운 용어(예: 동류항)를 사용해서 한 문단으로 쓰세요.</p>
+</div>
+
+<h3>✅ 체크리스트 (제출 전 확인)</h3>
+<ul>
+<li>탐구 질문이 명확한가?</li>
+<li>구체적인 숫자·계산 예시가 있는가? (막연한 설명만 X)</li>
+<li>나와 다른 관점을 최소 1개 이상 언급했는가?</li>
+<li>결론에 오늘 배운 핵심 용어가 들어갔는가?</li>
+</ul>`,
+        ans: `<h3>📝 예시 답안 — Day 6 "변수와 식의 단순화"</h3>
+
+<div class="answer-box">
+<strong>① 탐구 질문</strong><br>
+생각한 수에 3을 더하고 2를 곱한 뒤 원래 수의 2배를 빼면 왜 항상 6이 나올까?
+</div>
+
+<div class="answer-box">
+<strong>② 나의 가설</strong><br>
+처음엔 우연이거나, 아니면 내가 고른 숫자들이 특별해서 그런 줄 알았다.
+</div>
+
+<div class="answer-box">
+<strong>③ 검증 과정</strong><br>
+3으로 해봄: 3→6→12→6 (12에서 원래수의 2배인 6을 빼면 6)<br>
+10으로 해봄: 10→13→26→6 (26에서 20을 빼면 6)<br>
+−4로 해봄: −4→−1→−2→6 (−2에서 −8을 빼면 6)<br>
+세 번 확인해도 답이 한 번도 6에서 벗어나지 않았다.
+</div>
+
+<div class="answer-box">
+<strong>④ 다른 관점</strong><br>
+노아는 "몇 번을 확인해도 안 해본 수가 여전히 무한히 남아있다"며 숫자 확인만으로는 부족하다고 했다. 나는 여러 숫자로 확인하는 데 집중했지만, 노아는 처음부터 "확인"과 "증명"이 다르다는 점을 지적했다는 점이 달랐다.
+</div>
+
+<div class="answer-box">
+<strong>⑤ 결론</strong><br>
+생각한 수를 x라 하면 x → x+3 → 2(x+3) → 2(x+3)−2x이고, 분배법칙으로 전개하면 2x+6−2x=6이다. x가 계산 중간에 사라지므로 x가 어떤 값이든 상관없이 항상 6이 된다. 숫자로 여러 번 확인하는 것(귀납)과 문자로 식을 세워 단순화하는 것(연역)은 다르며, 문자 증명만이 모든 경우를 보장한다.
+</div>
+
+<h3>👩‍🏫 평가 기준 (교사용)</h3>
+<table>
+<tr><th>항목</th><th>확인 사항</th></tr>
+<tr><td>근거 제시</td><td>구체적 숫자·계산으로 검증했는가 (막연한 설명 X)</td></tr>
+<tr><td>다른 관점 고려</td><td>본인과 다른 접근을 최소 1개 이상 정확히 요약했는가</td></tr>
+<tr><td>결론 도출 과정</td><td>가설→검증→결론이 논리적으로 이어지는가</td></tr>
+<tr><td>용어 사용</td><td>핵심 개념 용어(동류항 등)를 정확히 사용했는가</td></tr>
+</table>`
+      }
+    }
+  },
+  { id:'project01', day:'P1', week:2, title:'프로젝트 1 — 우리 지역 부양비, 10년 후엔 어떻게 달라질까?', titleEn:'Project 1: Dependency Ratio Forecast', desc:'기준량(Day2B) + 지수적 변화(Day3) + 문자식 증명(Day6)을 하나로 잇는 실전 탐구', level:'mid', locked:false,
+    cards: {
+      r: {
+        tag: '📝 탐구 보고서',
+        body: `<div class="question">📝 프로젝트 1 — 우리 지역 부양비, 10년 후엔 어떻게 달라질까?</div>
+
+<div class="highlight">이 프로젝트는 Day2B(기준량) · Day3(지수와 과학적 표기법) · Day6(숫자 확인 vs 문자 증명)에서 배운 것을 순서대로 이어붙인 것이다. 실제 통계청(KOSIS, 국가통계포털) 자료를 사용하는 실전 탐구다.</div>
+
+<h3>① 기준량 정하기 — Day2B 복습</h3>
+<div class="guide-step">
+<p>KOSIS에서 우리 지역(시·군·구)의 인구를 유소년인구·생산가능인구·고령인구 세 그룹으로 찾는다. 부양인구 = 유소년인구 + 고령인구.</p>
+<p>다음 두 계산을 나란히 표로 만들어라:</p>
+<ul>
+<li>(A) 부양인구 ÷ 전체인구</li>
+<li>(B) 부양인구 ÷ 생산가능인구 — 실제 부양비 정의</li>
+</ul>
+<p>두 값이 왜 다른지, Day2B에서 소피아가 한 말("기준량은 질문에 맞는 대상이어야 한다")을 근거로 설명하라.</p>
+</div>
+
+<h3>② 10년 후 예측 — Day3 복습</h3>
+<div class="guide-step">
+<p>최근 5년간 고령인구 증가율을 KOSIS 자료로 계산해 연평균 증가율 r을 구하라.</p>
+<p>Day3 찬반 대결(a카드)에서 다룬 복리식 (1+r)ⁿ을 그대로 적용해서 10년 후 고령인구를 추정하라. 숫자가 커지면 Day3 h카드의 과학적 표기법(예: 1.5×10⁸)으로 정리하라.</p>
+</div>
+
+<h3>③ 특정 연도가 아니라 일반식 — Day6 복습</h3>
+<div class="guide-step">
+<p>"10년 후" 딱 한 값만 계산하지 말고, 초기 부양비를 P, 증가율을 r이라 하고 <strong>n년 후 부양비 = P(1+r)ⁿ</strong> 형태의 문자식을 직접 세워라.</p>
+<p>Day6에서 조슈아가 한 말("문자로 놓고 순서대로 따라가면, x가 뭐든 상관없이 항상 성립함을 한 번에 증명할 수 있다")을 인용해서, 왜 특정 연도 계산만으로는 부족한지 1문단으로 써라.</p>
+</div>
+
+<h3>📋 보고서 양식 (Day6 탐구보고서 형식)</h3>
+<ol>
+<li><strong>탐구 질문</strong></li>
+<li><strong>나의 가설</strong></li>
+<li><strong>검증 과정</strong> (①②에서 만든 표·계산, 최소 2개 이상의 구체적 수치)</li>
+<li><strong>다른 관점</strong> (기준량을 다르게 고른 친구, 또는 증가율 가정을 다르게 잡은 친구와 비교)</li>
+<li><strong>결론</strong> (기준량 · 지수적 성장 · 문자식, 세 용어를 모두 사용해서 한 문단)</li>
+</ol>
+
+<h3>✅ 체크리스트 (제출 전 확인)</h3>
+<ul>
+<li>부양비 계산에 KOSIS 실제 수치를 사용했는가? (가상의 숫자 아님)</li>
+<li>(A)/(B) 두 계산을 비교했는가?</li>
+<li>일반식 P(1+r)ⁿ을 문자로 세웠는가?</li>
+<li>결론에 세 용어(기준량·지수적 성장·문자식)가 모두 들어갔는가?</li>
+</ul>`,
+        ans: `<h3>📝 예시 답안 — "은빛마을" 가상 데이터로 형식만 시연 (⚠️ 실제 통계 아님, 학생은 반드시 KOSIS 실수치 사용)</h3>
+
+<div class="answer-box">
+<strong>① 탐구 질문</strong><br>
+은빛마을의 부양비는 얼마이며, 10년 후엔 어떻게 달라질까?
+</div>
+
+<div class="answer-box">
+<strong>② 나의 가설</strong><br>
+고령인구가 매년 늘고 있다는 뉴스를 봤으니, 10년 후엔 부양비가 지금보다 훨씬 높아질 것 같다.
+</div>
+
+<div class="answer-box">
+<strong>③ 검증 과정</strong><br>
+은빛마을(가상): 유소년 20명 + 고령 20명(부양인구 40명), 생산가능인구 100명, 전체인구 140명.<br>
+(A) 부양인구÷전체인구 = ${frac(40,140)} ≈ 28.6%<br>
+(B) 부양인구÷생산가능인구 = ${frac(40,100)} = 40% ← 실제 정의<br>
+→ 두 값이 다른 이유: (A)는 "전체 중 부양인구 비중", (B)는 "일하는 사람 한 명이 몇 명을 부양하는가"로 애초에 질문 자체가 다르다.<br><br>
+고령인구가 최근 5년간 연평균 4%씩 늘었다고 가정(r=0.04)하면, 10년 후 고령인구 = 20×(1.04)¹⁰ ≈ 29.6명.<br>
+→ 생산가능인구가 그대로라고 가정하면 10년 후 부양비 ≈ ${frac(30,100)} = 30%대 — 단, 이건 유소년인구 변화를 아직 반영하지 않은 값이라 완전한 답은 아니다.
+</div>
+
+<div class="answer-box">
+<strong>④ 다른 관점</strong><br>
+짝꿍은 증가율을 4%가 아니라 6%로 가정했더니 10년 후 고령인구가 더 크게 늘었다. 같은 방법이라도 가정한 증가율(r) 하나가 달라지면 결과가 크게 갈린다는 걸 알게 됐다.
+</div>
+
+<div class="answer-box">
+<strong>⑤ 결론</strong><br>
+부양비를 구할 때 기준량을 전체인구가 아니라 생산가능인구로 잡아야 하는 이유는 "일하는 사람의 부담"이라는 질문에 맞는 대상이 생산가능인구이기 때문이다. 또한 특정 연도(10년 후) 하나만 계산하는 대신 P(1+r)ⁿ 같은 문자식을 세우면, r 값이 달라져도 같은 식에 대입만 하면 되므로 매번 다시 계산할 필요가 없다. 기준량을 정확히 고르고, 지수적 성장으로 예측하고, 문자식으로 일반화하는 이 세 가지가 이번 프로젝트의 핵심이다.
+</div>
+
+<h3>👩‍🏫 평가 기준 (교사용)</h3>
+<table>
+<tr><th>항목</th><th>배점</th></tr>
+<tr><td>실제 KOSIS 데이터 사용 여부</td><td>2점</td></tr>
+<tr><td>(A)/(B) 기준량 비교의 정확성</td><td>2점</td></tr>
+<tr><td>일반식 P(1+r)ⁿ 도출</td><td>2점</td></tr>
+<tr><td>다른 관점 서술</td><td>2점</td></tr>
+<tr><td>결론의 용어 사용(기준량·지수적 성장·문자식)</td><td>2점</td></tr>
+</table>`
+      }
+    }
+  },
+  { id:'day07', day:7, week:2, title:'일차방정식의 해법과 활용', titleEn:'Solving Linear Equations', desc:'등호의 균형 — 방정식은 저울이다', level:'mid', locked:false,
+    cards: {
+      h: {
+        tag: '🗣️ 이어말하기 원탁',
+        body: `<div class="question">저울이 평형을 이루고 있다. 왼쪽 접시엔 사과(x) 2개와 10g 추, 오른쪽 접시엔 16g 추. 사과 한 개의 무게는?</div>
+<svg viewBox="0 0 300 170" width="100%" style="max-width:300px;display:block;margin:10px auto" xmlns="http://www.w3.org/2000/svg"><polygon points="136,150 164,150 150,70" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><line x1="110" y1="150" x2="190" y2="150" stroke="rgba(255,255,255,.4)" stroke-width="2"/><line x1="85" y1="60" x2="215" y2="60" stroke="rgba(255,255,255,.55)" stroke-width="3"/><circle cx="150" cy="60" r="4" fill="rgba(255,255,255,.6)"/><line x1="85" y1="64" x2="85" y2="88" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><rect x="35" y="88" width="100" height="36" rx="8" fill="rgba(255,255,255,.06)" stroke="#fbbf24" stroke-width="2"/><rect x="40" y="94" width="26" height="26" rx="5" fill="#fbbf24" fill-opacity="0.18" stroke="#fbbf24" stroke-width="1.5"/><text x="53" y="112" font-size="13" font-weight="700" fill="#fbbf24" text-anchor="middle">x</text><rect x="72" y="94" width="26" height="26" rx="5" fill="#fbbf24" fill-opacity="0.18" stroke="#fbbf24" stroke-width="1.5"/><text x="85" y="112" font-size="13" font-weight="700" fill="#fbbf24" text-anchor="middle">x</text><rect x="104" y="94" width="26" height="26" rx="5" fill="#fbbf24" fill-opacity="0.18" stroke="#fbbf24" stroke-width="1.5"/><text x="117" y="112" font-size="13" font-weight="700" fill="#fbbf24" text-anchor="middle">10</text><line x1="215" y1="64" x2="215" y2="88" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><rect x="165" y="88" width="100" height="36" rx="8" fill="rgba(255,255,255,.06)" stroke="#60a5fa" stroke-width="2"/><rect x="202" y="94" width="26" height="26" rx="5" fill="#60a5fa" fill-opacity="0.18" stroke="#60a5fa" stroke-width="1.5"/><text x="215" y="112" font-size="13" font-weight="700" fill="#60a5fa" text-anchor="middle">16</text></svg>
+
+<h3>📜 오늘의 규칙</h3>
+<ul>
+<li>발언 전 앞 사람의 말을 한 문장으로 요약한다</li>
+<li>수식보다 이유를 먼저 말한다</li>
+<li>반론은 "나는 다르게 생각해"로 시작한다</li>
+</ul>
+
+<h3>🌱 오늘의 탐구 문제</h3>
+<div class="highlight">2x+10=16을 풀어야 한다. 그런데 "양변에서 10을 빼도 된다"는 건 누가 정한 규칙일까? 왜 그래도 되는 걸까?</div>
+
+<h3>🔑 핵심 개념</h3>
+<ul>
+<li><strong>방정식(Equation)</strong>: 등호(=)로 두 양이 "같다"고 선언한 식. 저울의 평형과 같다</li>
+<li><strong>등식의 성질</strong>: 양변에 같은 수를 더하거나 빼거나, 0이 아닌 같은 수를 곱하거나 나눠도 등식은 성립한다</li>
+</ul>
+
+<h3>💬 이어말하기 토론 질문</h3>
+<div class="question">저울이 평형일 때, 양쪽 접시에서 똑같이 10g씩 덜어내면 저울은 어떻게 될까?</div>
+<div class="highlight">힌트: 양쪽에서 "똑같이" 덜어낸다는 게 핵심이다.</div>`,
+        ans: `<h3>🗣️ 이어말하기 원탁 — 토론 정리</h3>
+
+<h3>🎙️ 필립스 토론 현장: 마야·리암·소피아·노아</h3>
+<div class="guide-step">
+<h4>마야 — 첫 시도</h4>
+"사과 2개가 10g이랑 같이 있고 반대편은 16g... 사과 둘이 합쳐서 6g인 거 아닌가?"
+</div>
+<div class="guide-step">
+<h4>리암 — 왜 10을 빼도 되는지 질문</h4>
+"근데 왜 16에서 10을 빼도 저울이 안 기울어? 그냥 숫자만 빼는 거 아니야?"
+</div>
+<div class="guide-step">
+<h4>소피아 — 저울로 설명</h4>
+"숫자가 아니라 진짜 무게를 생각해봐. 양쪽 접시에서 '10g짜리 추'를 하나씩 똑같이 치운다고 생각하면, 무게 차이는 그대로 0이야(평형 유지). 그래서 양쪽 다 10을 빼는 거야."
+<svg viewBox="0 0 300 170" width="100%" style="max-width:300px;display:block;margin:10px auto" xmlns="http://www.w3.org/2000/svg"><polygon points="136,150 164,150 150,70" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><line x1="110" y1="150" x2="190" y2="150" stroke="rgba(255,255,255,.4)" stroke-width="2"/><line x1="85" y1="60" x2="215" y2="60" stroke="rgba(255,255,255,.55)" stroke-width="3"/><circle cx="150" cy="60" r="4" fill="rgba(255,255,255,.6)"/><line x1="85" y1="64" x2="85" y2="88" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><rect x="35" y="88" width="100" height="36" rx="8" fill="rgba(255,255,255,.06)" stroke="#fbbf24" stroke-width="2"/><rect x="56" y="94" width="26" height="26" rx="5" fill="#fbbf24" fill-opacity="0.18" stroke="#fbbf24" stroke-width="1.5"/><text x="69" y="112" font-size="13" font-weight="700" fill="#fbbf24" text-anchor="middle">x</text><rect x="88" y="94" width="26" height="26" rx="5" fill="#fbbf24" fill-opacity="0.18" stroke="#fbbf24" stroke-width="1.5"/><text x="101" y="112" font-size="13" font-weight="700" fill="#fbbf24" text-anchor="middle">x</text><line x1="215" y1="64" x2="215" y2="88" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><rect x="165" y="88" width="100" height="36" rx="8" fill="rgba(255,255,255,.06)" stroke="#60a5fa" stroke-width="2"/><rect x="202" y="94" width="26" height="26" rx="5" fill="#60a5fa" fill-opacity="0.18" stroke="#60a5fa" stroke-width="1.5"/><text x="215" y="112" font-size="13" font-weight="700" fill="#60a5fa" text-anchor="middle">6</text></svg>
+"2x=6이 남았어."
+</div>
+<div class="guide-step">
+<h4>노아 — 마무리</h4>
+"이제 사과 2개가 6g이니까, 양쪽을 똑같이 2로 나누면(접시를 반씩 나누는 거랑 같아) 사과 1개는 3g!"
+<svg viewBox="0 0 300 170" width="100%" style="max-width:300px;display:block;margin:10px auto" xmlns="http://www.w3.org/2000/svg"><polygon points="136,150 164,150 150,70" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><line x1="110" y1="150" x2="190" y2="150" stroke="rgba(255,255,255,.4)" stroke-width="2"/><line x1="85" y1="60" x2="215" y2="60" stroke="rgba(255,255,255,.55)" stroke-width="3"/><circle cx="150" cy="60" r="4" fill="rgba(255,255,255,.6)"/><line x1="85" y1="64" x2="85" y2="88" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><rect x="35" y="88" width="100" height="36" rx="8" fill="rgba(255,255,255,.06)" stroke="#fbbf24" stroke-width="2"/><rect x="72" y="94" width="26" height="26" rx="5" fill="#fbbf24" fill-opacity="0.18" stroke="#fbbf24" stroke-width="1.5"/><text x="85" y="112" font-size="13" font-weight="700" fill="#fbbf24" text-anchor="middle">x</text><line x1="215" y1="64" x2="215" y2="88" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><rect x="165" y="88" width="100" height="36" rx="8" fill="rgba(255,255,255,.06)" stroke="#60a5fa" stroke-width="2"/><rect x="202" y="94" width="26" height="26" rx="5" fill="#60a5fa" fill-opacity="0.18" stroke="#60a5fa" stroke-width="1.5"/><text x="215" y="112" font-size="13" font-weight="700" fill="#60a5fa" text-anchor="middle">3</text></svg>
+</div>
+
+<h3>🔑 핵심 결론</h3>
+<div class="highlight">등식의 성질: 양변에 같은 수를 더하거나 빼거나, 0이 아닌 같은 수를 곱하거나 나눠도 등식은 유지된다.<br>
+2x+10=16 → (양변−10) → 2x=6 → (양변÷2) → x=3<br>
+→ "이항할 때 부호가 바뀐다"는 규칙은 사실 "양변에서 같은 걸 뺀다"를 줄여 쓴 것일 뿐이다.</div>
+
+<h3>🎯 Exit Ticket</h3>
+<div class="question">3x−5=10을 저울 개념으로 풀어보시오.</div>
+<div class="highlight">정답: x=5. (양변+5) → 3x=15 → (양변÷3) → x=5</div>
+
+<div class="highlight">🔙 출발점: 등호(=)는 "계산해서 답이 나온다"는 신호가 아니라 "양쪽이 똑같다"는 선언이다. 방정식을 푸는 모든 과정은, <span class="key-term">저울의 평형을 깨지 않으면서 한쪽을 x만 남을 때까지 정리하는 것이다</span>.</div>`
+      },
+      a: {
+        tag: '⚖️ 찬반 대결 광장',
+        body: `<div class="question">간단한 문제는 암산(어림짐작)으로 풀어도 충분하다 — 방정식은 꼭 필요한가?</div>
+
+<h3>⚖️ 찬반 대결 광장이란?</h3>
+<div class="highlight">그리스 아테네의 공개 광장. 두 진영이 대립하며, 투표로 승자를 결정한다.</div>
+
+<h3>⚔️ 오늘의 대립</h3>
+<ul>
+<li><strong>A 진영 — "암산으로 충분하다"</strong>: 사과 2개+10g=16g 같은 문제는 눈으로 봐도 답이 나온다. 방정식은 번거롭다</li>
+<li><strong>B 진영 — "방정식이 꼭 필요하다"</strong>: 문제가 조금만 복잡해지면 암산은 불가능해진다. 방정식은 복잡한 문제를 같은 절차로 풀게 해준다</li>
+</ul>
+
+<h3>🌿 대화 씨앗</h3>
+<ul>
+<li>"어떤 수에 7을 더하고 3배를 한 다음 둘로 나누면 15가 된다. 그 수는?" — 암산으로 바로 되는가?</li>
+<li>미지수가 2개 이상 얽힌 문제(연립방정식)도 "어림짐작"으로 풀 수 있을까?</li>
+<li>엔지니어·과학자는 왜 "감"이 아니라 방정식을 세워서 계산할까?</li>
+</ul>
+
+<h3>🔑 핵심 개념 연결</h3>
+<ul>
+<li><strong>일반화(Generalization)</strong>: 방정식은 숫자가 바뀌어도 똑같은 절차(등식의 성질)로 풀린다</li>
+</ul>`,
+        ans: `<h3>⚖️ 찬반 대결 광장 — 논점 정리</h3>
+
+<h3>A 진영 — 암산의 근거</h3>
+<ul>
+<li>2x+10=16처럼 숫자가 작고 단순하면 암산으로도 금방 답이 보인다</li>
+<li>매번 식을 적는 게 오히려 시간 낭비로 느껴질 때가 있다</li>
+</ul>
+
+<h3>B 진영 — 방정식의 근거</h3>
+<ul>
+<li>"어떤 수에 7을 더하고 3배를 한 다음 둘로 나누면 15"는 암산으로 거의 불가능하다 — 식으로 세우면 (x+7)×3÷2=15, x=3으로 바로 풀린다</li>
+<li>미지수가 2개 이상 얽히면(연립방정식) 암산은 사실상 불가능해진다</li>
+<li>방정식은 숫자가 아무리 복잡해져도 "같은 절차"(등식의 성질)로 풀 수 있다 — 암산은 매번 새로운 감각이 필요하다</li>
+</ul>
+
+<h3>🔑 찬반 대결의 결론</h3>
+<div class="highlight">아주 단순한 경우엔 암산이 더 빠를 수 있다. 하지만 문제가 복잡해지는 순간, 암산은 한계에 부딪히고 방정식만이 작동한다.<br>
+→ 방정식은 "항상 필요한 도구"가 아니라 "복잡해질 때를 대비한 보험"이다.</div>
+
+<div class="highlight">🔙 핵심: 암산으로 풀리는 문제는 사실 머릿속에서 이미 등식의 성질을 쓰고 있는 것이다. <span class="key-term">방정식은 그 과정을 눈에 보이게, 틀리지 않게 적어두는 도구일 뿐이다</span>.</div>`
+      },
+      m: {
+        tag: '🔄 거꾸로 세미나',
+        body: `<div class="question">🔬 사전 과제 (세미나 전 반드시 완료)</div>
+
+<h3>① 저울 문제 3개 직접 풀기</h3>
+<div class="highlight">
+다음을 풀고, <strong>양변에 무엇을 했는지</strong> 한 단계씩 적으시오.<br>
+1. x+8=20<br>
+2. 4x=28<br>
+3. 2x+3=11
+</div>
+
+<h3>② 규칙 정리</h3>
+위 세 문제를 풀면서 "양변에 똑같이 한 일"을 모두 모아, 공통된 규칙을 한 문장으로 써보시오.
+
+<h3>🔄 거꾸로 세미나 방식</h3>
+<div class="highlight">강의 없음. 사전 과제 기반 토론. 교사는 "왜 그렇게 했어?"만 묻는다.</div>
+
+<h3>📊 실시간 Poll</h3>
+<ul>
+<li>① 등식의 양변엔 아무 수나 더해도 된다</li>
+<li>② 등식의 양변엔 "같은" 수를 더해야 한다</li>
+<li>③ 등식은 왼쪽만 바꿔도 된다</li>
+</ul>
+
+<h3>🧠 HC (사고 습관) 체크</h3>
+<ul>
+<li><strong>정밀성(Precision)</strong>: "이항하면 부호가 바뀐다"를 "양변에 같은 수를 뺀다"로 정확히 설명할 수 있는가?</li>
+<li><strong>전이(Transfer)</strong>: 이 규칙이 곱셈·나눗셈에도 똑같이 적용되는가?</li>
+</ul>`,
+        ans: `<h3>🔄 세미나 — 정리</h3>
+
+<h3>① 정답</h3>
+<table>
+<tr><th>문제</th><th>양변에 한 일</th><th>결과</th></tr>
+<tr><td>x+8=20</td><td>양변−8</td><td>x=12</td></tr>
+<tr><td>4x=28</td><td>양변÷4</td><td>x=7</td></tr>
+<tr><td>2x+3=11</td><td>양변−3, 양변÷2</td><td>x=4</td></tr>
+</table>
+
+<h3>② 정답</h3>
+<div class="highlight">공통 규칙: 등식의 양변에 같은 수를 더하거나 빼거나(0이 아닌 수로) 곱하거나 나눠도 등식은 그대로 유지된다. — 정답은 ②</div>
+
+<h3>🧠 HC 정리</h3>
+<ul>
+<li>"이항하면 부호가 바뀐다"는 결국 "양변에서 같은 걸 뺀다"의 줄임말이다. 외우지 않아도 저울 원리에서 매번 다시 유도할 수 있다</li>
+<li>곱셈·나눗셈도 똑같다: 양변을 "똑같이" 곱하거나 나누면 평형이 유지된다</li>
+</ul>
+
+<div class="highlight">🔙 FC (핵심 개념): 방정식을 푸는 모든 "규칙"은 사실 <span class="key-term">하나의 원리(저울의 평형)에서 전부 나온다</span>.</div>`
+      },
+      e: `<div class="emergency-card">
+
+  <div class="em-row" style="border-color:#6366f1">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#818cf8;font-size:.8rem;margin-bottom:6px">🔇 순간 1. "이항하면 부호가 바뀐다"만 외워서 쓰다가 틀린다</div>
+      <div style="font-size:.72rem;color:rgba(239,68,68,.9);margin-bottom:6px">✗ 하지 말 것: "규칙이니까 외워"<br>
+      <span style="color:rgba(255,255,255,.4);font-size:.68rem">→ 왜 부호가 바뀌는지 모르면 변형된 문제에서 또 틀립니다.</span></div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것: 저울로 되돌아간다.</div>
+      <div class="em-action">"이항하지 말고, 양변에서 그 숫자를 직접 빼봐. 그럼 왜 부호가 바뀌는지 보일 거야."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">암기가 막히면 항상 저울(등식의 성질)로 돌아가게 합니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#f59e0b">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#fbbf24;font-size:.8rem;margin-bottom:6px">❌ 순간 2. 양변에 "다른" 수를 더한다(한쪽만 고침)</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"저울 한쪽 접시에서만 추를 빼면 어떻게 될까? 기울겠지? 식도 똑같아."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"양변에 똑같이"라는 말을 저울이 기우는 이미지와 연결시킵니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#10b981">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#34d399;font-size:.8rem;margin-bottom:6px">📢 순간 3. 음수로 나눌 때 부등호처럼 방향을 안 바꾼다(부등식과 혼동)</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"오늘은 등호(=)야. 부등호(<,>)랑 헷갈리지 마. 등식은 음수로 나눠도 방향이 안 바뀌어 — 그냥 똑같다는 사실만 유지돼."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">다음 단원(부등식)에서 다시 비교해줄 포인트로 남겨둡니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#3b82f6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#60a5fa;font-size:.8rem;margin-bottom:6px">🔀 순간 4. "암산으로 되는데 왜 식을 써야 하냐"고 묻는다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"그럼 이 문제도 암산으로 해볼까? '어떤 수에 7을 더하고 3배 해서 2로 나누면 15.' 안 되지? 식을 쓰면 똑같이 풀려."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">방정식의 필요성은 "복잡한 문제"로 직접 체감시켜야 설득됩니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#8b5cf6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#a78bfa;font-size:.8rem;margin-bottom:6px">🏁 순간 5. 수업을 끝내야 한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"등식의 성질을 저울 비유 없이 한 문장으로 설명해봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">비유를 뗀 채 설명할 수 있으면 진짜 이해한 것입니다.</div>
+    </div>
+  </div>
+
+</div>`,
+      g: {
+        tag: '🍎 수업 가이드',
+        body: `<div class="question">Day 7 수업 지도안 · 일차방정식 — 원장님 스크립트</div>
+
+<div class="guide-step">
+<h4>🕐 1. 도입: 생각 열기 (5분)</h4>
+<p><strong>(교사 질문)</strong> "저울이 평형이에요. 왼쪽엔 사과 2개와 10g 추, 오른쪽엔 16g 추. 사과 하나는 몇 g일까요?"</p>
+<p><strong>해설:</strong> "오늘은 이런 저울 문제를 '방정식'이라는 식으로 적고 푸는 법을 배웁니다."</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 2. 핵심 개념: 등식의 성질 (15분)</h4>
+<p>양변에 같은 수를 더하거나 빼거나, 0이 아닌 같은 수로 곱하거나 나눠도 등식은 유지된다 — 저울이 평형을 유지하는 원리와 동일</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 3. 이어말하기 토론 (25분)</h4>
+<p><strong>시나리오 — 마야·리암·소피아·노아</strong></p>
+<p>마야: 직관적 어림 → 리암: "왜 10을 빼도 되지?" → 소피아: 저울로 설명(양변−10) → 노아: 양변÷2로 마무리(x=3)</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 4. 마무리 (5분)</h4>
+<p><strong>Exit Ticket:</strong> "3x−5=10을 저울 개념으로 풀어보시오." (정답: x=5)</p>
+</div>`,
+        ans: `<h3>🍎 수업 가이드 — 정답 및 교사 팁</h3>
+
+<div class="answer-box">
+<strong>[Exit Ticket 정답]</strong><br>
+x=5. 양변+5 → 3x=15 → 양변÷3 → x=5.
+</div>
+
+<h3>💡 수업 운영 팁</h3>
+<div class="tip-box">
+<strong>① "이항" 용어는 나중에</strong><br>
+처음부터 "이항하면 부호가 바뀐다"는 규칙을 외우게 하지 말고, 반드시 "양변에서 뺀다"는 저울 동작으로 먼저 체득시킨 뒤에 "이항"이라는 용어를 붙여주세요.
+</div>
+<div class="tip-box">
+<strong>② 부등식과의 사전 비교(예고편)</strong><br>
+"나중에 부등식을 배우면, 음수를 곱하거나 나눌 때 한 가지가 달라집니다" 정도로 짧게 예고하면 다음 단원(day08) 연결이 자연스럽습니다.
+</div>`
+      }
+    }
+  },
+  { id:'day07-L2', day:'7심화', week:2, title:'방정식의 해가 없거나 무한할 수도 있다', titleEn:'No Solution & Infinite Solutions', desc:'[심화] 저울이 애초에 평형이 될 수 없다면? — 해의 세 가지 경우', level:'hard', locked:false,
+    cards: {
+      h: {
+        tag: '🗣️ 이어말하기 원탁',
+        body: `<div class="question">2x+3 = 2x+5를 풀어보자. 양변에서 2x를 빼면 무엇이 남을까?</div>
+
+<h3>📜 오늘의 규칙</h3>
+<ul>
+<li>발언 전 앞 사람의 말을 한 문장으로 요약한다</li>
+<li>수식보다 이유를 먼저 말한다</li>
+<li>반론은 "나는 다르게 생각해"로 시작한다</li>
+</ul>
+
+<h3>🌱 오늘의 탐구 문제</h3>
+<div class="highlight">지금까지 풀었던 모든 방정식은 답이 정확히 하나였다(day07: x=3). 그런데 2x+3=2x+5를 풀면 이상한 일이 벌어진다. 양변에서 2x를 빼면 <strong>3=5</strong>가 남는다. 이건 뭘 뜻할까?</div>
+
+<h3>🔑 핵심 개념</h3>
+<ul>
+<li><strong>해가 하나인 방정식</strong>: 지금까지 배운 보통의 경우 (예: 2x+10=16 → x=3)</li>
+<li><strong>해가 없는 방정식(모순식)</strong>: 양변에서 x가 사라졌는데 거짓인 식(3=5)만 남는 경우</li>
+<li><strong>해가 무한한 방정식(항등식)</strong>: 양변에서 x가 사라졌는데 항상 참인 식(5=5)만 남는 경우</li>
+</ul>
+
+<h3>💬 이어말하기 토론 질문</h3>
+<div class="question">x가 사라지고 "3=5"라는 거짓말 같은 식이 남았다. 이 방정식의 답은 무엇일까?</div>
+<div class="highlight">힌트: 저울로 생각해보자. 양쪽 접시에 똑같이 "사과 2개"가 있는데, 한쪽이 항상 2g 더 무겁다면?</div>`,
+        ans: `<h3>🗣️ 이어말하기 원탁 — 토론 정리</h3>
+
+<h3>🎙️ 필립스 토론 현장: 마야·리암·소피아·노아</h3>
+<div class="guide-step">
+<h4>마야 — 당황</h4>
+"3=5? 이상해... 내가 계산을 어디서 틀렸나봐. 처음부터 다시 풀어볼게."
+</div>
+<div class="guide-step">
+<h4>리암 — 같은 결과 확인</h4>
+"나도 처음부터 다시 풀어봤는데 또 3=5가 나와. 계산 실수가 아닌 것 같은데?"
+</div>
+<div class="guide-step">
+<h4>소피아 — 저울로 설명</h4>
+"저울로 생각해보자. 왼쪽 접시엔 '사과 2개+3g', 오른쪽엔 '사과 2개+5g'. 사과 개수가 똑같으니까 사과를 아무리 조절해도 오른쪽이 항상 2g 더 무거워. <strong>이 저울은 애초에 평형이 될 수 없어</strong> — x가 어떤 값이든 상관없이."
+</div>
+<div class="guide-step">
+<h4>노아 — 재정의</h4>
+"아! 그러니까 '계산을 틀렸다'가 아니라, <strong>'이 방정식은 답이 없다'는 게 정답</strong>인 거구나. 해가 없다는 것도 하나의 결론이네."
+</div>
+
+<h3>🔑 핵심 결론</h3>
+<div class="highlight">방정식을 정리하다가 x가 완전히 사라지면, 남은 식을 보고 판단한다:<br>
+→ <strong>거짓인 식</strong>(3=5처럼)이 남으면 → <strong>해가 없다</strong>(저울이 절대 평형이 될 수 없음)<br>
+→ <strong>참인 식</strong>(5=5처럼)이 남으면 → <strong>해가 무한히 많다</strong>(어떤 x를 넣어도 항상 평형)</div>
+
+<h3>🎯 Exit Ticket</h3>
+<div class="question">다음 두 방정식을 풀고, 해가 없는지 무한한지 구별하시오.<br>① 3(x+2)=3x+6<br>② 4x+1=4x−2</div>
+<div class="highlight">① 3x+6=3x+6 → 6=6(참) → 해가 무한히 많다(항등식)<br>② 1=−2(거짓) → 해가 없다(모순식)</div>
+
+<div class="highlight">🔙 출발점: 저울 비유(day07)는 여기서도 그대로 통한다. 다만 이번엔 "저울이 평형이 되는 x를 찾는다"가 아니라, <span class="key-term">"이 저울이 애초에 평형이 될 수 있는가"를 먼저 물어야 한다</span>.</div>`
+      },
+      a: {
+        tag: '⚖️ 찬반 대결 광장',
+        body: `<div class="question">"해가 없다"는 것도 유효한 답인가, 아니면 문제가 잘못 만들어진 것인가?</div>
+
+<h3>⚖️ 찬반 대결 광장이란?</h3>
+<div class="highlight">그리스 아테네의 공개 광장. 두 진영이 대립하며, 투표로 승자를 결정한다.</div>
+
+<h3>⚔️ 오늘의 대립</h3>
+<ul>
+<li><strong>A 진영 — "해가 없다는 것도 완전한 답이다"</strong>: 수학에서 "불가능하다"를 증명하는 것도 중요한 결론이다</li>
+<li><strong>B 진영 — "현실 문제라면 뭔가 잘못된 것이다"</strong>: 실생활 문제에서 해가 없다는 건 보통 문제 설정 자체가 이상하다는 신호다</li>
+</ul>
+
+<h3>🌿 대화 씨앗</h3>
+<ul>
+<li>두 자전거 선수가 같은 속력으로, 서로 다른 지점에서 동시에 출발해 같은 방향으로 달린다. 둘은 만날 수 있을까?</li>
+<li>만약 둘이 같은 지점에서 같은 속력으로 출발한다면?</li>
+<li>"해가 없다"는 결론 자체가 때로는 더 중요한 정보일 수 있을까?</li>
+</ul>
+
+<h3>🔑 핵심 개념 연결</h3>
+<ul>
+<li><strong>적용</strong>: 두 자전거 문제는 각각 "해가 없는 방정식"과 "해가 무한한 방정식"의 실생활 버전이다</li>
+</ul>`,
+        ans: `<h3>⚖️ 찬반 대결 광장 — 논점 정리</h3>
+
+<h3>두 자전거 문제로 직접 확인</h3>
+<div class="highlight">선수 A는 0m 지점에서, 선수 B는 10m 앞에서 동시에 출발해 똑같이 초당 5m로 달린다.<br>
+A 위치: 5t, B 위치: 10+5t. 같아지는 시간? 5t=10+5t → 0=10(거짓) → <strong>해가 없다 = 영원히 못 만난다</strong>(같은 속력으로 나란히 달리기만 함).<br><br>
+만약 둘이 같은 지점(0m)에서 똑같이 출발한다면? 5t=5t → 항상 참 → <strong>해가 무한하다 = 항상 같은 위치</strong>(사실상 같이 달리고 있음).</div>
+
+<h3>A 진영 — "해가 없다도 완전한 답"의 근거</h3>
+<ul>
+<li>"두 선수는 절대 만나지 않는다"는 것 자체가 명확하고 쓸모 있는 결론이다</li>
+<li>해가 없음을 증명하는 것도 수학적으로 똑같이 엄밀한 작업이다</li>
+</ul>
+
+<h3>B 진영 — "문제 설정이 의심스럽다"의 근거</h3>
+<ul>
+<li>만약 "두 선수가 몇 초 후에 만나는가"라는 질문 자체가 목적이었다면, 해가 없다는 건 애초에 질문을 잘못 던졌다는 뜻일 수 있다(예: 속력이 같다는 조건 자체가 비현실적일 수 있음)</li>
+</ul>
+
+<h3>🔑 찬반 대결의 결론</h3>
+<div class="highlight">순수 수학 문제에선 "해가 없다"가 완벽하고 충분한 답이다. 하지만 현실 문제를 방정식으로 세웠는데 해가 없다면, "정말 그런 상황인지" 다시 한번 조건을 점검해볼 가치가 있다 — 둘 다 맞는 태도이고, 상황에 따라 쓰임이 다르다.</div>
+
+<div class="highlight">🔙 핵심: "해가 없다"는 계산 실수의 증거가 아니라, <span class="key-term">그 자체로 "이 둘은 절대 만나지 않는다"는 완전한 정보다</span>.</div>`
+      },
+      m: {
+        tag: '🔄 거꾸로 세미나',
+        body: `<div class="question">🔬 사전 과제 (세미나 전 반드시 완료)</div>
+
+<h3>① 세 방정식 분류하기</h3>
+<div class="highlight">
+다음을 풀고, "해가 하나다 / 없다 / 무한하다" 중 하나로 분류하시오.<br>
+1. 5x+2=3x+8<br>
+2. 2(x+3)=2x+6<br>
+3. 4x−1=4x+7
+</div>
+
+<h3>② 규칙 찾기</h3>
+x가 사라지고 남은 식이 "참"일 때와 "거짓"일 때, 각각 해가 어떻게 되는지 규칙을 한 문장으로 정리하시오.
+
+<h3>🔄 거꾸로 세미나 방식</h3>
+<div class="highlight">강의 없음. 사전 과제 기반 토론. 교사는 "왜?"만 묻는다.</div>
+
+<h3>📊 실시간 Poll</h3>
+<ul>
+<li>① 모든 일차방정식은 해가 정확히 하나다</li>
+<li>② 일차방정식은 해가 하나, 없음, 무한 중 하나다</li>
+<li>③ 해가 없는 방정식은 틀린 문제다</li>
+</ul>
+
+<h3>🧠 HC (사고 습관) 체크</h3>
+<ul>
+<li><strong>정밀성(Precision)</strong>: x가 사라졌을 때 "참인 식"과 "거짓인 식"을 어떻게 구별하는가?</li>
+<li><strong>전이(Transfer)</strong>: 이 개념이 나중에 배울 연립방정식(두 식을 동시에 만족하는 해 찾기)에서도 나올 수 있을까?</li>
+</ul>`,
+        ans: `<h3>🔄 세미나 — 정리</h3>
+
+<h3>① 정답</h3>
+<table>
+<tr><th>번호</th><th>정리 결과</th><th>분류</th></tr>
+<tr><td>5x+2=3x+8</td><td>2x=6 → x=3</td><td>해가 하나</td></tr>
+<tr><td>2(x+3)=2x+6</td><td>2x+6=2x+6 → 6=6(참)</td><td>해가 무한</td></tr>
+<tr><td>4x−1=4x+7</td><td>−1=7(거짓)</td><td>해가 없음</td></tr>
+</table>
+
+<h3>② 정답</h3>
+<div class="highlight">x가 사라진 뒤 남은 식이 참이면(예: 6=6) 해가 무한히 많고, 거짓이면(예: −1=7) 해가 없다.</div>
+
+<h3>🧠 HC 정리</h3>
+<ul>
+<li>정답은 ②. ③은 틀렸다 — 해가 없는 것도 올바른 결론이지 "틀린 문제"가 아니다</li>
+<li><strong>전이</strong>: 연립방정식도 똑같다 — 두 직선이 평행하면(해 없음), 완전히 겹치면(해 무한) 생긴다. 오늘 배운 개념이 그대로 확장된다</li>
+</ul>
+
+<div class="highlight">🔙 FC (핵심 개념): "x가 사라진다"는 건 실패가 아니라, <span class="key-term">오히려 중요한 정보(해의 개수)를 알려주는 신호다</span>.</div>`
+      },
+      e: `<div class="emergency-card">
+
+  <div class="em-row" style="border-color:#6366f1">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#818cf8;font-size:.8rem;margin-bottom:6px">🔇 순간 1. "3=5가 나왔으니 내가 틀린 거다"라며 계속 다시 푼다</div>
+      <div style="font-size:.72rem;color:rgba(239,68,68,.9);margin-bottom:6px">✗ 하지 할 것: "다시 풀어봐"라고만 함<br>
+      <span style="color:rgba(255,255,255,.4);font-size:.68rem">→ 계속 같은 결과가 나오는데 계속 다시 풀게 하면 좌절합니다.</span></div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것: "맞는 결과일 수도 있다"는 가능성을 열어준다.</div>
+      <div class="em-action">"혹시 계산이 틀린 게 아니라, 그게 정답일 수도 있지 않을까? 저울이 애초에 평형이 안 될 수도 있잖아."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"이상한 결과=내 실수"라는 고정관념을 깨주는 게 핵심입니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#f59e0b">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#fbbf24;font-size:.8rem;margin-bottom:6px">❌ 순간 2. "해가 무한하다"를 "아무 숫자나 답이다"로 대충 넘긴다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"진짜 아무 숫자나 넣어서 확인해볼까? x=0, x=100 둘 다 넣어서 양변이 똑같이 나오는지 보자."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">직접 대입해서 "진짜 항상 같다"는 걸 체감시킵니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#10b981">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#34d399;font-size:.8rem;margin-bottom:6px">📢 순간 3. "해 없음"과 "해=0"을 혼동한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"x=0은 '답이 0이다'라는 뜻이고, '해가 없다'는 애초에 어떤 숫자도 답이 될 수 없다는 뜻이야. 완전히 다른 말이야."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">용어 자체의 혼동이라 명확히 구분해서 짚어줘야 합니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#3b82f6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#60a5fa;font-size:.8rem;margin-bottom:6px">🔀 순간 4. "이런 문제가 실제로 왜 필요해요?"</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"두 자전거가 같은 속력으로 달리면 영원히 안 만나지? 그걸 미리 계산 없이 알아차리는 게 바로 이 개념이야."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">a카드의 두 자전거 예시를 다시 꺼내 연결시킵니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#8b5cf6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#a78bfa;font-size:.8rem;margin-bottom:6px">🏁 순간 5. 수업을 끝내야 한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"x가 사라지고 남은 식이 거짓이면? 참이면? 둘 다 말해봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">두 경우를 모두 정확히 말할 수 있으면 오늘 수업 성공입니다.</div>
+    </div>
+  </div>
+
+</div>`,
+      g: {
+        tag: '🍎 수업 가이드',
+        body: `<div class="question">Day 7 심화 수업 지도안 · 해가 없거나 무한한 방정식 — 원장님 스크립트</div>
+
+<div class="guide-step">
+<h4>🕐 1. 도입: 생각 열기 (5분)</h4>
+<p><strong>(교사 질문)</strong> "2x+3=2x+5를 풀면 x가 사라지고 3=5가 남아요. 이게 뭘 뜻할까요?"</p>
+<p><strong>해설:</strong> "계산 실수가 아니라, '이 방정식은 답이 없다'는 뜻입니다. 오늘은 방정식의 해가 하나가 아닐 수도 있다는 걸 배웁니다."</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 2. 핵심 개념 (15분)</h4>
+<p>x가 사라진 뒤 남은 식이 거짓(3=5)이면 해 없음, 참(5=5)이면 해 무한. 저울 비유로 설명: "애초에 평형 불가능" vs "항상 평형".</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 3. 이어말하기 토론 (20분)</h4>
+<p><strong>시나리오 — 마야·리암·소피아·노아</strong></p>
+<p>마야: 계산 실수라 생각하고 재시도 → 리암: 같은 결과 재확인 → 소피아: 저울로 "평형 불가능" 설명 → 노아: "해 없음"도 정답임을 재정의</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 4. 마무리 (10분)</h4>
+<p><strong>Exit Ticket:</strong> "3(x+2)=3x+6"과 "4x+1=4x−2" 분류 (정답: 무한 / 없음)</p>
+</div>`,
+        ans: `<h3>🍎 수업 가이드 — 정답 및 교사 팁</h3>
+
+<div class="answer-box">
+<strong>[Exit Ticket 정답]</strong><br>
+① 3(x+2)=3x+6 → 6=6(참) → 해 무한.<br>
+② 4x+1=4x−2 → 1=−2(거짓) → 해 없음.
+</div>
+
+<h3>💡 수업 운영 팁</h3>
+<div class="tip-box">
+<strong>① day07(레벨1)과의 연결을 명시적으로</strong><br>
+"저번 시간 저울 비유, 기억나죠?"로 시작해서 같은 도구를 새로운 상황에 적용한다는 걸 분명히 해주세요. 완전히 새로운 단원처럼 느끼지 않게 하는 게 중요합니다.
+</div>
+<div class="tip-box">
+<strong>② 연립방정식 예고</strong><br>
+"두 직선이 평행하면 못 만나고(해 없음), 완전히 겹치면 모든 점에서 만난다(해 무한)"는 연립방정식(day16)의 핵심 아이디어가 사실 오늘 배운 것과 똑같습니다. 미리 한 문장으로 예고해두면 좋습니다.
+</div>`
+      }
+    }
+  },
+  { id:'day08', day:8, week:2, title:'부등식의 성질과 영역', titleEn:'Linear Inequalities', desc:'같지 않은 것들의 관계 — 해가 점이 아니라 영역인 이유', level:'mid', locked:false,
+    cards: {
+      h: {
+        tag: '🗣️ 이어말하기 원탁',
+        body: `<div class="question">3&lt;5는 참이다. 양변에 −1을 곱하면? −3&lt;−5일까, −3&gt;−5일까?</div>
+
+<h3>📜 오늘의 규칙</h3>
+<ul>
+<li>발언 전 앞 사람의 말을 한 문장으로 요약한다</li>
+<li>수식보다 이유를 먼저 말한다</li>
+<li>반론은 "나는 다르게 생각해"로 시작한다</li>
+</ul>
+
+<h3>🌱 오늘의 탐구 문제</h3>
+<div class="highlight">지난 시간(일차방정식)엔 양변에 뭘 하든 등호는 그대로 유지됐다. 부등호(&lt;, &gt;)도 똑같을까?</div>
+
+<h3>🔑 핵심 개념</h3>
+<ul>
+<li><strong>부등식(Inequality)</strong>: 두 양이 "같지 않다"는 관계(&lt;, &gt;, ≤, ≥)를 나타낸 식</li>
+<li><strong>방정식과의 차이</strong>: x+3=5의 해는 x=2 하나뿐이지만, x+3&gt;5의 해는 x&gt;2를 만족하는 모든 수 — 무한히 많다</li>
+</ul>
+
+<h3>💬 이어말하기 토론 질문</h3>
+<div class="question">음수를 곱하거나 나눌 때 부등호 방향이 바뀐다. 왜 그럴까?</div>
+<div class="highlight">힌트: 수직선 위에서 3과 5, 그리고 −3과 −5의 위치를 비교해보자.</div>`,
+        ans: `<h3>🗣️ 이어말하기 원탁 — 토론 정리</h3>
+
+<h3>🎙️ 필립스 토론 현장: 마야·리암·소피아·노아</h3>
+<div class="guide-step">
+<h4>마야 — 첫 시도</h4>
+"그냥 부호만 반대로 붙이면 되는 거 아니야? −3&lt;−5?"
+</div>
+<div class="guide-step">
+<h4>리암 — 수직선으로 확인</h4>
+"잠깐, 수직선에 찍어보자. −5가 −3보다 왼쪽에 있잖아. 왼쪽이 더 작은 수인데?"
+<svg viewBox="0 0 320 110" width="100%" style="max-width:320px;display:block;margin:10px auto" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="55" x2="300" y2="55" stroke="rgba(255,255,255,.4)" stroke-width="2"/><polygon points="300,55 292,50 292,60" fill="rgba(255,255,255,.4)"/><polygon points="20,55 28,50 28,60" fill="rgba(255,255,255,.4)"/><line x1="20" y1="51" x2="20" y2="59" stroke="rgba(255,255,255,.3)" stroke-width="1"/><text x="20" y="73" font-size="10" fill="rgba(255,255,255,.4)" text-anchor="middle">-6</text><line x1="43.3" y1="51" x2="43.3" y2="59" stroke="rgba(255,255,255,.3)" stroke-width="1"/><line x1="66.7" y1="51" x2="66.7" y2="59" stroke="rgba(255,255,255,.3)" stroke-width="1"/><line x1="90" y1="51" x2="90" y2="59" stroke="rgba(255,255,255,.3)" stroke-width="1"/><text x="90" y="73" font-size="10" fill="rgba(255,255,255,.4)" text-anchor="middle">-3</text><line x1="113.3" y1="51" x2="113.3" y2="59" stroke="rgba(255,255,255,.3)" stroke-width="1"/><line x1="136.7" y1="51" x2="136.7" y2="59" stroke="rgba(255,255,255,.3)" stroke-width="1"/><line x1="160" y1="51" x2="160" y2="59" stroke="rgba(255,255,255,.3)" stroke-width="1"/><text x="160" y="73" font-size="10" fill="rgba(255,255,255,.4)" text-anchor="middle">0</text><line x1="183.3" y1="51" x2="183.3" y2="59" stroke="rgba(255,255,255,.3)" stroke-width="1"/><line x1="206.7" y1="51" x2="206.7" y2="59" stroke="rgba(255,255,255,.3)" stroke-width="1"/><line x1="230" y1="51" x2="230" y2="59" stroke="rgba(255,255,255,.3)" stroke-width="1"/><text x="230" y="73" font-size="10" fill="rgba(255,255,255,.4)" text-anchor="middle">3</text><line x1="253.3" y1="51" x2="253.3" y2="59" stroke="rgba(255,255,255,.3)" stroke-width="1"/><line x1="276.7" y1="51" x2="276.7" y2="59" stroke="rgba(255,255,255,.3)" stroke-width="1"/><line x1="300" y1="51" x2="300" y2="59" stroke="rgba(255,255,255,.3)" stroke-width="1"/><text x="300" y="73" font-size="10" fill="rgba(255,255,255,.4)" text-anchor="middle">6</text><circle cx="230" cy="55" r="5" fill="#60a5fa"/><text x="230" y="45" font-size="12" font-weight="700" fill="#60a5fa" text-anchor="middle">3</text><circle cx="276.7" cy="55" r="5" fill="#60a5fa"/><text x="276.7" y="45" font-size="12" font-weight="700" fill="#60a5fa" text-anchor="middle">5</text><circle cx="90" cy="55" r="5" fill="#fbbf24"/><text x="90" y="83" font-size="12" font-weight="700" fill="#fbbf24" text-anchor="middle">-3</text><circle cx="43.3" cy="55" r="5" fill="#fbbf24"/><text x="43.3" y="83" font-size="12" font-weight="700" fill="#fbbf24" text-anchor="middle">-5</text></svg>
+</div>
+<div class="guide-step">
+<h4>소피아 — 원인 분석</h4>
+"−1을 곱한다는 건 수직선을 0을 중심으로 거울처럼 뒤집는 거야. 오른쪽에 있던 큰 수(5)는 뒤집으면 왼쪽(−5)으로 가고, 작았던 수(3)는 −3으로 가서 오히려 오른쪽에 남아. 순서 자체가 통째로 뒤집히는 거지."
+</div>
+<div class="guide-step">
+<h4>노아 — 재정의</h4>
+"그러니까 −3&gt;−5가 맞는 거네. 음수를 곱하거나 나누면 수직선이 뒤집히니까, 부등호 방향도 같이 뒤집어줘야 맞는 거구나."
+</div>
+
+<h3>🔑 핵심 결론</h3>
+<div class="highlight">부등식의 성질: 양변에 같은 수를 더하거나 빼면 부등호 방향은 그대로다.<br>
+하지만 <strong>음수를 곱하거나 나누면 부등호 방향이 반드시 바뀐다</strong>(수직선이 뒤집히므로).<br>
+3&lt;5 → (양변×−1) → −3&gt;−5</div>
+
+<h3>🎯 Exit Ticket</h3>
+<div class="question">−2x+4&gt;10을 풀어보시오.</div>
+<div class="highlight">정답: x&lt;−3. (양변−4) −2x&gt;6 → (양변÷−2, 방향 반전) x&lt;−3</div>
+
+<div class="highlight">🔙 출발점: 부등식도 방정식처럼 "양변에 같은 걸 한다"는 원리는 같다. 다만 음수를 곱하거나 나눌 때만 수직선이 뒤집히면서 방향도 같이 바뀐다 — 예외가 아니라, <span class="key-term">수직선의 구조 자체에서 나오는 당연한 결과다</span>.</div>`
+      },
+      a: {
+        tag: '⚖️ 찬반 대결 광장',
+        body: `<div class="question">부등식의 해를 전부 나열할 수 있을까, 아니면 영역으로만 표현 가능할까?</div>
+
+<h3>⚖️ 찬반 대결 광장이란?</h3>
+<div class="highlight">그리스 아테네의 공개 광장. 두 진영이 대립하며, 투표로 승자를 결정한다.</div>
+
+<h3>⚔️ 오늘의 대립</h3>
+<ul>
+<li><strong>A 진영 — "나열 가능하다"</strong>: x&gt;2이고 자연수 범위라면 3, 4, 5...로 순서대로 나열할 수 있다</li>
+<li><strong>B 진영 — "나열 불가능하다"</strong>: x가 실수라면 2와 3 사이에도 무한히 많은 수가 있다. 그림(영역)으로만 나타낼 수 있다</li>
+</ul>
+
+<h3>🌿 대화 씨앗</h3>
+<ul>
+<li>x&gt;2를 만족하는 "가장 작은 자연수"는 3이다. 그럼 "가장 작은 실수"는 무엇일까?</li>
+<li>day04에서 배운 것처럼, 2와 3 사이에는 무리수를 포함해 무한히 많은 실수가 있다</li>
+<li>수직선 위에 x&gt;2를 어떻게 표시해야 "전부 다"를 보여줄 수 있을까?</li>
+</ul>
+
+<h3>🔑 핵심 개념 연결</h3>
+<ul>
+<li><strong>해의 범위(영역)</strong>: 방정식의 해는 점, 부등식의 해는 구간(영역)</li>
+</ul>`,
+        ans: `<h3>⚖️ 찬반 대결 광장 — 논점 정리</h3>
+
+<h3>A 진영 — 나열 가능의 근거(조건부)</h3>
+<ul>
+<li>"자연수 중에서"처럼 범위를 자연수로 한정하면 3, 4, 5, 6...으로 순서대로 나열할 수 있다</li>
+<li>정수로 한정해도 마찬가지로 나열 가능하다</li>
+</ul>
+
+<h3>B 진영 — 나열 불가능의 근거</h3>
+<ul>
+<li>x가 실수 전체라면, 2와 3 사이에만도 2.1, 2.01, 2.001... 무한히 많은 수가 있다(day04에서 배운 무리수까지 포함하면 더 많다)</li>
+<li>"가장 작은 실수"라는 것 자체가 존재하지 않는다 — 어떤 수를 대도 그보다 더 2에 가까운 수가 항상 있다</li>
+<li>그래서 수직선 위에 선(구간)으로 그리는 것이 유일하게 정확한 표현이다</li>
+</ul>
+
+<h3>🔑 찬반 대결의 결론</h3>
+<div class="highlight">범위를 자연수·정수로 한정하면 나열할 수 있지만, 실수 전체가 기본값이라면 나열은 불가능하다.<br>
+→ 그래서 부등식의 해는 숫자를 나열하지 않고 <strong>수직선 위의 구간(영역)</strong>으로 표현하는 것이 표준이다.</div>
+
+<div class="highlight">🔙 핵심: 방정식의 해가 "점 하나"인 것과 달리, 부등식의 해가 "영역"인 이유는 <span class="key-term">실수가 촘촘해서 끝없이 이어지기 때문이다</span>.</div>`
+      },
+      m: {
+        tag: '🔄 거꾸로 세미나',
+        body: `<div class="question">🔬 사전 과제 (세미나 전 반드시 완료)</div>
+
+<h3>① 부등식 풀고 수직선에 표시하기</h3>
+<div class="highlight">
+다음을 풀고, 수직선에 표시하시오(해가 포함되면 ●, 포함 안 되면 ○).<br>
+1. x+2&gt;7<br>
+2. 3x≤12<br>
+3. −x&gt;−4
+</div>
+
+<h3>② 비교</h3>
+3번 문제를 풀 때 양변을 어떻게 했는지, 그리고 부등호 방향이 바뀌었는지 적으시오.
+
+<h3>🔄 거꾸로 세미나 방식</h3>
+<div class="highlight">강의 없음. 사전 과제 기반 토론. 교사는 "왜?"만 묻는다.</div>
+
+<h3>📊 실시간 Poll</h3>
+<ul>
+<li>① x&gt;2는 2를 포함한다</li>
+<li>② x&gt;2는 2를 포함하지 않는다</li>
+<li>③ 경우에 따라 다르다</li>
+</ul>
+
+<h3>🧠 HC (사고 습관) 체크</h3>
+<ul>
+<li><strong>정밀성(Precision)</strong>: &gt;와 ≥의 수직선 표시(○ vs ●)는 왜 다르게 그려야 하는가?</li>
+<li><strong>전이(Transfer)</strong>: 방정식의 등식의 성질과 오늘 배운 부등식의 성질, 같은 점과 다른 점은?</li>
+</ul>`,
+        ans: `<h3>🔄 세미나 — 정리</h3>
+
+<h3>① 정답</h3>
+<table>
+<tr><th>문제</th><th>풀이</th><th>답</th></tr>
+<tr><td>x+2&gt;7</td><td>양변−2</td><td>x&gt;5</td></tr>
+<tr><td>3x≤12</td><td>양변÷3(양수)</td><td>x≤4</td></tr>
+<tr><td>−x&gt;−4</td><td>양변×−1(방향 반전)</td><td>x&lt;4</td></tr>
+</table>
+
+<h3>② 정답</h3>
+<div class="highlight">3번은 양변에 −1을 곱했다(또는 양변을 −1로 나눴다). 음수를 곱하거나 나눴으므로 부등호 방향이 &gt;에서 &lt;로 바뀌었다.</div>
+
+<h3>🧠 HC 정리</h3>
+<ul>
+<li>정답은 ③ — x&gt;2는 2를 포함하지 않지만(○), x≥2는 포함한다(●). 등호가 있냐 없냐로 갈린다</li>
+<li><strong>전이</strong>: 더하기·빼기는 방정식과 완전히 똑같다. 다른 점은 딱 하나, 음수를 곱하거나 나눌 때 방향이 바뀐다는 것뿐이다</li>
+</ul>
+
+<div class="highlight">🔙 FC (핵심 개념): 부등식의 성질은 방정식의 성질 + "음수 곱셈·나눗셈에서 방향 반전" 한 가지 규칙이 추가된 것뿐이다. <span class="key-term">완전히 새로운 게 아니라 확장이다</span>.</div>`
+      },
+      e: `<div class="emergency-card">
+
+  <div class="em-row" style="border-color:#6366f1">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#818cf8;font-size:.8rem;margin-bottom:6px">🔇 순간 1. 음수로 나누면서 방향을 안 바꾼다</div>
+      <div style="font-size:.72rem;color:rgba(239,68,68,.9);margin-bottom:6px">✗ 하지 말 것: "방향 바꾸는 거 잊지 마"라고 반복만 함<br>
+      <span style="color:rgba(255,255,255,.4);font-size:.68rem">→ 외우기만 하면 변형 문제에서 또 잊습니다.</span></div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것: 작은 숫자로 즉석 검증시킨다.</div>
+      <div class="em-action">"3&lt;5 맞지? 양변에 −1 곱해봐. 직접 확인해봐야 믿을 수 있어."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">규칙을 말해주기 전에 반례로 스스로 틀렸음을 느끼게 합니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#f59e0b">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#fbbf24;font-size:.8rem;margin-bottom:6px">❌ 순간 2. 수직선에 ●와 ○를 구분 안 하고 그린다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"x&gt;2에 2가 들어가? 2는 2보다 크지 않잖아. 그럼 2는 포함 안 되니까 빈 동그라미야."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">등호 포함 여부를 "그 숫자 자신이 조건을 만족하는가"로 매번 직접 확인시킵니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#10b981">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#34d399;font-size:.8rem;margin-bottom:6px">📢 순간 3. "부등식의 해가 왜 하나가 아니에요?"</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"x&gt;2를 만족하는 수를 아무거나 3개만 말해봐. 2.5, 3, 100... 다 돼? 그럼 몇 개나 있을까?"</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">직접 여러 개를 대입해보게 해서 "무한히 많다"는 감각을 스스로 느끼게 합니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#3b82f6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#60a5fa;font-size:.8rem;margin-bottom:6px">🔀 순간 4. 양변에 같은 수를 "더할" 때도 방향을 바꾼다(과잉 적용)</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"방향이 바뀌는 건 딱 하나, '음수를 곱하거나 나눌 때'뿐이야. 더하기 빼기는 방정식이랑 똑같이 그대로 둬."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">규칙을 과도하게 일반화하는 실수입니다. 정확히 어느 연산에서만 적용되는지 짚어줍니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#8b5cf6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#a78bfa;font-size:.8rem;margin-bottom:6px">🏁 순간 5. 수업을 끝내야 한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"부등식이 방정식이랑 다른 점 딱 하나만 말해봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"음수 곱셈·나눗셈에서 방향 반전"을 스스로 말할 수 있으면 오늘 수업은 성공입니다.</div>
+    </div>
+  </div>
+
+</div>`,
+      g: {
+        tag: '🍎 수업 가이드',
+        body: `<div class="question">Day 8 수업 지도안 · 부등식 — 원장님 스크립트</div>
+
+<div class="guide-step">
+<h4>🕐 1. 도입: 생각 열기 (5분)</h4>
+<p><strong>(교사 질문)</strong> "3&lt;5는 참이죠? 양변에 −1을 곱하면 −3과 −5 중 뭐가 더 클까요?"</p>
+<p>아이들 대부분: "−3&lt;−5" (부호만 바꿔서 대답)</p>
+<p><strong>해설:</strong> "수직선에 직접 찍어보면 답이 달라집니다. 오늘은 그 이유를 알아봅니다."</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 2. 핵심 개념: 부등식의 성질 (15분)</h4>
+<p>더하기·빼기는 방정식과 동일. 음수를 곱하거나 나누면 수직선이 뒤집히므로 부등호 방향도 바뀐다.</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 3. 이어말하기 토론 (25분)</h4>
+<p><strong>시나리오 — 마야·리암·소피아·노아</strong></p>
+<p>마야: 부호만 바꿔 오답 → 리암: 수직선으로 반박 → 소피아: "거울 반사" 비유로 원인 설명 → 노아: 규칙 재정의</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 4. 마무리 (5분)</h4>
+<p><strong>Exit Ticket:</strong> "−2x+4&gt;10을 풀어보시오." (정답: x&lt;−3)</p>
+</div>`,
+        ans: `<h3>🍎 수업 가이드 — 정답 및 교사 팁</h3>
+
+<div class="answer-box">
+<strong>[Exit Ticket 정답]</strong><br>
+x&lt;−3. 양변−4 → −2x&gt;6 → 양변÷−2(방향 반전) → x&lt;−3.
+</div>
+
+<h3>💡 수업 운영 팁</h3>
+<div class="tip-box">
+<strong>① 수직선은 반드시 손으로 그리게 하세요</strong><br>
+"방향이 바뀐다"를 말로만 설명하면 금방 잊습니다. 3,5와 −3,−5를 직접 수직선에 찍어보는 활동이 핵심입니다.
+</div>
+<div class="tip-box">
+<strong>② day04(무리수)와 연결</strong><br>
+"해가 왜 영역인가" 질문이 나오면, 지난 무리수 수업("수직선은 촘촘해서 빈틈이 없다")을 떠올리게 하면 자연스럽게 연결됩니다.
+</div>`
+      }
+    }
+  },
+  { id:'day08-L2', day:'8심화', week:2, title:'두 부등식을 동시에 만족하려면', titleEn:'Compound Inequalities', desc:'[심화] "그리고"와 "또는"은 수직선에서 완전히 다른 모양이 된다', level:'hard', locked:false,
+    cards: {
+      h: {
+        tag: '🗣️ 이어말하기 원탁',
+        body: `<div class="question">어떤 롤러코스터는 "키 120cm 이상, 190cm 이하"인 사람만 탈 수 있다. 이 조건을 부등식으로 어떻게 쓸까?</div>
+
+<h3>📜 오늘의 규칙</h3>
+<ul>
+<li>발언 전 앞 사람의 말을 한 문장으로 요약한다</li>
+<li>수식보다 이유를 먼저 말한다</li>
+<li>반론은 "나는 다르게 생각해"로 시작한다</li>
+</ul>
+
+<h3>🌱 오늘의 탐구 문제</h3>
+<div class="highlight">지난 시간엔 부등식 하나(x&gt;2 같은)만 다뤘다. 그런데 "120cm 이상이면서 동시에 190cm 이하"는 조건이 두 개다. 이걸 부등식 하나로 쓸 수 있을까, 두 개가 필요할까?</div>
+
+<h3>🔑 핵심 개념</h3>
+<ul>
+<li><strong>연립부등식(AND)</strong>: 두 조건을 동시에 만족해야 한다. 120≤x≤190처럼 이어 쓸 수 있다</li>
+<li><strong>또는(OR)</strong>: 둘 중 하나만 만족해도 된다. 이어 쓸 수 없고 따로 표현해야 한다</li>
+</ul>
+
+<h3>💬 이어말하기 토론 질문</h3>
+<div class="question">반대로 "120cm 미만이거나 190cm 초과인 사람은 탈 수 없다"는 조건은 수직선에 어떻게 그려질까?</div>
+<div class="highlight">힌트: 방금 전(AND)과 모양이 같을까, 다를까?</div>`,
+        ans: `<h3>🗣️ 이어말하기 원탁 — 토론 정리</h3>
+
+<h3>🎙️ 필립스 토론 현장: 마야·리암·소피아·노아</h3>
+<div class="guide-step">
+<h4>마야 — 첫 시도</h4>
+"120≤x≤190... 근데 이게 부등식 하나야, 두 개야? 헷갈려."
+</div>
+<div class="guide-step">
+<h4>리암 — 조건 분리</h4>
+"두 조건이 동시에 필요한 거야. x≥120 그리고 x≤190, 둘 다 만족해야 해. 그래서 이어서 쓸 수 있는 거고."
+</div>
+<div class="guide-step">
+<h4>소피아 — 수직선으로 확인</h4>
+"수직선에 그려보면 120이랑 190 사이, 딱 그 구간만 색칠돼. 양쪽 끝이 막힌 '구간'이야."
+<svg viewBox="0 0 320 90" width="100%" style="max-width:320px;display:block;margin:10px auto" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="45" x2="300" y2="45" stroke="rgba(255,255,255,.25)" stroke-width="2"/><polygon points="300,45 292,40 292,50" fill="rgba(255,255,255,.3)"/><polygon points="20,45 28,40 28,50" fill="rgba(255,255,255,.3)"/><line x1="169.1" y1="45" x2="229.1" y2="45" stroke="#60a5fa" stroke-width="5"/><circle cx="169.1" cy="45" r="6" fill="#60a5fa"/><text x="169.1" y="67" font-size="11" font-weight="700" fill="#60a5fa" text-anchor="middle">120</text><circle cx="229.1" cy="45" r="6" fill="#60a5fa"/><text x="229.1" y="67" font-size="11" font-weight="700" fill="#60a5fa" text-anchor="middle">190</text></svg>
+</div>
+<div class="guide-step">
+<h4>노아 — 반대 조건(OR) 비교</h4>
+"그럼 '120 미만 또는 190 초과'는 'AND'가 아니라 'OR'잖아. 이어서 못 써. 수직선에 그리면 가운데는 비고, 양쪽 바깥만 칠해질 것 같아."
+<svg viewBox="0 0 320 90" width="100%" style="max-width:320px;display:block;margin:10px auto" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="45" x2="300" y2="45" stroke="rgba(255,255,255,.25)" stroke-width="2"/><polygon points="300,45 292,40 292,50" fill="rgba(255,255,255,.3)"/><polygon points="20,45 28,40 28,50" fill="rgba(255,255,255,.3)"/><line x1="20" y1="45" x2="169.1" y2="45" stroke="#60a5fa" stroke-width="5"/><line x1="229.1" y1="45" x2="300" y2="45" stroke="#60a5fa" stroke-width="5"/><circle cx="169.1" cy="45" r="6" fill="#0f0f1a" stroke="#60a5fa" stroke-width="2.5"/><text x="169.1" y="67" font-size="11" font-weight="700" fill="#60a5fa" text-anchor="middle">120</text><circle cx="229.1" cy="45" r="6" fill="#0f0f1a" stroke="#60a5fa" stroke-width="2.5"/><text x="229.1" y="67" font-size="11" font-weight="700" fill="#60a5fa" text-anchor="middle">190</text></svg>
+"완전히 다른 모양이네. 하나는 가운데가 막힌 구간, 하나는 양쪽으로 쪼개진 두 화살표야."
+</div>
+
+<h3>🔑 핵심 결론</h3>
+<div class="highlight">AND(그리고): 두 조건을 모두 만족 → 수직선에서 <strong>겹치는 구간</strong>(막힌 모양)<br>
+OR(또는): 둘 중 하나만 만족 → 수직선에서 <strong>두 개로 쪼개진 영역</strong>(바깥으로 뻗는 모양)<br>
+→ 같은 숫자(120, 190)를 쓰더라도 AND냐 OR이냐에 따라 완전히 다른 그림이 된다.</div>
+
+<h3>🎯 Exit Ticket</h3>
+<div class="question">어느 영화는 "12세 이상이고 18세 미만"만 관람할 수 있다. 부등식으로 쓰고 수직선에 표현하시오.</div>
+<div class="highlight">정답: 12≤x&lt;18. 12는 ●(포함), 18은 ○(미포함), 그 사이가 색칠된 구간.</div>
+
+<div class="highlight">🔙 출발점: 부등식 하나(day08)는 한쪽으로 뻗는 화살표였다. 두 개를 "그리고"로 묶으면 막힌 구간이 되고, "또는"으로 묶으면 반대로 가운데가 뚫린다 — <span class="key-term">접속사 하나가 그림의 모양을 통째로 바꾼다</span>.</div>`
+      },
+      a: {
+        tag: '⚖️ 찬반 대결 광장',
+        body: `<div class="question">"그리고(AND)"와 "또는(OR)"을 일상에서도 자주 헷갈린다. 왜 이렇게 헷갈릴까?</div>
+
+<h3>⚖️ 찬반 대결 광장이란?</h3>
+<div class="highlight">그리스 아테네의 공개 광장. 두 진영이 대립하며, 투표로 승자를 결정한다.</div>
+
+<h3>⚔️ 오늘의 대립</h3>
+<ul>
+<li><strong>A 진영 — "일상 언어가 수학과 똑같다"</strong>: "그리고"는 둘 다, "또는"은 하나만 — 평소 말하는 것과 수학이 일치한다</li>
+<li><strong>B 진영 — "일상 언어는 수학과 다르게 쓰인다"</strong>: "커피나 차 주세요"는 보통 "둘 다는 안 됨"을 뜻하지만, 수학의 OR은 "둘 다인 경우"도 포함한다</li>
+</ul>
+
+<h3>🌿 대화 씨앗</h3>
+<ul>
+<li>"음료는 커피나 주스로 드릴게요"라고 하면, 둘 다 받을 수 있다고 생각하는 사람이 있을까?</li>
+<li>수학의 OR(또는)은 "적어도 하나"라는 뜻이다. 일상에서 "또는"을 이렇게 쓰는 경우가 있을까?</li>
+</ul>`,
+        ans: `<h3>⚖️ 찬반 대결 광장 — 논점 정리</h3>
+
+<h3>A 진영의 근거</h3>
+<ul>
+<li>"숙제를 하고 나서 놀아라"는 명확히 두 가지를 순서대로 다 해야 한다는 뜻 — AND와 일치</li>
+</ul>
+
+<h3>B 진영의 근거</h3>
+<ul>
+<li>일상에서 "커피나 차"는 보통 "둘 중 하나만 선택"을 뜻하지만(배타적 OR), 수학의 OR은 "둘 다 만족해도 됨"을 포함한다(포괄적 OR)</li>
+<li>예: "숙제를 하거나 30분 넘게 운동한 사람은 간식을 받는다" — 둘 다 한 사람도 당연히 간식을 받는다. 이게 수학적 OR이다</li>
+</ul>
+
+<h3>🔑 찬반 대결의 결론</h3>
+<div class="highlight">일상의 "또는"은 때때로 "둘 중 하나만"을 뜻하지만(배타적), 수학의 OR은 항상 "적어도 하나"를 뜻한다(포괄적). 헷갈리는 이유는 일상 언어가 상황에 따라 뜻을 바꾸기 때문이다.</div>
+
+<div class="highlight">🔙 핵심: 수학 용어는 일상 언어보다 느슨하지 않고 오히려 더 엄격하다 — <span class="key-term">"또는"은 항상 "적어도 하나"로 고정된 뜻이다</span>.</div>`
+      },
+      m: {
+        tag: '🔄 거꾸로 세미나',
+        body: `<div class="question">🔬 사전 과제 (세미나 전 반드시 완료)</div>
+
+<h3>① AND와 OR 구분해서 풀기</h3>
+<div class="highlight">
+다음을 풀고 수직선에 표시하시오.<br>
+1. x&gt;1 그리고 x&lt;6 (AND)<br>
+2. x≤0 또는 x≥5 (OR)
+</div>
+
+<h3>② 실생활 조건 찾기</h3>
+AND로 표현되는 실생활 조건과 OR로 표현되는 실생활 조건을 각각 1개씩 찾아 적으시오.
+
+<h3>🔄 거꾸로 세미나 방식</h3>
+<div class="highlight">강의 없음. 사전 과제 기반 토론. 교사는 "왜?"만 묻는다.</div>
+
+<h3>🧠 HC (사고 습관) 체크</h3>
+<ul>
+<li><strong>정밀성(Precision)</strong>: AND의 수직선 그림과 OR의 수직선 그림, 결정적 차이는 무엇인가?</li>
+</ul>`,
+        ans: `<h3>🔄 세미나 — 정리</h3>
+
+<h3>① 정답</h3>
+<div class="highlight">1. 1&lt;x&lt;6 (1과 6 사이 구간, 양 끝 ○)<br>2. x≤0 또는 x≥5 (0을 포함해 왼쪽 전체, 5를 포함해 오른쪽 전체 — 가운데가 뚫린 모양)</div>
+
+<h3>② 예시 답안</h3>
+<div class="highlight">AND 예: "숙제를 끝냈고 방 청소도 했으면 외출 허락" / OR 예: "주말이거나 공휴일이면 학원이 쉰다"</div>
+
+<div class="highlight">🔙 FC (핵심 개념): AND는 두 조건의 "겹치는 부분"만 남기고, OR은 두 조건을 "합쳐서" 넓힌다 — <span class="key-term">교집합과 합집합의 수직선 버전이다</span>.</div>`
+      },
+      e: `<div class="emergency-card">
+
+  <div class="em-row" style="border-color:#6366f1">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#818cf8;font-size:.8rem;margin-bottom:6px">🔇 순간 1. AND 조건인데 OR처럼 그린다(또는 반대)</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"숫자 하나를 골라서 직접 대입해봐. 두 조건을 '동시에' 만족해야 하는지, '하나만' 만족해도 되는지 문장을 다시 읽어봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">그림을 그리기 전에 반드시 문장의 접속사부터 확인시킵니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#f59e0b">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#fbbf24;font-size:.8rem;margin-bottom:6px">❌ 순간 2. "12≤x&lt;18"에서 등호 위치를 헷갈린다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"12세는 관람할 수 있어, 없어? 18세는? 문제를 다시 읽고 하나씩 확인해."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">경계값 각각을 개별적으로 검증하게 합니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#8b5cf6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#a78bfa;font-size:.8rem;margin-bottom:6px">🏁 순간 3. 수업을 끝내야 한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"AND 그림이랑 OR 그림, 뭐가 다른지 그림 없이 말로 설명해봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"구간(막힘)"과 "두 갈래(뚫림)"라는 단어로 정리할 수 있으면 성공입니다.</div>
+    </div>
+  </div>
+
+</div>`,
+      g: {
+        tag: '🍎 수업 가이드',
+        body: `<div class="question">Day 8 심화 수업 지도안 · 연립부등식 — 원장님 스크립트</div>
+
+<div class="guide-step">
+<h4>🕐 1. 도입 (5분)</h4>
+<p><strong>(교사 질문)</strong> "롤러코스터는 키 120~190cm만 탈 수 있어요. 부등식 하나로 쓸 수 있을까요?"</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 2. 핵심 개념: AND와 OR (15분)</h4>
+<p>AND는 막힌 구간, OR은 양쪽으로 뻗는 두 영역 — 수직선 그림으로 직접 대비시킵니다.</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 3. 이어말하기 토론 (20분)</h4>
+<p>마야: 혼란 → 리암: 조건 분리 → 소피아: 수직선으로 AND 확인 → 노아: OR과 비교</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 4. 마무리 (5분)</h4>
+<p><strong>Exit Ticket:</strong> "12세 이상 18세 미만" 부등식화 (정답: 12≤x&lt;18)</p>
+</div>`,
+        ans: `<h3>🍎 수업 가이드 — 정답 및 교사 팁</h3>
+
+<div class="answer-box">
+<strong>[Exit Ticket 정답]</strong><br>
+12≤x&lt;18
+</div>
+
+<h3>💡 수업 운영 팁</h3>
+<div class="tip-box">
+<strong>집합의 교집합·합집합과 연결</strong><br>
+AND=교집합, OR=합집합이라는 개념은 나중에 집합 단원에서 다시 만납니다. 지금은 용어를 강조하지 말고 그림(수직선)으로만 충분히 체득시키세요.
+</div>`
+      }
+    }
+  },
+  { id:'day09', day:9, week:2, title:'함수 개념과 좌표평면', titleEn:'Introduction to Functions', desc:'입력이 출력을 결정한다 — 함수는 세상을 예측하는 도구', level:'mid', locked:false,
+    cards: {
+      h: {
+        tag: '🗣️ 이어말하기 원탁',
+        body: `<div class="question">자판기에서 같은 버튼을 눌렀는데, 어떤 날은 콜라가 나오고 어떤 날은 사이다가 나온다면 — 그 자판기를 믿고 쓸 수 있을까?</div>
+
+<h3>📜 오늘의 규칙</h3>
+<ul>
+<li>발언 전 앞 사람의 말을 한 문장으로 요약한다</li>
+<li>수식보다 이유를 먼저 말한다</li>
+<li>반론은 "나는 다르게 생각해"로 시작한다</li>
+</ul>
+
+<h3>🌱 오늘의 탐구 문제</h3>
+<div class="highlight">아래 두 대응 관계를 비교해보자. 왼쪽(입력)의 같은 숫자에서 화살표가 몇 개씩 나가는지 세어보자.</div>
+<svg viewBox="0 0 260 160" width="100%" style="max-width:260px;display:block;margin:10px auto" xmlns="http://www.w3.org/2000/svg"><text x="60" y="14" font-size="11" fill="rgba(255,255,255,.5)" text-anchor="middle">입력</text><text x="200" y="14" font-size="11" fill="rgba(255,255,255,.5)" text-anchor="middle">출력</text><line x1="76" y1="50" x2="184" y2="50" stroke="rgba(255,255,255,.4)" stroke-width="2"/><line x1="76" y1="80" x2="184" y2="80" stroke="rgba(255,255,255,.4)" stroke-width="2"/><line x1="76" y1="110" x2="184" y2="110" stroke="rgba(255,255,255,.4)" stroke-width="2"/><circle cx="60" cy="50" r="16" fill="rgba(251,191,36,.15)" stroke="#fbbf24" stroke-width="2"/><text x="60" y="54" font-size="13" font-weight="700" fill="#fbbf24" text-anchor="middle">1</text><circle cx="60" cy="80" r="16" fill="rgba(251,191,36,.15)" stroke="#fbbf24" stroke-width="2"/><text x="60" y="84" font-size="13" font-weight="700" fill="#fbbf24" text-anchor="middle">2</text><circle cx="60" cy="110" r="16" fill="rgba(251,191,36,.15)" stroke="#fbbf24" stroke-width="2"/><text x="60" y="114" font-size="13" font-weight="700" fill="#fbbf24" text-anchor="middle">3</text><circle cx="200" cy="50" r="16" fill="rgba(96,165,250,.15)" stroke="#60a5fa" stroke-width="2"/><text x="200" y="54" font-size="13" font-weight="700" fill="#60a5fa" text-anchor="middle">2</text><circle cx="200" cy="80" r="16" fill="rgba(96,165,250,.15)" stroke="#60a5fa" stroke-width="2"/><text x="200" y="84" font-size="13" font-weight="700" fill="#60a5fa" text-anchor="middle">4</text><circle cx="200" cy="110" r="16" fill="rgba(96,165,250,.15)" stroke="#60a5fa" stroke-width="2"/><text x="200" y="114" font-size="13" font-weight="700" fill="#60a5fa" text-anchor="middle">6</text></svg>
+<svg viewBox="0 0 260 160" width="100%" style="max-width:260px;display:block;margin:10px auto" xmlns="http://www.w3.org/2000/svg"><text x="60" y="14" font-size="11" fill="rgba(255,255,255,.5)" text-anchor="middle">입력</text><text x="200" y="14" font-size="11" fill="rgba(255,255,255,.5)" text-anchor="middle">출력</text><line x1="76" y1="50" x2="184" y2="50" stroke="rgba(255,255,255,.4)" stroke-width="2"/><line x1="76" y1="80" x2="184" y2="50" stroke="#f87171" stroke-width="2"/><line x1="76" y1="80" x2="184" y2="110" stroke="#f87171" stroke-width="2"/><line x1="76" y1="110" x2="184" y2="80" stroke="rgba(255,255,255,.3)" stroke-width="2"/><circle cx="60" cy="50" r="16" fill="rgba(251,191,36,.15)" stroke="#fbbf24" stroke-width="2"/><text x="60" y="54" font-size="13" font-weight="700" fill="#fbbf24" text-anchor="middle">1</text><circle cx="60" cy="80" r="16" fill="rgba(251,191,36,.15)" stroke="#fbbf24" stroke-width="2"/><text x="60" y="84" font-size="13" font-weight="700" fill="#fbbf24" text-anchor="middle">2</text><circle cx="60" cy="110" r="16" fill="rgba(251,191,36,.15)" stroke="#fbbf24" stroke-width="2"/><text x="60" y="114" font-size="13" font-weight="700" fill="#fbbf24" text-anchor="middle">3</text><circle cx="200" cy="50" r="16" fill="rgba(96,165,250,.15)" stroke="#60a5fa" stroke-width="2"/><text x="200" y="54" font-size="13" font-weight="700" fill="#60a5fa" text-anchor="middle">2</text><circle cx="200" cy="80" r="16" fill="rgba(96,165,250,.15)" stroke="#60a5fa" stroke-width="2"/><text x="200" y="84" font-size="13" font-weight="700" fill="#60a5fa" text-anchor="middle">4</text><circle cx="200" cy="110" r="16" fill="rgba(96,165,250,.15)" stroke="#60a5fa" stroke-width="2"/><text x="200" y="114" font-size="13" font-weight="700" fill="#60a5fa" text-anchor="middle">5</text></svg>
+
+<h3>🔑 핵심 개념</h3>
+<ul>
+<li><strong>함수(Function)</strong>: 입력 하나에 출력이 "정확히 하나"씩 대응하는 관계</li>
+<li><strong>좌표평면</strong>: x축(가로)과 y축(세로)이 만나는 평면. 점 하나는 순서쌍 (x, y)로 표시한다</li>
+</ul>
+
+<h3>💬 이어말하기 토론 질문</h3>
+<div class="question">위 두 그림 중 어느 쪽이 "함수"일까? 그 이유는?</div>
+<div class="highlight">힌트: 자판기 비유로 다시 생각해보자 — 입력 2를 눌렀는데 출력이 2개면 어떤 느낌일까?</div>`,
+        ans: `<h3>🗣️ 이어말하기 원탁 — 토론 정리</h3>
+
+<h3>🎙️ 필립스 토론 현장: 마야·리암·소피아·노아</h3>
+<div class="guide-step">
+<h4>마야 — 첫 시도</h4>
+"왼쪽 그림은 1→2, 2→4, 3→6으로 화살표가 하나씩이네. 오른쪽은 2에서 화살표가 두 개(4랑 5)야."
+</div>
+<div class="guide-step">
+<h4>리암 — 자판기로 연결</h4>
+"오른쪽은 '2번 버튼'을 눌렀는데 어떤 땐 4가, 어떤 땐 5가 나오는 자판기랑 똑같네. 그건 못 믿을 자판기잖아."
+</div>
+<div class="guide-step">
+<h4>소피아 — 정의로 정리</h4>
+"그러니까 함수는 '입력 하나엔 출력이 딱 하나'인 관계구나. 왼쪽은 함수, 오른쪽은 함수가 아니야."
+</div>
+<div class="guide-step">
+<h4>노아 — 좌표평면으로 확장</h4>
+"이걸 좌표평면에 점으로 찍으면 (1,2), (2,4), (3,6) 이렇게 되겠네. 오른쪽은 (2,4)랑 (2,5)처럼 x값이 같은데 y값이 다른 점이 두 개 생기는 거고."
+</div>
+
+<h3>🔑 핵심 결론</h3>
+<div class="highlight">함수: 입력(x) 하나에 출력(y)이 정확히 하나 대응하는 관계.<br>
+좌표평면 위에서는, 세로선(x값이 같은 선) 하나에 점이 2개 이상 찍히면 함수가 아니다.<br>
+→ 함수가 "예측 가능"한 이유: 같은 입력을 넣으면 항상 같은 출력이 나온다고 보장되기 때문이다.</div>
+
+<h3>🎯 Exit Ticket</h3>
+<div class="question">순서쌍 집합 {(1,3), (2,5), (3,3), (1,7)}은 함수인가?</div>
+<div class="highlight">정답: 함수가 아니다. x=1일 때 y가 3도 되고 7도 된다 — 입력 하나에 출력이 2개.</div>
+
+<div class="highlight">🔙 출발점: 함수는 복잡한 공식이 아니라 "믿을 수 있는 자판기"라는 약속이다. 같은 걸 넣으면 항상 같은 게 나온다는 그 약속이, <span class="key-term">함수가 세상을 예측하는 도구가 되는 이유</span>다.</div>`
+      },
+      a: {
+        tag: '⚖️ 찬반 대결 광장',
+        body: `<div class="question">세상의 모든 관계는 함수로 나타낼 수 있을까?</div>
+
+<h3>⚖️ 찬반 대결 광장이란?</h3>
+<div class="highlight">그리스 아테네의 공개 광장. 두 진영이 대립하며, 투표로 승자를 결정한다.</div>
+
+<h3>⚔️ 오늘의 대립</h3>
+<ul>
+<li><strong>A 진영 — "다 함수로 나타낼 수 있다"</strong>: 수학과 과학의 거의 모든 법칙이 함수(공식)로 표현된다</li>
+<li><strong>B 진영 — "함수가 아닌 관계도 많다"</strong>: 같은 입력에 출력이 여러 개인 실생활 관계가 있다</li>
+</ul>
+
+<h3>🌿 대화 씨앗</h3>
+<ul>
+<li>"키가 170cm인 사람의 몸무게는?" — 이 질문에 답이 딱 하나로 정해질까?</li>
+<li>"오늘 기온이 20도면 내일도 20도일까?" — 날씨를 함수로 예측할 수 있을까?</li>
+<li>자판기에 "입력 1개 → 출력 1개"가 아니라 "입력 1개 → 선택한 출력"이라면, 그것도 함수라고 할 수 있을까?</li>
+</ul>
+
+<h3>🔑 핵심 개념 연결</h3>
+<ul>
+<li><strong>함수 vs 비함수 관계</strong>: 키→몸무게는 함수가 아니지만, 키의 "평균 몸무게"를 구하면 그건 함수가 될 수 있다</li>
+</ul>`,
+        ans: `<h3>⚖️ 찬반 대결 광장 — 논점 정리</h3>
+
+<h3>A 진영 — "다 함수다"의 근거</h3>
+<ul>
+<li>이자 계산, 거리=속력×시간, 넓이 공식 등 수학·과학 법칙은 대부분 함수다</li>
+<li>입력 조건을 충분히 정확하게 정하면(예: "정확히 몇 시 몇 분의 기온") 대부분 함수로 만들 수 있다</li>
+</ul>
+
+<h3>B 진영 — "함수 아닌 관계도 많다"의 근거</h3>
+<ul>
+<li>키가 170cm인 사람의 몸무게는 사람마다 다르다 — 같은 입력(키)에 출력(몸무게)이 여러 개</li>
+<li>"오늘 기온 20도 → 내일 기온?"도 하나로 정해지지 않는다</li>
+<li>자판기에서 "원하는 걸 선택"할 수 있다면, 입력(버튼) 하나에 출력이 여러 개 가능하므로 함수가 아니다</li>
+</ul>
+
+<h3>🔑 찬반 대결의 결론</h3>
+<div class="highlight">자연법칙처럼 "정확히 결정되는" 관계는 함수로 잘 표현된다. 하지만 사람·생명처럼 변수가 많고 불확실한 관계는 함수가 아닌 경우가 많다.<br>
+→ 함수가 아니라고 해서 나쁜 게 아니다. 다만 "예측"은 함수에서만 가능하다.</div>
+
+<div class="highlight">🔙 핵심: 함수는 세상의 전부를 설명하지 못하지만, <span class="key-term">"확실하게 예측 가능한 부분"을 골라내는 도구다</span>.</div>`
+      },
+      m: {
+        tag: '🔄 거꾸로 세미나',
+        body: `<div class="question">🔬 사전 과제 (세미나 전 반드시 완료)</div>
+
+<h3>① 함수 판별하기</h3>
+<div class="highlight">
+다음 순서쌍 집합이 함수인지 아닌지 판별하고 이유를 쓰시오.<br>
+1. {(1,2), (2,3), (3,4)}<br>
+2. {(1,2), (1,5), (2,3)}<br>
+3. {(0,0), (1,1), (2,1), (3,1)}
+</div>
+
+<h3>② 좌표평면에 점 찍기</h3>
+①의 1번과 3번을 각각 좌표평면에 점으로 찍어보시오.
+
+<h3>🔄 거꾸로 세미나 방식</h3>
+<div class="highlight">강의 없음. 사전 과제 기반 토론. 교사는 "왜?"만 묻는다.</div>
+
+<h3>📊 실시간 Poll</h3>
+<ul>
+<li>① 함수는 출력값이 전부 달라야 한다</li>
+<li>② 함수는 입력값마다 출력이 하나면 되고, 출력끼리는 같아도 된다</li>
+<li>③ 함수는 입력과 출력이 둘 다 하나씩 짝지어져야 한다</li>
+</ul>
+
+<h3>🧠 HC (사고 습관) 체크</h3>
+<ul>
+<li><strong>정밀성(Precision)</strong>: "출력이 같다"와 "입력이 같은데 출력이 다르다"는 완전히 다른 상황이다 — 구분할 수 있는가?</li>
+<li><strong>전이(Transfer)</strong>: 자판기 비유를 "세로선 판정법"(같은 x에 점이 2개면 함수 아님)으로 바꿔 설명할 수 있는가?</li>
+</ul>`,
+        ans: `<h3>🔄 세미나 — 정리</h3>
+
+<h3>① 정답</h3>
+<table>
+<tr><th>번호</th><th>함수?</th><th>이유</th></tr>
+<tr><td>1</td><td>함수다</td><td>입력 1,2,3이 각각 출력 하나씩</td></tr>
+<tr><td>2</td><td>함수 아니다</td><td>입력 1에 출력이 2와 5, 두 개</td></tr>
+<tr><td>3</td><td>함수다</td><td>입력은 전부 다르고(0,1,2,3), 출력 1이 여러 번 나와도 괜찮다</td></tr>
+</table>
+
+<h3>🧠 HC 정리</h3>
+<ul>
+<li>정답은 ②: 출력끼리 같은 건 전혀 문제 없다(③번 문제가 그 예). 문제는 "같은 입력에 다른 출력"뿐이다</li>
+<li><strong>전이</strong>: 좌표평면에서 같은 x값(세로선)에 점이 2개 이상 찍히면 함수가 아니다 — 자판기 비유와 똑같은 규칙이다</li>
+</ul>
+
+<div class="highlight">🔙 FC (핵심 개념): <span class="key-term">"출력이 겹쳐도 되지만 입력이 겹치면 안 된다"</span>는 비대칭이 함수 정의의 핵심이다.</div>`
+      },
+      e: `<div class="emergency-card">
+
+  <div class="em-row" style="border-color:#6366f1">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#818cf8;font-size:.8rem;margin-bottom:6px">🔇 순간 1. "출력이 같으면 함수가 아니다"라고 착각한다</div>
+      <div style="font-size:.72rem;color:rgba(239,68,68,.9);margin-bottom:6px">✗ 하지 말 것: "아니야, 틀렸어"<br>
+      <span style="color:rgba(255,255,255,.4);font-size:.68rem">→ 왜 틀렸는지 설명 없이 부정만 하면 혼란이 계속됩니다.</span></div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것: 자판기로 되돌아간다.</div>
+      <div class="em-action">"1번 버튼 누르면 콜라, 2번 버튼 눌러도 콜라. 이상해? 전혀 안 이상하지? 같은 음료가 나와도 괜찮아. 문제는 1번 버튼인데 어떤 날은 콜라, 어떤 날은 사이다가 나올 때야."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"출력이 겹침"과 "입력이 겹침"을 비유로 명확히 구분시킵니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#f59e0b">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#fbbf24;font-size:.8rem;margin-bottom:6px">❌ 순간 2. 좌표를 (y,x) 순서로 거꾸로 찍는다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"순서쌍은 약속이야. 항상 '가로(x) 먼저, 세로(y) 나중'. 엘리베이터처럼 — 먼저 복도(가로)를 걸어가고, 그다음 층(세로)을 올라가는 거야."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">(x,y) 순서를 동작(걷기→올라가기)으로 기억하게 합니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#10b981">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#34d399;font-size:.8rem;margin-bottom:6px">📢 순간 3. "함수가 왜 중요해요?"</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"네 키를 입력하면 적정 침대 길이가 정해지고, 온도를 입력하면 물이 끓을지 안 끓을지 정해져. 함수가 없으면 설계도, 일기예보도 못 만들어."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"예측"이라는 단어를 실생활 사례로 체감시킵니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#3b82f6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#60a5fa;font-size:.8rem;margin-bottom:6px">🔀 순간 4. 매핑 다이어그램에서 화살표를 거꾸로(출력→입력) 그린다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"화살표는 항상 '넣는 쪽 → 나오는 쪽'이야. 입력을 넣으면 출력이 나오는 방향으로만 그려."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">방향을 "자판기에 넣고 - 꺼낸다"는 동작과 연결시킵니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#8b5cf6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#a78bfa;font-size:.8rem;margin-bottom:6px">🏁 순간 5. 수업을 끝내야 한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"함수가 뭔지, 자판기 얘기 없이 한 문장으로 설명해봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">비유를 뗀 채 "입력 하나에 출력 하나"를 스스로 말할 수 있으면 성공입니다.</div>
+    </div>
+  </div>
+
+</div>`,
+      g: {
+        tag: '🍎 수업 가이드',
+        body: `<div class="question">Day 9 수업 지도안 · 함수와 좌표평면 — 원장님 스크립트</div>
+
+<div class="guide-step">
+<h4>🕐 1. 도입: 생각 열기 (5분)</h4>
+<p><strong>(교사 질문)</strong> "자판기에서 같은 버튼 눌렀는데 다른 음료가 나오면 믿고 쓸 수 있을까요?"</p>
+<p><strong>해설:</strong> "오늘은 '같은 입력엔 항상 같은 출력'이라는 약속, 즉 함수를 배웁니다."</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 2. 핵심 개념: 함수의 정의 (15분)</h4>
+<p>매핑 다이어그램 두 개(함수 O / 함수 X)를 비교하며 "입력 하나에 출력이 몇 개인지" 세어보게 합니다.</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 3. 이어말하기 토론 (25분)</h4>
+<p><strong>시나리오 — 마야·리암·소피아·노아</strong></p>
+<p>마야: 화살표 개수 관찰 → 리암: 자판기 비유로 연결 → 소피아: 함수 정의로 정리 → 노아: 좌표평면 점으로 확장</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 4. 마무리 (5분)</h4>
+<p><strong>Exit Ticket:</strong> "{(1,3),(2,5),(3,3),(1,7)}은 함수인가?" (정답: 아니다, x=1에 y가 2개)</p>
+</div>`,
+        ans: `<h3>🍎 수업 가이드 — 정답 및 교사 팁</h3>
+
+<div class="answer-box">
+<strong>[Exit Ticket 정답]</strong><br>
+함수가 아니다. 입력 x=1일 때 출력이 3과 7, 두 개다.
+</div>
+
+<h3>💡 수업 운영 팁</h3>
+<div class="tip-box">
+<strong>① "출력 중복"과 "입력 중복"을 반드시 구분해서 설명</strong><br>
+가장 흔한 오개념이 "출력값이 같으면 함수가 아니다"입니다. 매핑 다이어그램에서 출력 쪽 화살표가 모이는 경우(여러 입력→같은 출력)는 함수가 맞다는 걸 꼭 짚어주세요.
+</div>
+<div class="tip-box">
+<strong>② 좌표평면 '세로선 규칙' 예고</strong><br>
+고등학교에서 배우는 "수직선 판정법(vertical line test)"의 초등·중등 버전을 지금 체험하는 것임을 언급하면 동기부여가 됩니다.
+</div>`
+      }
+    }
+  },
+  { id:'day09-L2', day:'9심화(고등)', week:2, title:'자판기 두 대를 연결하면 — 합성함수', titleEn:'Composite Functions', desc:'[심화·고등 연계] 함수의 출력이 다음 함수의 입력이 될 때 — "합성함수"는 고등학교 공통수학에서 정식으로 배우는 용어입니다', level:'hard', locked:false,
+    cards: {
+      h: {
+        tag: '🗣️ 이어말하기 원탁',
+        body: `<div class="question">자판기 A에 돈을 넣으면 사탕이 나온다. 그 사탕을 자판기 B에 넣으면 포장지가 나온다. 돈을 넣었을 때 최종적으로 포장지가 몇 개 나오는지, 한 번에 알 수 있을까?</div>
+
+<h3>📜 오늘의 규칙</h3>
+<ul>
+<li>발언 전 앞 사람의 말을 한 문장으로 요약한다</li>
+<li>수식보다 이유를 먼저 말한다</li>
+<li>반론은 "나는 다르게 생각해"로 시작한다</li>
+</ul>
+
+<h3>🌱 오늘의 탐구 문제</h3>
+<div class="highlight">자판기 A: 100원당 사탕 1개(f(x)=x÷100). 자판기 B: 사탕 1개당 포장지 2개(g(y)=y×2). 500원을 넣으면 포장지는 몇 개 나올까?</div>
+<svg viewBox="0 0 320 130" width="100%" style="max-width:320px;display:block;margin:10px auto" xmlns="http://www.w3.org/2000/svg"><text x="20" y="70" font-size="13" font-weight="700" fill="#fbbf24">돈(x)</text><line x1="52" y1="65" x2="82" y2="65" stroke="rgba(255,255,255,.4)" stroke-width="2"/><polygon points="82,65 74,61 74,69" fill="rgba(255,255,255,.4)"/><rect x="84" y="35" width="70" height="60" rx="10" fill="rgba(251,191,36,.1)" stroke="#fbbf24" stroke-width="2"/><text x="119" y="60" font-size="11" font-weight="700" fill="#fbbf24" text-anchor="middle">기계 A</text><text x="119" y="78" font-size="10" fill="rgba(255,255,255,.6)" text-anchor="middle">x÷100</text><line x1="154" y1="65" x2="184" y2="65" stroke="rgba(255,255,255,.4)" stroke-width="2"/><polygon points="184,65 176,61 176,69" fill="rgba(255,255,255,.4)"/><text x="169" y="52" font-size="10" fill="rgba(255,255,255,.5)" text-anchor="middle">사탕</text><rect x="186" y="35" width="70" height="60" rx="10" fill="rgba(96,165,250,.1)" stroke="#60a5fa" stroke-width="2"/><text x="221" y="60" font-size="11" font-weight="700" fill="#60a5fa" text-anchor="middle">기계 B</text><text x="221" y="78" font-size="10" fill="rgba(255,255,255,.6)" text-anchor="middle">y×2</text><line x1="256" y1="65" x2="286" y2="65" stroke="rgba(255,255,255,.4)" stroke-width="2"/><polygon points="286,65 278,61 278,69" fill="rgba(255,255,255,.4)"/><text x="300" y="70" font-size="13" font-weight="700" fill="#60a5fa" text-anchor="middle">포장지</text></svg>
+
+<h3>🔑 핵심 개념</h3>
+<ul>
+<li><strong>합성함수</strong>: 한 함수의 출력이 다른 함수의 입력이 되는 연결 관계</li>
+<li><strong>day09 복습</strong>: 함수는 "입력 하나에 출력 하나"였다. 두 함수를 연결해도 이 원칙은 그대로 지켜질까?</li>
+</ul>
+
+<h3>💬 이어말하기 토론 질문</h3>
+<div class="question">두 자판기를 거친 전체 과정도 "함수"라고 부를 수 있을까?</div>
+<div class="highlight">힌트: 돈(입력) 하나를 넣으면, 최종 포장지 개수(출력)가 몇 가지로 나올 수 있을까?</div>`,
+        ans: `<h3>🗣️ 이어말하기 원탁 — 토론 정리</h3>
+
+<h3>🎙️ 필립스 토론 현장: 마야·리암·소피아·노아</h3>
+<div class="guide-step">
+<h4>마야 — 단계별 계산</h4>
+"500원을 자판기 A에 넣으면 500÷100=5개의 사탕. 그 사탕 5개를 자판기 B에 넣으면 5×2=10개의 포장지!"
+</div>
+<div class="guide-step">
+<h4>리암 — 한 번에 묶기</h4>
+"그럼 두 식을 합쳐버리면 안 될까? (x÷100)×2 = x÷50. 500을 넣으면 500÷50=10, 바로 나오네."
+</div>
+<div class="guide-step">
+<h4>소피아 — 함수인지 확인</h4>
+"이것도 함수 맞아. 돈(x) 하나를 넣으면, 사탕 개수도 하나로 정해지고, 거기서 포장지 개수도 하나로 정해져. 중간에 '선택'이 끼어들지 않으면 입력 하나엔 출력도 항상 하나야."
+</div>
+<div class="guide-step">
+<h4>노아 — 재정의</h4>
+"그러니까 '자판기 A→자판기 B'를 통째로 하나의 새 자판기로 생각할 수 있는 거네. 그게 바로 합성함수구나."
+</div>
+
+<h3>🔑 핵심 결론</h3>
+<div class="highlight">두 함수를 연결해도(합성해도), "입력 하나에 출력 하나"라는 함수의 정의는 그대로 유지된다.<br>
+f(x)=x÷100, g(y)=y×2일 때, 합성함수는 g(f(x)) = (x÷100)×2 = x÷50</div>
+
+<h3>🎯 Exit Ticket</h3>
+<div class="question">자판기 C: 입력에 3을 더한다(f(x)=x+3). 자판기 D: 입력을 2배 한다(g(y)=y×2). C→D 순서로 연결했을 때, x=4를 넣으면 최종 출력은?</div>
+<div class="highlight">정답: 14. f(4)=4+3=7, g(7)=7×2=14. (합성식: g(f(x))=(x+3)×2)</div>
+
+<div class="highlight">🔙 출발점: day09에서 함수를 "믿을 수 있는 자판기"라고 정의했다. 자판기 두 대를 연결해도, 전체가 하나의 더 큰 "믿을 수 있는 자판기"가 된다 — <span class="key-term">함수의 정의는 연결해도 깨지지 않는다</span>.</div>`
+      },
+      a: {
+        tag: '⚖️ 찬반 대결 광장',
+        body: `<div class="question">함수를 연결하는 순서(A→B)와 반대 순서(B→A)는 항상 같은 결과를 낼까?</div>
+
+<h3>⚖️ 찬반 대결 광장이란?</h3>
+<div class="highlight">그리스 아테네의 공개 광장. 두 진영이 대립하며, 투표로 승자를 결정한다.</div>
+
+<h3>⚔️ 오늘의 대립</h3>
+<ul>
+<li><strong>A 진영 — "순서는 상관없다"</strong>: 덧셈처럼 순서를 바꿔도 결과는 같을 것이다</li>
+<li><strong>B 진영 — "순서가 중요하다"</strong>: "양말 신고 신발 신기"와 "신발 신고 양말 신기"는 전혀 다른 결과를 낳는다</li>
+</ul>
+
+<h3>🌿 대화 씨앗</h3>
+<ul>
+<li>f(x)=x+3, g(x)=x×2일 때, g(f(2))와 f(g(2))를 각각 계산해보면 같을까?</li>
+<li>"3을 더하고 2배 하기"와 "2배 하고 3을 더하기"는 같은 결과를 낼까?</li>
+</ul>`,
+        ans: `<h3>⚖️ 찬반 대결 광장 — 논점 정리</h3>
+
+<h3>직접 계산으로 확인</h3>
+<div class="highlight">g(f(2)): f(2)=2+3=5, g(5)=5×2=10<br>
+f(g(2)): g(2)=2×2=4, f(4)=4+3=7<br>
+<strong>10 ≠ 7 — 순서가 다르면 결과도 다르다!</strong></div>
+
+<h3>🔑 찬반 대결의 결론</h3>
+<div class="highlight">B 진영 승리. 함수의 합성은 순서가 바뀌면 결과도 바뀐다(교환법칙이 성립하지 않는다) — "양말-신발"처럼 일상에서도 순서가 중요한 경우가 많다.</div>
+
+<div class="highlight">🔙 핵심: 덧셈·곱셈과 달리, <span class="key-term">함수를 연결하는 순서는 결과를 바꾼다</span>. "어떤 자판기를 먼저 거치느냐"가 최종 결과를 결정한다.</div>`
+      },
+      m: {
+        tag: '🔄 거꾸로 세미나',
+        body: `<div class="question">🔬 사전 과제 (세미나 전 반드시 완료)</div>
+
+<h3>① 합성함수 계산</h3>
+<div class="highlight">
+f(x)=2x, g(x)=x−1일 때,<br>
+1. g(f(3))을 구하시오.<br>
+2. f(g(3))을 구하시오.<br>
+3. 두 결과가 같은지 다른지 쓰시오.
+</div>
+
+<h3>🔄 거꾸로 세미나 방식</h3>
+<div class="highlight">강의 없음. 사전 과제 기반 토론. 교사는 "왜?"만 묻는다.</div>
+
+<h3>🧠 HC (사고 습관) 체크</h3>
+<ul>
+<li><strong>정밀성(Precision)</strong>: g(f(x))와 f(g(x))는 표기가 비슷해 보이지만 계산 순서가 다르다. 어떻게 구별하는가?</li>
+</ul>`,
+        ans: `<h3>🔄 세미나 — 정리</h3>
+
+<h3>① 정답</h3>
+<div class="highlight">1. g(f(3)): f(3)=6, g(6)=5<br>
+2. f(g(3)): g(3)=2, f(2)=4<br>
+3. 5≠4, 다르다.</div>
+
+<h3>🧠 HC 정리</h3>
+<ul>
+<li>g(f(x))는 "f를 먼저, g를 나중에" 적용한다는 뜻이다 — 안쪽(f) 먼저 계산</li>
+</ul>
+
+<div class="highlight">🔙 FC (핵심 개념): 합성함수 표기 g(f(x))는 <span class="key-term">괄호 안쪽부터 바깥쪽 순서로 읽는다</span>.</div>`
+      },
+      e: `<div class="emergency-card">
+
+  <div class="em-row" style="border-color:#6366f1">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#818cf8;font-size:.8rem;margin-bottom:6px">🔇 순간 1. g(f(x))를 f(g(x))와 혼동한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"괄호 안쪽에 있는 게 먼저야. g(f(x))는 f를 먼저 거쳐. 자판기도 안쪽 글자(f)부터 통과하는 거라고 생각해."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"안쪽부터"라는 규칙을 반복해서 강조합니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#f59e0b">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#fbbf24;font-size:.8rem;margin-bottom:6px">❌ 순간 2. 두 식을 합치지 않고 숫자를 넣을 때마다 두 번 계산한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"매번 두 번 계산하는 게 귀찮지? 리암처럼 미리 식을 하나로 합쳐두면 숫자만 바꿔서 한 번에 계산할 수 있어."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">식을 미리 합성해두는 효율성을 체감시킵니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#8b5cf6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#a78bfa;font-size:.8rem;margin-bottom:6px">🏁 순간 3. 수업을 끝내야 한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"합성함수에서 순서를 바꾸면 왜 결과가 달라지는지, 일상 비유로 설명해봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"양말-신발" 같은 자기만의 비유를 만들 수 있으면 성공입니다.</div>
+    </div>
+  </div>
+
+</div>`,
+      g: {
+        tag: '🍎 수업 가이드',
+        body: `<div class="question">Day 9 심화 수업 지도안 · 합성함수 — 원장님 스크립트</div>
+
+<div class="guide-step">
+<h4>🕐 1. 도입 (5분)</h4>
+<p><strong>(교사 질문)</strong> "자판기 A에서 사탕이 나오고, 그 사탕을 자판기 B에 넣으면 포장지가 나와요. 한 번에 계산할 수 있을까요?"</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 2. 핵심 개념: 합성함수 (15분)</h4>
+<p>f(x)와 g(x)를 연결해 g(f(x))를 만드는 과정, "입력 하나에 출력 하나" 원칙이 유지됨을 확인합니다.</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 3. 이어말하기 토론 (20분)</h4>
+<p>마야: 단계별 계산 → 리암: 식 합치기 → 소피아: 함수 정의 재확인 → 노아: 합성함수로 재정의</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 4. 마무리 (5분)</h4>
+<p><strong>Exit Ticket:</strong> f(x)=x+3, g(x)=x×2, C→D 순서로 x=4 입력 (정답: 14)</p>
+</div>`,
+        ans: `<h3>🍎 수업 가이드 — 정답 및 교사 팁</h3>
+
+<div class="answer-box">
+<strong>[Exit Ticket 정답]</strong><br>
+14. f(4)=7, g(7)=14.
+</div>
+
+<h3>💡 수업 운영 팁</h3>
+<div class="tip-box">
+<strong>순서 바꾸기 실험을 꼭 시키세요</strong><br>
+a카드의 "순서를 바꾸면 결과가 달라진다"는 체험이 이 수업의 핵심입니다. 학생이 직접 두 순서를 계산해보고 다른 값이 나오는 걸 눈으로 확인하게 하세요.
+</div>`
+      }
+    }
+  },
+  { id:'day09-rep', day:'9표현', week:2, title:'함수를 말하는 네 가지 언어', titleEn:'Four Ways to Represent a Function', desc:'[심화] 표·그래프·식·말 — 같은 함수를 전혀 다른 모습으로 알아보기', level:'hard', locked:false,
+    cards: {
+      h: {
+        tag: '🗣️ 이어말하기 원탁',
+        body: `<div class="question">네 사람이 각자 다른 종이 한 장씩 받았다. 마야는 표, 리암은 글, 소피아는 그래프, 노아는 식. 그런데 네 장의 종이가 사실 전부 "같은 함수"를 나타낸다면?</div>
+
+<h3>📜 오늘의 규칙</h3>
+<ul>
+<li>발언 전 앞 사람의 말을 한 문장으로 요약한다</li>
+<li>수식보다 이유를 먼저 말한다</li>
+<li>반론은 "나는 다르게 생각해"로 시작한다</li>
+</ul>
+
+<h3>🌱 오늘의 탐구 문제</h3>
+<div class="highlight">피자 가게의 가격 규칙을 네 사람이 서로 다른 방식으로 받았다.<br>
+마야(표): x=0→3000원, x=1→11000원, x=2→19000원, x=3→27000원<br>
+리암(말): "피자를 한 판도 안 시켜도 기본요금 3000원을 내고, 피자 한 판마다 8000원씩 추가된다"<br>
+소피아(그래프): 아래 그림<br>
+노아(식): y=8000x+3000</div>
+
+<h3>🔑 핵심 개념</h3>
+<ul>
+<li><strong>함수의 네 가지 표현(Rule of Four)</strong>: 같은 함수를 표(숫자)·그래프(그림)·식(수식)·말(설명)로 나타낼 수 있다</li>
+<li><strong>day09 복습</strong>: 함수는 "입력 하나에 출력 하나"였다. 표현 방식이 달라도 이 규칙은 똑같이 적용된다</li>
+</ul>
+
+<h3>💬 이어말하기 토론 질문</h3>
+<div class="question">네 사람이 각자 종이를 보여주지 않고 설명만 듣고도, 서로 같은 걸 가지고 있다는 걸 알아챌 수 있을까?</div>
+<div class="highlight">힌트: 표의 숫자 하나를 식에 대입해보면 어떻게 될까?</div>`,
+        ans: `<h3>🗣️ 이어말하기 원탁 — 토론 정리</h3>
+
+<h3>🎙️ 필립스 토론 현장: 마야·리암·소피아·노아</h3>
+<div class="guide-step">
+<h4>마야(표) — 먼저 공개</h4>
+"내 표에는 x=1일 때 11000원이라고 돼 있어. 너네 것도 x=1 넣으면 11000 나와?"
+</div>
+<div class="guide-step">
+<h4>노아(식) — 검증</h4>
+"내 식 y=8000x+3000에 x=1을 넣으면 8000+3000=11000! 똑같아."
+</div>
+<div class="guide-step">
+<h4>리암(말) — 말을 식으로 번역</h4>
+"내가 받은 건 '기본요금 3000원 + 판당 8000원'이었는데, 그게 바로 노아의 식이랑 똑같은 말이네. '기본요금'이 +3000이고 '판당'이 ×8000x인 거야."
+</div>
+<div class="guide-step">
+<h4>소피아(그래프) — 그림으로 확인</h4>
+"내 그래프도 x=0일 때 y=3000에서 시작해서, 오른쪽으로 갈수록 점점 올라가. 가파르게 올라가는 정도가 '판당 8000원'이라는 뜻이었구나."
+<svg viewBox="0 0 260 220" width="100%" style="max-width:260px;display:block;margin:10px auto" xmlns="http://www.w3.org/2000/svg"><line x1="46" y1="14" x2="46" y2="190" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><line x1="46" y1="190" x2="246" y2="190" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><line x1="42" y1="190" x2="46" y2="190" stroke="rgba(255,255,255,.4)" stroke-width="1"/><text x="39" y="193" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="end">0k</text><line x1="42" y1="123.3" x2="46" y2="123.3" stroke="rgba(255,255,255,.4)" stroke-width="1"/><text x="39" y="126.3" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="end">10k</text><line x1="42" y1="56.7" x2="46" y2="56.7" stroke="rgba(255,255,255,.4)" stroke-width="1"/><text x="39" y="59.7" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="end">20k</text><line x1="42" y1="-10" x2="46" y2="-10" stroke="rgba(255,255,255,.4)" stroke-width="1"/><line x1="46" y1="190" x2="46" y2="194" stroke="rgba(255,255,255,.4)" stroke-width="1"/><text x="46" y="206" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="middle">0</text><line x1="112.7" y1="190" x2="112.7" y2="194" stroke="rgba(255,255,255,.4)" stroke-width="1"/><text x="112.7" y="206" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="middle">1</text><line x1="179.3" y1="190" x2="179.3" y2="194" stroke="rgba(255,255,255,.4)" stroke-width="1"/><text x="179.3" y="206" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="middle">2</text><line x1="246" y1="190" x2="246" y2="194" stroke="rgba(255,255,255,.4)" stroke-width="1"/><text x="246" y="206" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="middle">3</text><text x="130" y="216" font-size="10" fill="rgba(255,255,255,.5)" text-anchor="middle">피자 개수(x)</text><text x="12" y="18" font-size="10" fill="rgba(255,255,255,.5)">가격(원)</text><line x1="46" y1="183" x2="246" y2="3" stroke="#60a5fa" stroke-width="3"/><circle cx="46" cy="183" r="4" fill="#fbbf24"/><circle cx="112.7" cy="123" r="4" fill="#fbbf24"/><circle cx="179.3" cy="63" r="4" fill="#fbbf24"/><circle cx="246" cy="3" r="4" fill="#fbbf24"/></svg>
+</div>
+
+<h3>🔑 핵심 결론</h3>
+<div class="highlight">같은 함수가 네 가지 완전히 다른 모습으로 나타날 수 있다: <strong>표(숫자 나열), 말(문장), 그래프(그림), 식(수식)</strong>.<br>
+하나를 알면 나머지 세 개로 전부 "번역"할 수 있다 — 서로 다른 언어로 같은 이야기를 하는 것과 같다.</div>
+
+<h3>🎯 Exit Ticket</h3>
+<div class="question">"기본 2000원에, 10분마다 500원씩 추가되는 주차 요금"을 식으로 쓰고, x=20(분)일 때 표의 값을 구하시오.</div>
+<div class="highlight">정답: y=500(x÷10)+2000. x=20이면 y=500×2+2000=3000원.</div>
+
+<div class="highlight">🔙 출발점: day09에서 함수를 "자판기"로 정의했다. 오늘은 그 자판기를 "표로 보여주기", "말로 설명하기", "그림으로 그리기", "식으로 적기" 네 가지 다른 방법으로 소개하는 법을 배웠다 — <span class="key-term">자판기 자체는 하나지만, 설명서는 네 가지일 수 있다</span>.</div>`
+      },
+      a: {
+        tag: '⚖️ 찬반 대결 광장',
+        body: `<div class="question">네 가지 표현 중 "진짜"를 하나만 고른다면 무엇일까?</div>
+
+<h3>⚖️ 찬반 대결 광장이란?</h3>
+<div class="highlight">그리스 아테네의 공개 광장. 두 진영이 대립하며, 투표로 승자를 결정한다.</div>
+
+<h3>⚔️ 오늘의 대립</h3>
+<ul>
+<li><strong>A 진영 — "식이 진짜다"</strong>: 식은 정확하고, 모든 x값에 대한 답을 완벽히 담고 있다</li>
+<li><strong>B 진영 — "표현은 다 똑같이 진짜다"</strong>: 네 가지 모두 같은 정보를 담은 서로 다른 그림일 뿐, 우열이 없다</li>
+</ul>
+
+<h3>🌿 대화 씨앗</h3>
+<ul>
+<li>그래프는 "전체적인 추세"(값이 점점 느는지 주는지)를 한눈에 보여준다. 식이 이걸 더 잘 보여줄까?</li>
+<li>표는 "정확한 몇 개의 값"만 보여준다. x=1.5일 때 가격은 표만 보고 알 수 있을까?</li>
+<li>말(문장)은 상황을 이해하기엔 좋지만, 계산하기엔 불편하지 않을까?</li>
+</ul>`,
+        ans: `<h3>⚖️ 찬반 대결 광장 — 논점 정리</h3>
+
+<h3>A 진영의 근거</h3>
+<ul>
+<li>식은 x에 어떤 값을 넣어도(심지어 1.5 같은 소수도) 정확한 답을 바로 계산할 수 있다</li>
+</ul>
+
+<h3>B 진영의 근거</h3>
+<ul>
+<li>그래프는 "가격이 계속 늘어난다"는 추세를 식보다 훨씬 빠르게 한눈에 보여준다</li>
+<li>말(문장)은 처음 상황을 이해할 때 가장 직관적이다 — 식만 보고 "피자 가게 요금제"라는 걸 바로 알긴 어렵다</li>
+<li>표는 몇 개의 정확한 값을 확인하거나 검산할 때 가장 빠르다</li>
+</ul>
+
+<h3>🔑 찬반 대결의 결론</h3>
+<div class="highlight">넷 중 "진짜"는 없다. 각자 잘하는 역할이 다르다 — <strong>식은 계산, 그래프는 추세 파악, 표는 검산, 말은 상황 이해</strong>에 강하다. 실제 수학자·과학자도 상황에 따라 네 가지를 번갈아 쓴다.</div>
+
+<div class="highlight">🔙 핵심: 하나의 표현만 고집하면 그 표현이 약한 부분에서 불리해진다. <span class="key-term">네 가지를 자유롭게 오가는 게 진짜 실력이다</span>.</div>`
+      },
+      m: {
+        tag: '🔄 거꾸로 세미나',
+        body: `<div class="question">🔬 사전 과제 (세미나 전 반드시 완료 — 혼자 먼저, 수업에서 짝과 비교)</div>
+
+<h3>① 네 장의 카드 — 전부 같은 함수다</h3>
+<div class="highlight">
+아래는 "놀이공원 요금"을 나타낸 네 장의 카드다. 전부 같은 함수를 나타낸다는 걸 미리 알려준다(실제 수업에서는 이 중 <strong>1장만</strong> 배정받는다고 가정하고 풀어보시오 — 자신에게 배정된 카드는 교사가 현장에서 무작위로 정한다).<br><br>
+<strong>중요한 전제 하나</strong>: 이 네 카드는 전부 <strong>일차함수</strong>(x가 1씩 늘어날 때마다 y가 "항상 같은 양만큼" 바뀌는 함수)를 나타낸다. 이 전제가 없으면, 표의 점 4개만으로는 그 사이나 바깥에서 함수가 어떻게 움직이는지 알 수 없다 — 점과 점 사이가 곡선일 수도 있기 때문이다. "일차함수"라는 걸 미리 알기 때문에, "증가량이 일정하다 → 그 일정한 양이 기울기다"라고 바로 말할 수 있는 것이다.<br><br>
+<strong>카드 표</strong>: x=0 → 5000원, x=1 → 7000원, x=2 → 9000원, x=3 → 11000원<br><br>
+<strong>카드 말</strong>: "입장료는 5000원이고, 놀이기구를 한 번 탈 때마다 2000원씩 추가된다"<br><br>
+<strong>카드 그래프</strong>:
+<svg viewBox="0 0 240 200" width="100%" style="max-width:240px;display:block;margin:10px auto" xmlns="http://www.w3.org/2000/svg"><line x1="44" y1="14" x2="44" y2="172" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><line x1="44" y1="172" x2="226" y2="172" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><text x="38" y="175" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="end">0k</text><text x="38" y="109" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="end">5k</text><text x="38" y="43" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="end">10k</text><text x="44" y="186" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="middle">0</text><text x="104.7" y="186" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="middle">1</text><text x="165.3" y="186" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="middle">2</text><text x="226" y="186" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="middle">3</text><text x="120" y="198" font-size="10" fill="rgba(255,255,255,.5)" text-anchor="middle">놀이기구 횟수(x)</text><text x="10" y="16" font-size="10" fill="rgba(255,255,255,.5)">요금(원)</text><line x1="44" y1="105.7" x2="226" y2="38.7" stroke="#34d399" stroke-width="3"/><circle cx="44" cy="105.7" r="4" fill="#fbbf24"/><circle cx="104.7" cy="83" r="4" fill="#fbbf24"/><circle cx="165.3" cy="60.3" r="4" fill="#fbbf24"/><circle cx="226" cy="38.7" r="4" fill="#fbbf24"/></svg>
+<strong>카드 식</strong>: y=2000x+5000
+</div>
+
+<h3>② 번역하기 (빈칸 채우기)</h3>
+<div class="highlight">
+자신이 배정받았다고 가정한 카드 1개만 "진짜로 본 것"이라 치고, 나머지 세 칸을 스스로 채워보시오.<br>
+<strong>(만약 "표" 카드를 배정받았다면, 식을 쓰기 전에 증가량이 전부 같은지부터 확인하시오 — 그래야 일차함수라는 전제에 맞는지 알 수 있다.)</strong><br>
+배정 카드: ______ (표/말/그래프/식 중 하나 직접 선택)<br>
+→ 식으로: y = ___x + ___<br>
+→ 표로: x=0→___, x=1→___, x=2→___<br>
+→ 말로: "기본 ___원, ___마다 ___원씩 추가"
+</div>
+
+<h3>③ 검증 질문 만들기</h3>
+짝이 "진짜 같은 함수"인지 의심할 때 던질 질문을 2개 만들어보시오(예: "x=2일 때 네 쪽 값은 얼마야?").
+
+<h3>🔄 거꾸로 세미나 방식</h3>
+<div class="highlight">강의 없음. 사전 과제를 들고 와서 짝과 서로 질문을 주고받으며 검증. 교사는 "그 질문으로 왜 확인이 되는지" 만 묻는다.</div>
+
+<h3>🧠 HC (사고 습관) 체크</h3>
+<ul>
+<li><strong>전이(Transfer)</strong>: 표에서 식으로 바꿀 때 쓴 방법을, 말에서 식으로 바꿀 때도 똑같이 쓸 수 있는가?</li>
+</ul>`,
+        ans: `<h3>🔄 세미나 — 정리</h3>
+
+<h3>① 네 카드는 전부 같은 함수였다</h3>
+<div class="highlight">표·말·그래프·식 넷 다 "입장료 5000원 + 놀이기구 1회당 2000원" = y=2000x+5000을 나타낸다. x=0,1,2,3을 식에 넣으면 표의 5000,7000,9000,11000과 정확히 일치한다.</div>
+
+<h3>② 번역 모범답안 — 각 카드에서 시작했을 때</h3>
+<table>
+<tr><th>배정 카드</th><th>식 유도 방법</th></tr>
+<tr><td>표</td><td><strong>①먼저 증가량이 전부 같은지 확인</strong>: 7000−5000=2000, 9000−7000=2000, 11000−9000=2000 — 셋 다 2000으로 같다(일차함수라는 전제와 들어맞는지 검증하는 단계). <strong>②</strong>같은 증가량(2000)이 기울기, x=0일 때 값(5000)이 절편 → y=2000x+5000</td></tr>
+<tr><td>말</td><td>"기본"이라는 단어 → x=0일 때도 있는 값(절편)=5000. "~마다 ~씩"이라는 단어 → 기울기=2000</td></tr>
+<tr><td>그래프</td><td>y축과 만나는 점(절편)=5000. 점 2개를 골라 (y변화량)÷(x변화량)으로 기울기 계산=2000</td></tr>
+<tr><td>식</td><td>x에 0,1,2,3을 직접 대입해서 표를 만들고, "기본 5000원+2000원씩"으로 말을 풀어 쓴다</td></tr>
+</table>
+
+<h3>③ 검증 질문 예시 대화</h3>
+<div class="highlight">
+마야(표를 가짐): "너 그래프 가졌지? x=2일 때 네 쪽은 얼마야?"<br>
+소피아(그래프를 가짐): "점을 보면... 9000원 정도야."<br>
+마야: "내 표에도 x=2일 때 9000원이라고 적혀 있어! 같은 함수 맞네."
+</div>
+
+<div class="highlight">🔙 FC (핵심 개념): <span class="key-term">네 표현 사이를 오가는 공통 다리는 결국 "식"이다</span> — 식으로 한 번 정리하면 나머지로 변환하기 쉬워진다. 검증은 "아무 x값 하나를 골라 양쪽에서 같은 y가 나오는지" 확인하는 것으로 충분하다.</div>`
+      },
+      e: `<div class="emergency-card">
+
+  <div class="em-row" style="border-color:#6366f1">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#818cf8;font-size:.8rem;margin-bottom:6px">🔇 순간 1. 말(문장)을 식으로 못 바꾼다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"'기본요금'이라는 말은 x=0일 때도 항상 있는 값이야. '~마다 ~씩'은 x가 1 늘 때마다 더해지는 값이고. 이 두 단어를 찾아봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"기본"="절편", "~마다"="기울기"라는 키워드 매칭을 반복 연습시킵니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#f59e0b">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#fbbf24;font-size:.8rem;margin-bottom:6px">❌ 순간 2. 그래프에서 점 몇 개만 보고 표로 옮기다가 값을 잘못 읽는다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"눈금을 먼저 세어봐. 한 칸이 얼마를 나타내는지 확인 안 하면 잘못 읽기 쉬워."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">그래프 읽기 실수는 대부분 "눈금 단위 확인 생략"에서 나옵니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#8b5cf6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#a78bfa;font-size:.8rem;margin-bottom:6px">🏁 순간 3. 수업을 끝내야 한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"오늘 배운 네 가지 표현을 한 단어씩만 말해봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"표·말·그래프·식" 네 단어를 바로 떠올릴 수 있으면 성공입니다.</div>
+    </div>
+  </div>
+
+</div>`,
+      g: {
+        tag: '🍎 수업 가이드',
+        body: `<div class="question">Day 9(표현) 수업 지도안 · 함수의 네 가지 표현 — 원장님 스크립트</div>
+
+<div class="guide-step">
+<h4>🕐 1. 준비물</h4>
+<p>같은 함수(예: y=8000x+3000)를 표·말·그래프·식 네 가지 버전의 카드로 미리 만들어 둡니다. 모둠 수만큼 세트를 준비하세요.</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 2. 도입 (5분)</h4>
+<p><strong>(교사 설명)</strong> "지금부터 네 명이 각자 다른 카드를 받습니다. 사실 전부 같은 함수를 나타내고 있어요. 알아챌 수 있나요?"</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 3. 짝 활동 + 이어말하기 토론 (25분)</h4>
+<p>마야(표)·리암(말)·소피아(그래프)·노아(식) 시나리오를 따라가며, 각자 카드의 값을 서로 검증합니다.</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 4. 마무리 (10분)</h4>
+<p><strong>Exit Ticket:</strong> "주차 요금(기본 2000원, 10분마다 500원)" 식 세우고 x=20일 때 계산 (정답: 3000원)</p>
+</div>`,
+        ans: `<h3>🍎 수업 가이드 — 정답 및 교사 팁</h3>
+
+<div class="answer-box">
+<strong>[Exit Ticket 정답]</strong><br>
+y=500(x÷10)+2000. x=20 → y=3000원.
+</div>
+
+<h3>💡 수업 운영 팁</h3>
+<div class="tip-box">
+<strong>출처: Rule of Four</strong><br>
+이 활동은 하버드대 컨소시엄이 만든 "Rule of Four"(표·그래프·식·말 네 가지로 모든 개념을 가르친다) 교수법을 그대로 가져온 것입니다 — 실제로 미국 미적분 교육에서 널리 쓰이는 검증된 방법입니다.
+</div>
+<div class="tip-box">
+<strong>난이도 조절</strong><br>
+기본 버전은 일차함수로 충분합니다. 학생들이 빠르면, 기울기가 음수인 경우(예: 남은 양초 길이)로 하나 더 연습시켜보세요.
+</div>`
+      }
+    }
+  },
+  { id:'day10', day:10, week:2, title:'직선의 방정식과 기울기', titleEn:'Linear Functions & Slope', desc:'기울기는 변화의 속도다 — 그래프가 말하는 것을 읽는 법', level:'mid', locked:false,
+    cards: {
+      h: {
+        tag: '🗣️ 이어말하기 원탁',
+        body: `<div class="question">자동차 A와 B가 동시에 출발해 <strong>각자 일정한 속력으로</strong> 달렸다. A의 기록은 표로, B의 기록은 그래프로 받았다. 어느 차가 더 빠를까?</div>
+
+<h3>📜 오늘의 규칙</h3>
+<ul>
+<li>발언 전 앞 사람의 말을 한 문장으로 요약한다</li>
+<li>수식보다 이유를 먼저 말한다</li>
+<li>반론은 "나는 다르게 생각해"로 시작한다</li>
+</ul>
+
+<h3>🌱 오늘의 탐구 문제</h3>
+<div class="highlight">A의 기록(표): 0시간→0km, 1시간→60km, 2시간→120km.<br>
+B의 기록(그래프): 아래 그림.</div>
+<svg viewBox="0 0 260 220" width="100%" style="max-width:260px;display:block;margin:10px auto" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="14" x2="40" y2="192" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><line x1="40" y1="192" x2="246" y2="192" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><text x="40" y="206" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="middle">0</text><text x="122.4" y="206" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="middle">1</text><text x="204.8" y="206" font-size="9" fill="rgba(255,255,255,.5)" text-anchor="middle">2</text><text x="130" y="218" font-size="10" fill="rgba(255,255,255,.5)" text-anchor="middle">시간(시간)</text><text x="10" y="16" font-size="10" fill="rgba(255,255,255,.5)">거리(km)</text><line x1="40" y1="192" x2="122.4" y2="27" stroke="#f87171" stroke-width="3"/><text x="128.4" y="27" font-size="11" font-weight="700" fill="#f87171">B</text></svg>
+
+<h3>🔑 핵심 개념</h3>
+<ul>
+<li><strong>기울기(Slope)</strong>: x가 1만큼 변할 때 y가 얼마나 변하는지를 나타내는 수. 공식: (y의 변화량)÷(x의 변화량)</li>
+<li><strong>"일정한 속력"이 왜 중요한가</strong>: 속력이 계속 바뀌는 차라면 "표의 두 지점 사이 평균"일 뿐, 그 차의 "기울기"라고 한 줄로 말할 수 없다. 일정한 속력일 때만 표의 아무 구간에서 계산해도 항상 같은 값(기울기)이 나온다</li>
+<li><strong>day09-rep 복습</strong>: 같은 정보가 표·그래프·식·말 네 가지로 나타날 수 있었다. 기울기도 마찬가지일까?</li>
+</ul>
+
+<h3>💬 이어말하기 토론 질문</h3>
+<div class="question">표(A)로 받은 기록과 그래프(B)로 받은 기록, 서로 다른 방식인데 어떻게 "누가 더 빠른지" 공정하게 비교할 수 있을까?</div>
+<div class="highlight">힌트: 둘 다 결국 "1시간에 몇 km씩 가는가"로 바꿔서 비교하면 어떨까?</div>`,
+        ans: `<h3>🗣️ 이어말하기 원탁 — 토론 정리</h3>
+
+<h3>🎙️ 필립스 토론 현장: 마야·리암·소피아·노아</h3>
+<div class="guide-step">
+<h4>마야 — 표(A) 분석</h4>
+"A는 표를 보면 1시간에 60km씩 늘어나. (60−0)÷(1−0)=60. 시속 60km야."
+</div>
+<div class="guide-step">
+<h4>리암 — 그래프(B) 분석</h4>
+"B는 그래프를 보니 1시간쯤에서 150km 정도 가 있어. (150−0)÷(1−0)=150. 시속 150km네. B가 훨씬 빨라!"
+</div>
+<div class="guide-step">
+<h4>소피아 — 공통점 발견</h4>
+"둘 다 결국 같은 계산을 한 거야. (y의 변화량)÷(x의 변화량). 표에서는 숫자를 빼서 나눴고, 그래프에서는 선이 얼마나 가파른지로 똑같은 걸 본 거지."
+</div>
+<div class="guide-step">
+<h4>노아 — 네 가지 표현으로 정리</h4>
+"그럼 이게 바로 '기울기'구나. 표에서는 변화량 나누기로, 그래프에서는 가파른 정도로, 식으로 쓰면 y=150x처럼 x 앞의 숫자로, 말로는 '시속 150km'로 — day09-rep에서 배운 것처럼 전부 같은 걸 네 가지 모습으로 보여주는 거네."
+</div>
+
+<h3>🔑 핵심 결론</h3>
+<div class="highlight">기울기 = (y의 변화량) ÷ (x의 변화량). 같은 기울기가 표(나눗셈), 그래프(가파른 정도), 식(x의 계수), 말("~당 ~씩")로 각각 다르게 나타난다.<br>
+→ B(시속 150km)가 A(시속 60km)보다 빠르다.</div>
+
+<h3>🎯 Exit Ticket</h3>
+<div class="question">어떤 직선이 점 (1,4)와 (3,10)을 지난다. 기울기는?</div>
+<div class="highlight">정답: (10−4)÷(3−1) = 6÷2 = 3</div>
+
+<div class="highlight">🔙 출발점: 기울기는 새로운 개념이 아니라, day09-rep에서 배운 "네 가지 표현"을 "속도"라는 익숙한 감각에 연결한 것이다. 표에서 나눗셈으로 계산한 것과 그래프에서 가파름을 보는 것은 <span class="key-term">같은 숫자를 보는 두 가지 방법일 뿐이다</span>.</div>`
+      },
+      a: {
+        tag: '⚖️ 찬반 대결 광장',
+        body: `<div class="question">기울기가 0인 직선(수평선)과, 기울기를 구할 수 없는 직선(수직선) — 둘 중 어느 쪽이 더 "이상한" 경우일까?</div>
+
+<h3>⚖️ 찬반 대결 광장이란?</h3>
+<div class="highlight">그리스 아테네의 공개 광장. 두 진영이 대립하며, 투표로 승자를 결정한다.</div>
+
+<h3>⚔️ 오늘의 대립</h3>
+<ul>
+<li><strong>A 진영 — "수평선(기울기 0)이 더 이상하다"</strong>: 기울기가 0이라는 건 "변화가 없다"는 뜻인데, 그게 직선이라고 할 수 있나?</li>
+<li><strong>B 진영 — "수직선(기울기 없음)이 더 이상하다"</strong>: 계산 자체가 안 되는(0으로 나누기) 경우가 더 문제다</li>
+</ul>
+
+<h3>🌿 대화 씨앗</h3>
+<ul>
+<li>자동차가 "시속 0km"로 간다면, 그건 멈춰있다는 뜻 아닐까? 멈춰있는 것도 "움직임"의 한 종류로 볼 수 있을까?</li>
+<li>기울기 공식 (y변화량)÷(x변화량)에서, x변화량이 0이면 어떻게 될까?</li>
+</ul>`,
+        ans: `<h3>⚖️ 찬반 대결 광장 — 논점 정리</h3>
+
+<h3>A 진영 — 수평선의 근거</h3>
+<ul>
+<li>기울기 0은 "시간이 지나도 거리가 그대로"라는 뜻 — 자동차가 멈춰있는 상태를 그래프로 그리면 수평선이 된다. 이상해 보이지만 계산은 멀쩡히 된다(0÷아무값=0)</li>
+</ul>
+
+<h3>B 진영 — 수직선의 근거</h3>
+<ul>
+<li>수직선은 x의 변화량이 0이다. 기울기 공식에 대입하면 (y변화량)÷0이 되는데, <strong>0으로 나누는 건 수학에서 아예 금지</strong>되어 있다</li>
+<li>현실적으로도 "같은 시간에 거리가 여러 값"이라는 건 있을 수 없는 상황이다(순간이동이 아니고서야)</li>
+</ul>
+
+<h3>🔑 찬반 대결의 결론</h3>
+<div class="highlight">B 진영 승리. 수평선(기울기 0)은 "변화가 없다"는 정상적인 경우지만, 수직선은 애초에 기울기를 <strong>계산할 수조차 없는</strong>(정의되지 않는) 경우다. 둘은 수준이 다른 문제다.</div>
+
+<div class="highlight">🔙 핵심: <span class="key-term">"기울기가 0이다"</span>와 <span class="key-term">"기울기가 없다(정의되지 않는다)"</span>는 완전히 다른 말이다 — 하나는 계산된 결과이고, 하나는 계산 자체가 불가능한 경우다.</div>`
+      },
+      m: {
+        tag: '🔄 거꾸로 세미나',
+        body: `<div class="question">🔬 사전 과제 (세미나 전 반드시 완료)</div>
+
+<h3>① 기울기 계산</h3>
+<div class="highlight">
+다음 두 점을 지나는 직선의 기울기를 구하시오.<br>
+1. (0,2)와 (2,8)<br>
+2. (1,5)와 (4,5)<br>
+3. (3,1)과 (3,9)
+</div>
+
+<h3>② 네 가지 표현으로 바꿔보기</h3>
+①의 1번 결과를, 표(x=0,1,2,3일 때 y값) / 그래프(간단히 설명) / 말("~당 ~씩")로 각각 바꿔보시오.
+
+<h3>🔄 거꾸로 세미나 방식</h3>
+<div class="highlight">강의 없음. 사전 과제 기반 토론. 교사는 "왜?"만 묻는다.</div>
+
+<h3>🧠 HC (사고 습관) 체크</h3>
+<ul>
+<li><strong>전이(Transfer)</strong>: day09-rep에서 배운 "네 가지 표현 오가기"를 기울기에도 그대로 적용할 수 있는가?</li>
+</ul>`,
+        ans: `<h3>🔄 세미나 — 정리</h3>
+
+<h3>① 정답</h3>
+<div class="highlight">1. (8−2)÷(2−0)=3<br>
+2. (5−5)÷(4−1)=0 (수평선)<br>
+3. (9−1)÷(3−3)=8÷0 → <strong>정의되지 않음</strong>(수직선)</div>
+
+<h3>② 정답</h3>
+<div class="highlight">표: x=0→2, x=1→5, x=2→8, x=3→11 (x가 1씩 늘 때마다 y가 3씩 증가)<br>
+그래프: 오른쪽 위로 올라가는 직선, 꽤 가파름<br>
+말: "x가 1만큼 늘어날 때마다 y가 3씩 늘어난다"</div>
+
+<div class="highlight">🔙 FC (핵심 개념): 기울기 하나를 구하면, <span class="key-term">표·그래프·말로 전부 다시 쓸 수 있다</span> — day09-rep의 "번역" 기술이 그대로 재사용된다.</div>`
+      },
+      e: `<div class="emergency-card">
+
+  <div class="em-row" style="border-color:#6366f1">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#818cf8;font-size:.8rem;margin-bottom:6px">🔇 순간 1. 기울기 공식에서 분자·분모를 거꾸로 나눈다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"기울기는 '세로(y) 나누기 가로(x)'야. 계단을 오를 때 '올라간 높이 ÷ 걸어간 거리'를 생각하면 헷갈리지 않아."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"계단" 비유로 분자·분모 순서를 체화시킵니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#f59e0b">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#fbbf24;font-size:.8rem;margin-bottom:6px">❌ 순간 2. 수직선의 기울기를 "0"이라고 답한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"0으로 나누기는 수학에서 아예 금지야. 0이 아니라 '계산 자체가 안 된다(정의되지 않는다)'가 정답이야."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">day07-L2에서 다룬 "0으로 나누기 금지"와 연결해서 설명하면 효과적입니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#10b981">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#34d399;font-size:.8rem;margin-bottom:6px">📢 순간 3. 기울기가 음수면 뭘 뜻하는지 모른다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"시간이 지날수록 거리가 줄어드는 상황을 생각해볼까? 집으로 돌아오는 자동차처럼. 그래프가 오른쪽 아래로 내려가겠지?"</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">음수 기울기를 "감소하는 실생활 상황"으로 체감시킵니다.</div>
+    </div>
+  </div>
+
+  <div class="em-row" style="border-color:#8b5cf6">
+    <div style="flex:1">
+      <div class="em-trigger" style="color:#a78bfa;font-size:.8rem;margin-bottom:6px">🏁 순간 4. 수업을 끝내야 한다</div>
+      <div style="font-size:.72rem;color:rgba(52,211,153,.9);margin-bottom:4px">✓ 할 것:</div>
+      <div class="em-action">"기울기가 뭔지, '속도'라는 말 없이 한 문장으로 설명해봐."</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:4px">"x가 변할 때 y가 변하는 비율"을 스스로 말할 수 있으면 성공입니다.</div>
+    </div>
+  </div>
+
+</div>`,
+      g: {
+        tag: '🍎 수업 가이드',
+        body: `<div class="question">Day 10 수업 지도안 · 기울기 — 원장님 스크립트</div>
+
+<div class="guide-step">
+<h4>🕐 1. 도입 (5분)</h4>
+<p><strong>(교사 질문)</strong> "자동차 A는 표로, B는 그래프로 기록을 받았어요. 어느 차가 더 빠를까요?"</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 2. 핵심 개념: 기울기 공식 (15분)</h4>
+<p>(y변화량)÷(x변화량)이 표에서도 그래프에서도 똑같이 적용된다는 걸 직접 계산으로 확인시킵니다.</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 3. 이어말하기 토론 (20분)</h4>
+<p>마야(표 분석)→리암(그래프 분석)→소피아(공통점 발견)→노아(네 가지 표현으로 통합, day09-rep 연결)</p>
+</div>
+
+<div class="guide-step">
+<h4>🕐 4. 마무리 (10분)</h4>
+<p><strong>Exit Ticket:</strong> 두 점 (1,4)와 (3,10)의 기울기 (정답: 3)</p>
+</div>`,
+        ans: `<h3>🍎 수업 가이드 — 정답 및 교사 팁</h3>
+
+<div class="answer-box">
+<strong>[Exit Ticket 정답]</strong><br>
+3. (10−4)÷(3−1)=6÷2=3.
+</div>
+
+<h3>💡 수업 운영 팁</h3>
+<div class="tip-box">
+<strong>day09-rep와 반드시 연결하세요</strong><br>
+"기울기"를 완전히 새 개념으로 소개하지 말고, "지난 시간 배운 네 가지 표현을 속도에 적용한 것"으로 프레이밍하면 학생들이 덜 낯설어합니다.
+</div>
+<div class="tip-box">
+<strong>수평선 vs 수직선 비교는 a카드에서</strong><br>
+0으로 나누기 금지는 day07-L2에서 이미 다뤘으므로, "그때 배운 거 기억나?"로 복습 삼아 연결하세요.
+</div>`
+      }
+    }
+  },
   // ── 3주차: 기하학적 탐구 ──
   { id:'day11', day:11, week:3, title:'각의 관계와 평행선', titleEn:'Angles & Parallel Lines', desc:'평행선이 만나면 어떤 일이 생기는가 — 기하의 첫 번째 규칙', locked:true, cards:null },
   { id:'day12', day:12, week:3, title:'삼각형의 성질과 합동 조건', titleEn:'Triangles & Congruence', desc:'같은 모양이란 무엇인가 — 합동의 논리적 증명', locked:true, cards:null },
@@ -1190,6 +4341,7 @@ const TOPICS = [
 // 앱 상태
 // ══════════════════════════════════════════
 let currentTopic = null;
+let currentWeek = null;
 let currentFormat = 'h';
 let isFlipped = false;
 
@@ -1201,44 +4353,84 @@ const WEEKS = {
   4: { label:'4주차', theme:'심화 대수 및 데이터 분석', color:'#fbbf24' }
 };
 
-// ── 홈 렌더링 ──
+// ── 3형식 비교표 접기/펼치기 ──
+function toggleCompare() {
+  const table = document.getElementById('compare-table');
+  const btn = document.getElementById('compare-toggle');
+  const show = table.style.display === 'none';
+  table.style.display = show ? 'block' : 'none';
+  btn.textContent = show ? '📊 3형식 비교표 접기 ▴' : '📊 3형식 비교표 보기 ▾';
+}
+
+// ── 학년별 찾아보기 표 접기/펼치기 ──
+function toggleGradeTable() {
+  const table = document.getElementById('grade-table');
+  const btn = document.getElementById('grade-toggle');
+  const show = table.style.display === 'none';
+  table.style.display = show ? 'block' : 'none';
+  btn.textContent = show ? '🎓 학년별 찾아보기 접기 ▴' : '🎓 학년별 찾아보기 ▾';
+}
+
+// ── day 카드 한 개 생성 (주차 화면에서 재사용) ──
+function dayCardHtml(t) {
+  if (t.locked) {
+    return `<div class="day-card locked">
+      <div class="day-num">DAY ${t.day} · ${t.titleEn}</div>
+      <div class="day-title">${t.title}</div>
+      <div class="day-desc">${t.desc}</div>
+      <div style="margin-top:6px;font-size:.62rem;color:rgba(255,255,255,.25)">🔒 준비 중</div>
+    </div>`;
+  }
+  const badgeDefs = {
+    h: '<span class="fmt-badge fmt-h">🗣️ 이어말하기</span>',
+    a: '<span class="fmt-badge fmt-a">⚖️ 찬반 대결</span>',
+    m: '<span class="fmt-badge fmt-m">🔄 거꾸로</span>',
+    g: '<span class="fmt-badge fmt-g">🍎 가이드</span>',
+    e: '<span class="fmt-badge" style="background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.25)">🚨 순간</span>',
+    r: '<span class="fmt-badge" style="background:rgba(167,139,250,.15);color:#a78bfa;border:1px solid rgba(167,139,250,.25)">📝 보고서</span>'
+  };
+  const badges = ['h','a','m','g','e','r'].filter(f => t.cards && t.cards[f]).map(f => badgeDefs[f]).join('');
+  return `<div class="day-card unlocked" onclick="openTopic('${t.id}')">
+    <div class="day-num">DAY ${t.day} · ${t.titleEn||''}</div>
+    <div class="day-title">${t.title}</div>
+    <div class="day-desc">${t.desc}</div>
+    <div class="day-formats">${badges}</div>
+  </div>`;
+}
+
+// ── 홈 렌더링 (주차 카드만, 수업 내용은 없음) ──
 function renderHome() {
-  const list = document.getElementById('day-list');
+  const list = document.getElementById('week-list');
   let html = '';
-  let lastWeek = 0;
-  TOPICS.forEach(t => {
-    const week = t.week || 1;
-    if (week !== lastWeek) {
-      const w = WEEKS[week];
-      html += `<div style="margin:${lastWeek?'18px':'0'} 0 8px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);border-left:3px solid ${w.color}">
-        <div style="font-size:.65rem;color:${w.color};font-weight:700;letter-spacing:.5px">${w.label}</div>
-        <div style="font-size:.75rem;color:rgba(255,255,255,.6);margin-top:2px">${w.theme}</div>
-      </div>`;
-      lastWeek = week;
-    }
-    if (t.locked) {
-      html += `<div class="day-card locked">
-        <div class="day-num">DAY ${t.day} · ${t.titleEn}</div>
-        <div class="day-title">${t.title}</div>
-        <div class="day-desc">${t.desc}</div>
-        <div style="margin-top:6px;font-size:.62rem;color:rgba(255,255,255,.25)">🔒 준비 중</div>
-      </div>`;
-    } else {
-      html += `<div class="day-card unlocked" onclick="openTopic('${t.id}')">
-        <div class="day-num">DAY ${t.day} · ${t.titleEn||''}</div>
-        <div class="day-title">${t.title}</div>
-        <div class="day-desc">${t.desc}</div>
-        <div class="day-formats">
-          <span class="fmt-badge fmt-h">🏛️ 하크니스</span>
-          <span class="fmt-badge fmt-a">🏛️ 아고라</span>
-          <span class="fmt-badge fmt-m">🔬 미네르바</span>
-          <span class="fmt-badge fmt-g">🍎 가이드</span>
-          <span class="fmt-badge" style="background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.25)">🚨 순간</span>
-        </div>
-      </div>`;
-    }
+  Object.keys(WEEKS).forEach(wk => {
+    const w = WEEKS[wk];
+    const days = TOPICS.filter(t => (t.week || 1) == wk);
+    const doneCount = days.filter(t => !t.locked).length;
+    html += `<div class="day-card unlocked" onclick="openWeek(${wk})">
+      <div class="day-num" style="color:${w.color}">${w.label}</div>
+      <div class="day-title">${w.theme}</div>
+      <div class="day-desc">총 ${days.length}개 day 중 ${doneCount}개 완성</div>
+    </div>`;
   });
   list.innerHTML = html;
+}
+
+// ── 주차 상세(day 목록) 열기 ──
+function openWeek(wk) {
+  currentWeek = wk;
+  const w = WEEKS[wk];
+  document.getElementById('week-label').textContent = w.label;
+  document.getElementById('week-theme').textContent = w.theme;
+  const list = document.getElementById('day-list');
+  list.innerHTML = TOPICS.filter(t => (t.week || 1) == wk).map(dayCardHtml).join('');
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('weekview').style.display = 'block';
+}
+
+// ── 주차 목록으로 ──
+function backToWeeks() {
+  document.getElementById('weekview').style.display = 'none';
+  document.getElementById('home').style.display = 'block';
 }
 
 // ── 주제 열기 ──
@@ -1248,24 +4440,36 @@ function openTopic(id) {
   document.getElementById('topic-day-label').textContent = `DAY ${currentTopic.day}`;
   document.getElementById('topic-main-title').textContent = currentTopic.title;
   document.getElementById('home').style.display = 'none';
+  document.getElementById('weekview').style.display = 'none';
   document.getElementById('topic').style.display = 'block';
-  selectFormat('h');
+  // 이 day에 실제로 있는 형식의 탭만 보이게 (예: 초등용은 3개만)
+  ['h','a','m','g','e','r'].forEach(f => {
+    const tab = document.getElementById(`tab-${f}`);
+    if (tab) tab.style.display = (currentTopic.cards && currentTopic.cards[f]) ? '' : 'none';
+  });
+  const firstFmt = ['h','a','m','g','e','r'].find(f => currentTopic.cards && currentTopic.cards[f]) || 'h';
+  selectFormat(firstFmt);
 }
 
-// ── 홈으로 ──
-function goHome() {
+// ── 주제 화면에서 뒤로(그 day가 속한 주차 목록으로) ──
+function backFromTopic() {
   document.getElementById('topic').style.display = 'none';
-  document.getElementById('home').style.display = 'block';
+  if (currentTopic && currentTopic.week) {
+    openWeek(currentTopic.week);
+  } else {
+    document.getElementById('home').style.display = 'block';
+  }
 }
 
 // ── 포맷 선택 ──
 function selectFormat(fmt) {
+  if (!currentTopic.cards || !currentTopic.cards[fmt]) return; // 이 day엔 없는 형식
   currentFormat = fmt;
   isFlipped = false;
 
   // 교실 순간 — 플립 없이 별도 렌더
   if (fmt === 'e') {
-    ['h','a','m','g','e'].forEach(f => {
+    ['h','a','m','g','e','r'].forEach(f => {
       const tab = document.getElementById(`tab-${f}`);
       if (tab) { tab.className = 'fmt-tab'; if (f === 'e') tab.classList.add('active-e'); }
     });
@@ -1279,7 +4483,7 @@ function selectFormat(fmt) {
   document.getElementById('flip-area').style.display = 'block';
 
   // 탭 활성화
-  ['h','a','m','g','e'].forEach(f => {
+  ['h','a','m','g','e','r'].forEach(f => {
     const tab = document.getElementById(`tab-${f}`);
     tab.className = 'fmt-tab';
     if (f === fmt) tab.classList.add(`active-${f}`);
@@ -1303,6 +4507,12 @@ function selectFormat(fmt) {
   const inner = document.getElementById('card-inner');
   inner.classList.remove('flipped');
   document.getElementById('flip-btn').textContent = '💡 생각 펼치기';
+
+  // 지금 보이는 면(앞면)의 실제 높이에 맞춰 카드 박스 크기 재조정
+  // (card-face가 position:absolute라서 내용이 길면 부모 높이가 안 늘어나
+  //  아래 버튼이 본문 중간에 겹치는 문제가 있었음 — 실제 콘텐츠 높이로 보정)
+  const frontH = document.getElementById('card-front').scrollHeight;
+  inner.style.minHeight = Math.max(frontH, 420) + 'px';
 }
 
 function tagStyle(fmt) {
@@ -1311,7 +4521,8 @@ function tagStyle(fmt) {
     a: 'background:rgba(52,211,153,.2);color:#34d399;border:1px solid rgba(52,211,153,.4)',
     m: 'background:rgba(96,165,250,.2);color:#60a5fa;border:1px solid rgba(96,165,250,.4)',
     g: 'background:rgba(251,113,133,.2);color:#fb7185;border:1px solid rgba(251,113,133,.4)',
-    e: 'background:rgba(239,68,68,.2);color:#f87171;border:1px solid rgba(239,68,68,.4)'
+    e: 'background:rgba(239,68,68,.2);color:#f87171;border:1px solid rgba(239,68,68,.4)',
+    r: 'background:rgba(167,139,250,.2);color:#a78bfa;border:1px solid rgba(167,139,250,.4)'
   };
   return styles[fmt];
 }
@@ -1321,6 +4532,9 @@ function flipCard() {
   isFlipped = !isFlipped;
   document.getElementById('card-inner').classList.toggle('flipped', isFlipped);
   document.getElementById('flip-btn').textContent = isFlipped ? '← 문제로 돌아가기' : '💡 생각 펼치기';
+  // 지금 보이는 면(앞/뒤)의 실제 높이에 맞춰 버튼 위치 재조정
+  const h = document.getElementById(isFlipped ? 'card-back' : 'card-front').scrollHeight;
+  document.getElementById('card-inner').style.minHeight = Math.max(h, 420) + 'px';
 }
 
 // ── 초기화 ──
