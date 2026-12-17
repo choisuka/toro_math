@@ -23,11 +23,24 @@
 - 하나의 커밋 = 하나의 논리적 변경 (카드 추가, 버그 수정, 스타일 조정 등)
 - 여러 기능을 한 번에 커밋하지 않는다
 
-## 3. 기술 스택
+## 3. 앱 구조와 기술 스택
+
+사용자 원문(2026-12-18): "초등, 중등, 고등, 정원, 게임이 각각의 파일로 존재하고 index.html은 이것들을 모듈로 불러와 실행하는 파일. 인덱스파일은 마치 온라인 지하철노선도 같은 것"
+
+연결 방식(코드 확인, 2026-12-18): index.html은 각 파일을 링크로 연다(누르면 그 파일로 페이지 이동). 파일 안으로 불러오는 방식(iframe·import)은 아니다.
+
+| 구간 | 파일 |
+|------|------|
+| 홈(노선도) | `index.html` — 아래 파일로 가는 카드 |
+| 초등 | `jewish_math/index.html` |
+| 중등 | `middle.html` (+ `middle_*.js` 7개, `toro_sync.js`) |
+| 고등 | `gongsu1.html`, `gongsu2.html` (`high.html`은 홈에 카드 없음) |
+| 게임 | `games.html` → `games_mid_*.html`, `idea_game/`, 게임 앱 폴더들 |
+| 정원 | 다른 저장소 `choisuka.github.io/focus_game/` (홈 카드는 외부 주소 링크) |
+| 그 밖 | `agora_math/`, `math_blog/`, `print_materials.html` |
 
 | 항목 | 내용 |
 |------|------|
-| 구조 | 단일 파일 앱 (`index.html`) — HTML + CSS + JS 통합 |
 | 프레임워크 | 없음 (Vanilla JS) |
 | 빌드 도구 | 없음 |
 | 폰트 | Google Fonts — Jua, Nanum Gothic |
@@ -38,10 +51,11 @@
 
 `_dev/examprep_reference_*.txt` 파일이 있으면, 문제나 카드를 새로 만들기 전에 **반드시 먼저 Read해서 훑어본다**. 기억이나 짐작으로 "이 정도면 어렵겠지"를 재구성하지 않는다.
 
-- 현재 파일: `examprep_reference_도형의방정식_2026.txt`, `examprep_reference_집합과명제_함수_2026.txt`, `examprep_reference_다항식_2026.txt` (`examprep_reference_gangnam_2026.txt`는 보조자료)
+- 현재 파일: `examprep_reference_도형의방정식_2026.txt`, `examprep_reference_집합과명제_함수_2026.txt`, `examprep_reference_다항식_2026.txt`, `examprep_reference_기본도형_2026.txt`, `examprep_reference_여러가지방정식_2026.txt` (`examprep_reference_gangnam_2026.txt`는 보조자료)
 - 출처: `D:\내신기출`의 실제 학교 기출 hwp 파일을 `pyhwp`(`hwp5txt` CLI)로 텍스트 추출. 강남권 내신 기준, 숫자·수식 일부는 추출 과정에서 유실될 수 있지만 문제 구조·조건 조합 패턴은 실제 그대로다.
+- `D:\내신기출`은 2026-12-13 기준 없음. 지금 기출은 `D:\고등내신기출`, `D:\중등 내신기출` — 작업 전 `D:\수학참고자료\목록.txt` 먼저. `hwp5txt`는 없음(아나콘다 제거), 필요하면 pip로 설치.
 - `.claude/agents/`의 세 에이전트(`toro-variant-generator`, `toro-advanced-generator`, `toro-examprep-generator`)는 이미 이 참고자료를 절차에 반영해 자동으로 읽는다(글롭 패턴이라 새 파일이 추가돼도 별도 수정 없이 인식됨).
-- 새 단원의 참고자료 파일이 필요한데 없다면, 사용자에게 D:\내신기출에서 관련 hwp 파일을 더 추출할지 먼저 확인한다(hwp5txt는 2013~2017년 학교명 표기 파일에서 잘 동작하고, 2018년 이후 코드명 파일은 추출 실패가 잦으니 배치 작업 전 개별 테스트 필요).
+- 새 단원의 참고자료 파일이 필요한데 없다면, 사용자에게 위 D드라이브 기출 폴더에서 관련 hwp 파일을 더 추출할지 먼저 확인한다(hwp5txt는 2013~2017년 학교명 표기 파일에서 잘 동작하고, 2018년 이후 코드명 파일은 추출 실패가 잦으니 배치 작업 전 개별 테스트 필요).
 - 자세한 배경(추출 방법, 신뢰도 패턴, 탐색 안 한 영역)은 memory `project_toro_math.md` 참고.
 
 ## 5. 메모리 파일 관리 기준
