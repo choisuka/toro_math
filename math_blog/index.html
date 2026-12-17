@@ -24,14 +24,17 @@
 <meta property="og:image" content="./icon.svg">
 <!-- 네이버 서치어드바이저 (나중에 인증코드 발급 후 교체) -->
 <!-- <meta name="naver-site-verification" content="여기에_인증코드_입력"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0a0e1a;--card:#111827;--card2:#1a2235;
-  --purple:#7c3aed;--pink:#db2777;--amber:#f59e0b;--blue:#3b82f6;--teal:#14b8a6;
-  --text:#e2e8f0;--muted:#64748b;--border:rgba(255,255,255,.08)}
+  --bg:#11162a;--card:#1a2036;--card2:#232a47;
+  --purple:#a78bfa;--pink:#db2777;--amber:#fbbf24;--blue:#60a5fa;--teal:#2dd4bf;
+  --text:#f1f5f9;--muted:#94a3b8;--border:rgba(255,255,255,.14)}
 html{scroll-behavior:smooth}
-body{font-family:"Segoe UI","Noto Sans KR",sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+body{font-family:'Nanum Gothic',"Noto Sans KR",sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+h1,h2,h3,.jua{font-family:'Jua',sans-serif}
 
 /* ══ NAV ══ */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;
@@ -108,25 +111,24 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;
 .filter-btn:hover{border-color:var(--purple);color:#fff}
 .filter-btn.active{background:rgba(124,58,237,.2);border-color:var(--purple);color:#a78bfa}
 
-.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem}
-.blog-card{background:var(--card);border:1px solid var(--border);border-radius:20px;
-  overflow:hidden;cursor:pointer;transition:all .22s}
-.blog-card:hover{transform:translateY(-4px);border-color:rgba(124,58,237,.4);
-  box-shadow:0 16px 40px rgba(0,0,0,.4)}
-.blog-thumb{height:160px;display:flex;align-items:center;justify-content:center;
-  font-size:4rem;position:relative;overflow:hidden}
-.blog-body{padding:1.25rem}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+@media(max-width:600px){.blog-grid{grid-template-columns:1fr}}
+.blog-card{background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s}
+.blog-card:hover{transform:translateY(-3px);border-color:rgba(124,58,237,.4)}
+.blog-ico{font-size:1.7rem;margin-bottom:5px}
+.blog-body{padding:0}
 .blog-cat{display:inline-block;font-size:.72rem;font-weight:700;padding:.25rem .65rem;
-  border-radius:10px;margin-bottom:.6rem;letter-spacing:.06em}
+  border-radius:10px;margin-bottom:.5rem;letter-spacing:.06em}
 .cat-int{background:rgba(59,130,246,.2);color:#60a5fa}
 .cat-rat{background:rgba(124,58,237,.2);color:#a78bfa}
 .cat-method{background:rgba(20,184,166,.2);color:#2dd4bf}
 .cat-quiz{background:rgba(245,158,11,.2);color:#fbbf24}
-.blog-title{font-size:1rem;font-weight:700;margin-bottom:.5rem;line-height:1.5}
-.blog-preview{font-size:.83rem;color:var(--muted);line-height:1.7;margin-bottom:.9rem;
+.blog-title{font-family:'Jua',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.4rem;line-height:1.4}
+.blog-preview{font-size:.8rem;color:var(--muted);line-height:1.6;margin-bottom:.6rem;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.blog-meta{display:flex;align-items:center;gap:.75rem;font-size:.78rem;color:var(--muted)}
-.blog-likes{margin-left:auto;display:flex;align-items:center;gap:.3rem;
+.blog-meta{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;font-size:.75rem;color:var(--muted)}
+.blog-likes{display:flex;align-items:center;gap:.3rem;
   cursor:pointer;transition:color .15s}
 .blog-likes:hover{color:#f472b6}
 .blog-likes.liked{color:#f472b6}
@@ -325,38 +327,31 @@ footer .f-logo{font-size:1.1rem;font-weight:900;
 <!-- ══ NAV ══ -->
 <nav>
   <div class="nav-inner">
-    <div class="nav-logo" onclick="goSection('home')">🔢 수학여행</div>
-    <div class="nav-links">
-      <button class="nav-link active" onclick="goSection('home')">🏠 홈</button>
-      <button class="nav-link" onclick="goSection('blog')">📝 블로그</button>
-      <button class="nav-link" onclick="goSection('cafe')">☕ 카페</button>
-      <button class="nav-link" onclick="goSection('game')">🎮 게임</button>
-    </div>
-    <button class="nav-game-btn" onclick="goSection('game')">🚀 게임 바로가기</button>
-    <a class="nav-game-btn" href="../index.html" style="margin-left:8px;background:rgba(168,85,247,.2);border-color:rgba(168,85,247,.5);color:#c084fc;text-decoration:none">← 토로매쓰</a>
-    <button onclick="showArtifactCollection()" style="margin-left:4px;padding:.45rem .9rem;border-radius:20px;background:rgba(212,160,23,.12);border:1px solid rgba(212,160,23,.3);color:#fbbf24;font-size:.82rem;cursor:pointer">🏆 <span id="artifact-count-badge">0개</span></button>
-    <button onclick="showLog()" style="padding:.45rem .9rem;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);font-size:.82rem;cursor:pointer">📖</button>
+    <button class="nav-link active" onclick="goSection('game')">🎮 게임</button>
+    <a href="../index.html" style="margin-left:auto;padding:.45rem .9rem;border-radius:20px;background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.4);color:#c084fc;text-decoration:none;font-size:.82rem">← 토로매쓰</a>
+    <button onclick="showArtifactCollection()" style="padding:.45rem .9rem;border-radius:20px;background:rgba(212,160,23,.12);border:1px solid rgba(212,160,23,.3);color:#fbbf24;font-size:.82rem;cursor:pointer">🏆 <span id="artifact-count-badge">0개</span></button>
+    <button onclick="showLog()" style="padding:.45rem .9rem;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);font-size:.82rem;cursor:pointer">📖 일지</button>
   </div>
 </nav>
 
 <!-- ══ HOME ══ -->
 <section id="sec-home" class="section active">
-  <!-- 열기 방법 안내 (파일로 열 때만 보임) -->
-  <div id="open-guide" style="background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);
-    border-radius:14px;margin:72px 1.25rem 0;padding:.85rem 1.1rem;
-    font-size:.85rem;color:#fde68a;display:flex;align-items:center;gap:.6rem">
-    💡 <strong>열기 방법:</strong>
-    이 파일을 <strong>오른쪽 클릭 → 연결 프로그램 → Chrome/Edge/Firefox</strong> 로 여세요.
-    VS Code나 메모장이 아닌 <strong>브라우저</strong>로 열어야 합니다.
-    <button onclick="document.getElementById('open-guide').style.display='none'"
-      style="margin-left:auto;background:none;border:none;color:#fbbf24;cursor:pointer;font-size:1.1rem">✕</button>
-  </div>
   <div class="container">
+    <div style="text-align:center;padding:1rem 0 .5rem">
+      <h1 style="font-size:2.2rem;margin:0;letter-spacing:.02em;
+        background:linear-gradient(135deg,#a78bfa 0%,#2dd4bf 50%,#fb923c 100%);
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+        -webkit-text-stroke:1.5px rgba(10,10,26,.55);
+        filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))">수학여행</h1>
+    </div>
     <!-- 최신 블로그 -->
     <div class="sec-head" style="margin-top:1rem">
       <h2>📝 최신 <span class="grad-text">블로그</span></h2>
     </div>
     <div class="blog-grid" id="home-blog-grid"></div>
+    <div style="text-align:center;margin-top:1.5rem">
+      <button class="btn-outline" onclick="goSection('blog')">📝 블로그 전체 보기 →</button>
+    </div>
 
     <!-- 최근 카페 -->
     <div class="sec-head" style="margin-top:2.5rem">
@@ -373,6 +368,11 @@ footer .f-logo{font-size:1.1rem;font-weight:900;
 <!-- ══ BLOG ══ -->
 <section id="sec-blog" class="section">
   <div class="container">
+    <div style="display:flex;justify-content:center;gap:.5rem;margin:1rem 0">
+      <button class="filter-btn" onclick="goSection('home')">🏠 홈</button>
+      <button class="filter-btn active" onclick="goSection('blog')">📝 블로그</button>
+      <button class="filter-btn" onclick="goSection('cafe')">☕ 카페</button>
+    </div>
     <div class="sec-head">
       <h2>📝 <span class="grad-text">블로그</span></h2>
       <p>📐 정수 · 유리수 전문 학습 공간 — 개념부터 문제풀이까지</p>
@@ -391,6 +391,11 @@ footer .f-logo{font-size:1.1rem;font-weight:900;
 <!-- ══ CAFE ══ -->
 <section id="sec-cafe" class="section">
   <div class="container">
+    <div style="display:flex;justify-content:center;gap:.5rem;margin:1rem 0">
+      <button class="filter-btn" onclick="goSection('home')">🏠 홈</button>
+      <button class="filter-btn" onclick="goSection('blog')">📝 블로그</button>
+      <button class="filter-btn active" onclick="goSection('cafe')">☕ 카페</button>
+    </div>
     <div class="sec-head">
       <h2>☕ <span class="grad-text">카페</span></h2>
       <p>함께 공부하고 질문하는 커뮤니티</p>
@@ -772,6 +777,58 @@ const BLOG_POSTS = [
 </ul>
 <div class="highlight">🎮 게임 '정수 모드 - 어려움'에서 이런 복합 연산 문제가 나와요!</div>
     `
+  },
+  {
+    id:7, cat:'학습법', catClass:'cat-method', emoji:'🧠',
+    bg:'linear-gradient(135deg,#2a1a4a,#150d2e)',
+    title:'메타인지와 공부 계획 — 못하는 공부에서 제대로 하는 공부로',
+    preview:'열심히 하는데 성적이 안 오르나요? 진짜 이유는 노력 부족이 아니라 메타인지 부족과 계획 없음입니다.',
+    date:'2026.03.10', author:'수학여행', readTime:'8분', views:0, likes:0,
+    content:`
+<h3>공부를 못하는 진짜 이유</h3>
+<p>많은 아이가 "열심히 하는데 성적이 오르지 않는다"고 말합니다. 하지만 공부를 못하는 진짜 이유는 노력이 부족해서가 아니라 <strong>두 가지</strong>입니다. 첫째, 자신이 무엇을 아는지, 무엇을 모르는지 분별하지 못하는 것(메타인지 부족). 둘째, 시간과 분량을 조절하는 계획이 없는 것.</p>
+<div class="highlight">"대충 알 것 같아서" 넘어간 부분은 시험장에서 떠오르지 않습니다.</div>
+
+<h3>메타인지란 무엇인가</h3>
+<p>메타인지(metacognition)는 '내가 아는 것과 모르는 것을 아는 능력'입니다. 공부에도 두 층위가 있습니다. 하나는 문제를 푸는 능력(인지)이고, 다른 하나는 "내가 지금 이 문제를 풀 수 있을까?"라고 자신을 관찰하는 능력(메타인지)입니다.</p>
+<p>교육심리학자 짐머만(Zimmerman, 2002)에 따르면 자기조절학습은 <strong>① 계획 → ② 수행 → ③ 자기반성</strong>의 순환으로 이루어집니다. 반대로 메타인지가 약하면 과신 효과(Dunning–Kruger 효과, 1999)로 인해 대충 이해하고도 '알겠다'고 착각합니다.</p>
+
+<h3>우리 아이 신호 진단하기</h3>
+<ul>
+  <li>⚠ 위험 신호: "대충 알겠어" 같은 막연한 표현, 틀린 문제를 고치지 않고 넘김, 공부 시간은 긴데 푼 문제 수는 적음</li>
+  <li>✓ 성장 신호: "이건 아직 어려워"처럼 자신의 상태를 말로 표현, 틀린 문제를 보고 "왜 틀렸는지 알겠다"고 말함</li>
+</ul>
+
+<h3>공부 계획 세우기 4단계</h3>
+<ol>
+  <li><strong>목표 정하기</strong> — '수학 공부'가 아니라 "수학 2단원 문제 20개를 풀 수 있게 된다"처럼 측정 가능하게</li>
+  <li><strong>시간과 분량 나누기</strong> — 하루 30~40분 단위로</li>
+  <li><strong>실행하며 점검하기</strong> — "설명 없이 말할 수 있을까?"를 스스로 질문</li>
+  <li><strong>반성하고 고치기</strong> — 오늘 완료율과 내일 고칠 점을 한 줄씩</li>
+</ol>
+
+<h3>효과가 검증된 공부법 2가지</h3>
+<p><strong>① 분산 연습</strong> — 같은 내용도 며칠에 걸쳐 나누어 반복하면 장기 기억에 훨씬 효과적입니다. 세페다(Cepeda) 등의 메타연구(2006, 184편 논문·317개 실험)가 이를 확인했습니다.</p>
+<p><strong>② 인터리빙</strong> — 같은 유형만 몰아 푸는 것보다 서로 다른 유형을 섞어 푸는 게 시험 성적을 높입니다. 로러 &amp; 테일러(Rohrer &amp; Taylor, 2007)의 수학 실험 결과입니다.</p>
+<div class="formula">예) 단어 100개를 하루에 몰아 외우기보다 매일 20개씩 5일간 / 유형별로 나누지 말고 문제집 순서 그대로 섞어 풀기</div>
+
+<h3>가정에서 쓰는 대화법</h3>
+<ul>
+  <li>"대충 알겠어" → "1분만 설명해 볼래? 막히는 그 부분이 오늘 공부할 곳이야"</li>
+  <li>계획 없이 오래 앉아있을 때 → "오늘 할 것 세 가지만 골라볼까? 30분 단위로 자르면 훨씬 쉬워져"</li>
+  <li>시험을 망쳤을 때 → "어떤 부분이 제일 아쉬웠어? 다음 계획에 어떻게 넣을까?"</li>
+</ul>
+<div class="highlight">핵심: 점수를 탓하면 아이는 '실패를 숨기는 법'을 배웁니다. 부모는 정해주는 사람이 아니라 질문하는 사람이 되세요.</div>
+
+<h3>오늘의 핵심 3줄</h3>
+<ul>
+  <li>공부를 못하는 이유는 노력이 아니라 '무엇을 모르는지 모르는 것'과 '계획 없음'</li>
+  <li>매일 두 질문 — 공부 전 "오늘 뭘 할 거야?", 공부 후 "설명해 볼래?"</li>
+  <li>계획은 하루 30~40분 단위로, 일요일 밤 10분 만에 다음 주 계획</li>
+</ul>
+<div class="highlight">📄 체크리스트와 주간 계획표 양식이 포함된 전체 인쇄용 안내서는 <a href="../print_materials.html" style="color:#a78bfa">공수 인쇄자료 → 학부모 자료</a>에서 받아보실 수 있어요.</div>
+<p style="font-size:.82em;color:#888;margin-top:1rem">참고: Zimmerman (2002) · Cepeda et al. (2006) · Rohrer &amp; Taylor (2007) · Kruger &amp; Dunning (1999)</p>
+    `
   }
 ];
 
@@ -914,21 +971,16 @@ const CAFE_POSTS = [
 function renderBlogCard(p){
   return `
   <div class="blog-card" data-cat="${p.cat}" onclick="openBlog(${p.id})">
-    <div class="blog-thumb" style="background:${p.bg}">
-      <span style="font-size:4.5rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))">${p.emoji}</span>
-    </div>
-    <div class="blog-body">
-      <span class="blog-cat ${p.catClass}">${p.cat}</span>
-      <div class="blog-title">${p.title}</div>
-      <div class="blog-preview">${p.preview}</div>
-      <div class="blog-meta">
-        <span>✍️ ${p.author}</span>
-        <span>📅 ${p.date}</span>
-        <span>⏱️ ${p.readTime}</span>
-        <span class="blog-likes" id="like-${p.id}" onclick="toggleLike(${p.id},event)">
-          ❤️ <span id="lc-${p.id}">${p.likes}</span>
-        </span>
-      </div>
+    <div class="blog-ico">${p.emoji}</div>
+    <span class="blog-cat ${p.catClass}">${p.cat}</span>
+    <div class="blog-title">${p.title}</div>
+    <div class="blog-preview">${p.preview}</div>
+    <div class="blog-meta">
+      <span>✍️ ${p.author}</span>
+      <span>📅 ${p.date}</span>
+      <span class="blog-likes" id="like-${p.id}" onclick="toggleLike(${p.id},event)">
+        ❤️ <span id="lc-${p.id}">${p.likes}</span>
+      </span>
     </div>
   </div>`;
 }
@@ -950,7 +1002,9 @@ function renderCafePost(p){
 
 // 홈 미리보기 (랜덤)
 function shufArr(a){return [...a].sort(()=>Math.random()-.5)}
-document.getElementById('home-blog-grid').innerHTML=shufArr(BLOG_POSTS).slice(0,3).map(renderBlogCard).join('');
+const pinnedPosts=[BLOG_POSTS.find(p=>p.id===7),BLOG_POSTS.find(p=>p.id===5)];
+const restPosts=shufArr(BLOG_POSTS.filter(p=>p.id!==7&&p.id!==5)).slice(0,1);
+document.getElementById('home-blog-grid').innerHTML=[...pinnedPosts,...restPosts].map(renderBlogCard).join('');
 document.getElementById('home-cafe-list').innerHTML=shufArr(CAFE_POSTS).slice(0,4).map(renderCafePost).join('');
 // 전체 그리드
 document.getElementById('blog-grid').innerHTML=BLOG_POSTS.map(renderBlogCard).join('');
