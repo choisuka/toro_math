@@ -360,6 +360,175 @@ body.lm-a .lm-panel .bubble-text,body.lm-a .lm-panel .q-card,body.lm-b .bubble-t
 body.lm-pick-on .screen.active{padding-bottom:64px}
 #lmPick button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#f0f4f8;border-radius:7px;padding:3px 7px;font-size:.62rem;cursor:pointer;font-family:inherit;white-space:nowrap}
 #lmPick button.on{background:#f1c40f;color:#1a1a1a;border-color:#f1c40f;font-weight:700}
+
+/* ══════════════════════════════════════════════════════
+   정수와 유리수 게임 (math_game/phaser_game.html 포팅)
+   — ir- 접두사로 전부 격리, 기존 전역 클래스와 충돌 없음
+══════════════════════════════════════════════════════ */
+.ir-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:1.5rem;margin-bottom:.85rem;backdrop-filter:blur(10px)}
+.ir-title{text-align:center;padding:1.5rem 0 1rem}
+.ir-title h1{font-size:2.2rem;font-weight:900;background:linear-gradient(135deg,#a78bfa,#f472b6,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ir-sec-label{font-size:.72rem;font-weight:700;color:#7c8db0;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.ir-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.ir-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem}
+.ir-sel-btn{border:2px solid rgba(255,255,255,.15);border-radius:13px;background:rgba(255,255,255,.05);color:#ccc;padding:.75rem .5rem;font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;text-align:center;transition:all .18s;line-height:1.5}
+.ir-sel-btn:hover{border-color:#a78bfa;background:rgba(167,139,250,.15);color:#fff}
+.ir-sel-btn.active{border-color:#a78bfa;background:rgba(167,139,250,.25);color:#fff;box-shadow:0 0 16px rgba(167,139,250,.3)}
+.ir-sel-btn .ir-icon{font-size:1.6rem;display:block;margin-bottom:.25rem}
+.ir-sel-btn .ir-sub{font-size:.72rem;color:#94a3b8;margin-top:.15rem}
+.ir-concept-preview{display:none;margin-top:.75rem}
+.ir-concept-preview.show{display:block;animation:irFadeIn .2s ease}
+@keyframes irFadeIn{from{opacity:0}to{opacity:1}}
+.ir-concept-box{background:rgba(251,146,60,.08);border:2px solid rgba(251,146,60,.3);border-radius:16px;padding:1.25rem 1.3rem;animation:irBorderGlow 2.5s ease-in-out infinite}
+@keyframes irBorderGlow{0%,100%{border-color:rgba(251,146,60,.3);box-shadow:none}50%{border-color:rgba(251,146,60,.85);box-shadow:0 0 28px rgba(251,146,60,.35)}}
+.ir-concept-box h4{color:#fb923c;font-size:.95rem;font-weight:800;margin-bottom:.65rem}
+.ir-concept-box .rule{font-size:.84rem;color:#cbd5e1;line-height:2;margin-bottom:.65rem}
+.ir-concept-box .example{background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.3);border-radius:10px;padding:.75rem .9rem;font-size:.85rem;color:#c4b5fd;font-family:monospace;line-height:1.9}
+.ir-start-btn{width:100%;padding:1rem;border:none;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-size:1.1rem;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 4px 24px rgba(124,58,237,.4);transition:all .2s;margin-top:.5rem}
+.ir-start-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(124,58,237,.55)}
+.ir-start-btn:disabled{background:#444;box-shadow:none;cursor:not-allowed;transform:none}
+.ir-game-header{display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem}
+.ir-prog-wrap{flex:1}
+.ir-prog-bar{height:8px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
+.ir-prog-fill{height:100%;background:linear-gradient(90deg,#7c3aed,#a78bfa);border-radius:999px;transition:width .4s ease}
+.ir-prog-label{font-size:.75rem;color:#94a3b8;margin-bottom:.3rem}
+.ir-score-badge{background:linear-gradient(135deg,#f59e0b,#fcd34d);color:#78350f;padding:.3rem .8rem;border-radius:20px;font-weight:800;font-size:.9rem;white-space:nowrap;min-width:80px;text-align:center}
+.ir-streak-badge{background:rgba(251,146,60,.2);border:1px solid rgba(251,146,60,.4);color:#fb923c;padding:.3rem .65rem;border-radius:20px;font-weight:700;font-size:.85rem;white-space:nowrap;display:none}
+.ir-streak-badge.show{display:block}
+.ir-tip-card{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);border-radius:14px;padding:.75rem 1rem;margin-bottom:.75rem;font-size:.82rem;color:#93c5fd;line-height:1.7}
+.ir-tip-card strong{color:#60a5fa}
+.ir-timer-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.85rem}
+.ir-timer-bar{flex:1;height:10px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
+.ir-timer-fill{height:100%;border-radius:999px;transition:width 1s linear,background .4s;background:linear-gradient(90deg,#22c55e,#86efac)}
+.ir-timer-fill.warn{background:linear-gradient(90deg,#f59e0b,#fcd34d)}
+.ir-timer-fill.danger{background:linear-gradient(90deg,#ef4444,#fca5a5)}
+.ir-timer-num{font-size:.85rem;font-weight:700;color:#94a3b8;min-width:2em;text-align:right}
+.ir-prob-card{background:linear-gradient(160deg,#0a0025 0%,#160045 55%,#060015 100%);border:2.5px solid rgba(167,139,250,.45);border-radius:26px;padding:2.4rem 1.5rem 1.6rem;text-align:center;margin-bottom:.85rem;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;box-shadow:0 0 50px rgba(124,58,237,.35),0 0 100px rgba(124,58,237,.15);position:relative}
+.ir-prob-label{font-size:.78rem;font-weight:800;color:#a78bfa;letter-spacing:.14em;text-transform:uppercase}
+.ir-prob-expr{font-size:3rem;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.3rem;line-height:2.2;text-shadow:0 0 24px rgba(167,139,250,.55)}
+.ir-hint-btn{border:2px solid rgba(251,191,36,.55);border-radius:24px;background:rgba(251,191,36,.1);color:#fbbf24;padding:.45rem 1.1rem;font-family:inherit;font-size:.9rem;font-weight:800;cursor:pointer;transition:all .2s;letter-spacing:.03em}
+.ir-hint-btn:hover{background:rgba(251,191,36,.22);transform:scale(1.06)}
+.ir-hint-overlay{display:none;position:fixed;inset:0;z-index:350;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:1rem}
+.ir-hint-overlay.show{display:flex;animation:irOverlayIn .2s ease}
+@keyframes irOverlayIn{from{opacity:0}to{opacity:1}}
+.ir-hint-modal{width:100%;max-width:480px;background:linear-gradient(155deg,#1a1500 0%,#2a2000 55%,#120e00 100%);border:2.5px solid #f59e0b;border-radius:26px;padding:2rem 1.7rem 1.7rem;box-shadow:0 0 55px rgba(245,158,11,.5)}
+.ir-hint-title{text-align:center;font-size:2rem;font-weight:900;color:#fbbf24;margin-bottom:1.2rem}
+.ir-hint-tip{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:14px;padding:.85rem 1rem;font-size:.9rem;color:#fde68a;line-height:1.8;margin-bottom:1rem;text-align:center}
+.ir-hint-rules{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.3rem}
+.ir-hint-rules li{font-size:.95rem;color:#fef3c7;line-height:1.75;padding:.75rem 1rem;background:rgba(245,158,11,.08);border-radius:13px;border-left:4px solid #f59e0b}
+.ir-hint-close{width:100%;padding:1rem;border:none;border-radius:15px;background:linear-gradient(135deg,#d97706,#f59e0b);color:#1a0a00;font-size:1.05rem;font-weight:900;cursor:pointer;font-family:inherit}
+.ir-hint-close:hover{transform:scale(1.05)}
+.ir-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;font-size:.88em;line-height:1.2}
+.ir-ft{border-bottom:2.5px solid currentColor;padding:0 5px 2px;min-width:1.4em;text-align:center}
+.ir-fb{padding:2px 5px 0;min-width:1.4em;text-align:center}
+.ir-ans-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:.7rem}
+.ir-ans-btn{border:2.5px solid rgba(255,255,255,.15);border-radius:14px;background:rgba(255,255,255,.07);color:#fff;padding:1rem .5rem;font-family:inherit;font-size:1.3rem;font-weight:700;cursor:pointer;transition:all .15s;min-height:70px;display:flex;align-items:center;justify-content:center}
+.ir-ans-btn:hover:not(:disabled){border-color:#a78bfa;background:rgba(167,139,250,.2);transform:translateY(-2px)}
+.ir-ans-btn.correct{border-color:#22c55e !important;background:rgba(34,197,94,.2) !important;color:#bbf7d0 !important}
+.ir-ans-btn.wrong{border-color:#ef4444 !important;background:rgba(239,68,68,.2) !important;color:#fecaca !important;animation:irShake .35s ease}
+@keyframes irShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.ir-ans-btn:disabled{cursor:default}
+.ir-feedback{text-align:center;font-size:.95rem;font-weight:700;min-height:1.5rem;margin-bottom:.4rem}
+.ir-feedback.ok{color:#34d399}
+.ir-feedback.ng{color:#f87171}
+.ir-particle{position:fixed;pointer-events:none;font-size:1.5rem;animation:irFloatUp .8s ease forwards;z-index:999}
+@keyframes irFloatUp{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-120px) scale(0);opacity:0}}
+.ir-flash-overlay{position:fixed;inset:0;pointer-events:none;z-index:500;opacity:0}
+.ir-flash-overlay.red{animation:irFlashRed .6s ease forwards}
+.ir-flash-overlay.orange{animation:irFlashOrange .6s ease forwards}
+@keyframes irFlashRed{0%{background:rgba(239,68,68,0);opacity:1}18%{background:rgba(239,68,68,.55)}100%{background:rgba(239,68,68,0);opacity:0}}
+@keyframes irFlashOrange{0%{background:rgba(251,146,60,0);opacity:1}18%{background:rgba(251,146,60,.45)}100%{background:rgba(251,146,60,0);opacity:0}}
+.ir-explain-overlay{display:none;position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:1rem;overflow-y:auto}
+.ir-explain-overlay.show{display:flex;animation:irOverlayIn .2s ease}
+.ir-explain-modal{width:100%;max-width:520px;background:linear-gradient(160deg,#0d0022 0%,#1a004a 55%,#08001a 100%);border:3px solid #ef4444;border-radius:28px;padding:2.25rem 1.8rem 2rem;box-shadow:0 0 60px rgba(239,68,68,.6);margin:auto}
+.ir-wrong-banner{text-align:center;margin-bottom:1.6rem}
+.ir-wrong-x{display:block;font-size:5.5rem;line-height:1.1;filter:drop-shadow(0 0 24px rgba(239,68,68,1))}
+.ir-wrong-title{display:block;font-size:2.8rem;font-weight:900;letter-spacing:-.03em;color:#ef4444;text-shadow:0 0 30px rgba(239,68,68,1)}
+.ir-explain-subtitle{text-align:center;font-size:1.15rem;font-weight:800;color:#a78bfa;margin-bottom:1.3rem;letter-spacing:.06em}
+.ir-explain-steps{list-style:none;display:flex;flex-direction:column;gap:.8rem;margin-bottom:1.6rem}
+.ir-explain-steps li{font-size:1.05rem;color:#e2e8f0;line-height:1.8;padding:.9rem 1.15rem;background:rgba(255,255,255,.07);border-radius:16px;border-left:5px solid #7c3aed;opacity:0;transform:translateX(-40px);animation:irStepIn .45s ease forwards}
+@keyframes irStepIn{to{opacity:1;transform:translateX(0)}}
+.ir-explain-steps .step-num{font-weight:700;color:#a78bfa;margin-right:.35rem}
+.ir-explain-steps li.highlight{background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(239,68,68,.12));border-left-color:#f59e0b;border-left-width:7px;font-size:1.25rem;font-weight:800;color:#fff;padding:1.1rem 1.15rem}
+.ir-explain-steps .step-num.final{color:#f59e0b;font-size:1.3em}
+.ir-explain-steps strong{display:inline-block;color:#fbbf24;font-size:1.15em}
+.ir-next-btn{width:100%;padding:1.2rem;border:none;border-radius:18px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-size:1.2rem;font-weight:900;cursor:pointer;font-family:inherit;letter-spacing:.04em;box-shadow:0 4px 28px rgba(124,58,237,.55)}
+.ir-next-btn:hover{transform:scale(1.05)}
+.ir-result-score{text-align:center;padding:1.5rem;background:linear-gradient(135deg,#7c3aed,#db2777);border-radius:20px;margin-bottom:1rem}
+.ir-result-score .ir-num{font-size:4rem;font-weight:900;color:#fff;line-height:1}
+.ir-result-score .ir-lbl{font-size:.9rem;color:rgba(255,255,255,.75);margin-top:.3rem}
+.ir-result-stats{display:flex;gap:.6rem;margin-bottom:1rem}
+.ir-result-stats .ir-stat{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:.9rem;text-align:center}
+.ir-result-stats .ir-v{font-size:1.6rem;font-weight:800;color:#a78bfa}
+.ir-result-stats .ir-k{font-size:.75rem;color:#64748b;margin-top:.2rem}
+.ir-result-msg{text-align:center;font-size:1.05rem;font-weight:600;color:#e2e8f0;margin-bottom:1rem}
+.ir-result-btns{display:flex;gap:.6rem}
+.ir-result-btns button{flex:1;padding:.9rem;border-radius:13px;border:2px solid;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s}
+.ir-result-btns .ir-btn-main{background:transparent;color:#a78bfa;border-color:#a78bfa}
+.ir-result-btns .ir-btn-retry{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-color:transparent}
+.ir-result-btns button:hover{transform:translateY(-2px)}
+.ir-mistake-list{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem;max-height:250px;overflow-y:auto}
+.ir-mistake-item{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:12px;padding:.75rem 1rem;font-size:.83rem;color:#cbd5e1}
+.ir-mistake-item .ir-mq{font-weight:700;color:#fca5a5;margin-bottom:.2rem}
+.ir-mistake-item .ir-ma{color:#94a3b8}
+.ir-abs-entry-btn{width:100%;padding:.85rem;margin-bottom:.85rem;border:2px solid rgba(45,212,191,.4);border-radius:14px;background:rgba(45,212,191,.08);color:#5eead4;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s}
+.ir-abs-entry-btn:hover{background:rgba(45,212,191,.16);transform:translateY(-2px)}
+.ir-abs-wrap{width:100%;max-width:620px;margin:0 auto}
+.ir-abs-topbar{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}
+.ir-abs-topbar button{background:transparent;border:none;color:#94a3b8;font-family:inherit;font-size:.85rem;cursor:pointer;padding:.4rem 0}
+.ir-abs-progress{flex:1;text-align:right;font-size:.78rem;color:#5eead4;font-weight:700}
+.ir-abs-stage{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:1.4rem 1.3rem;min-height:260px;backdrop-filter:blur(10px)}
+.ir-abs-step{display:none}
+.ir-abs-step.active{display:block;animation:irAbsFadeUp .35s ease}
+.ir-abs-title{font-family:'Jua',sans-serif;font-size:1.05rem;color:#5eead4;margin-bottom:.9rem;line-height:1.5}
+.ir-abs-body{font-size:.92rem;color:#e2e8f0;line-height:1.7;margin-bottom:.9rem}
+.ir-abs-body b{color:#fbbf24}
+.ir-abs-nl{margin:1rem 0}
+.ir-nl-svg{width:100%;height:auto;display:block}
+.ir-nl-dot{transform-box:fill-box;transform-origin:center;opacity:0;animation:irAbsPop .4s ease forwards}
+.ir-nl-marklabel,.ir-nl-arclabel{opacity:0;animation:irAbsFadeUp .4s ease forwards}
+.ir-nl-arc{opacity:0;animation:irAbsFadeUp .5s ease forwards}
+.ir-abs-choices{display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0}
+.ir-abs-choice{padding:.7rem 1.1rem;border-radius:12px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#e2e8f0;font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;transition:all .15s}
+.ir-abs-choice:hover{border-color:#5eead4;transform:translateY(-1px)}
+.ir-abs-choice.ir-abs-sel{border-color:#60a5fa;background:rgba(96,165,250,.18)}
+.ir-abs-choice.ir-abs-right{border-color:#34d399;background:rgba(52,211,153,.2);color:#6ee7b7}
+.ir-abs-choice.ir-abs-wrong{border-color:#f87171;background:rgba(248,113,113,.15);color:#fca5a5}
+.ir-abs-feedback{display:none;margin:.8rem 0;padding:.8rem 1rem;border-radius:12px;font-size:.86rem;line-height:1.6;font-weight:600}
+.ir-abs-feedback.show{display:block}
+.ir-abs-feedback.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);color:#6ee7b7}
+.ir-abs-feedback.ng{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);color:#fca5a5}
+.ir-abs-reveal{display:none}
+.ir-abs-reveal.show{display:block;animation:irAbsFadeUp .3s ease}
+.ir-abs-table{width:100%;border-collapse:collapse;margin:.9rem 0;font-size:.86rem}
+.ir-abs-table th,.ir-abs-table td{border:1px solid rgba(255,255,255,.15);padding:.55rem .5rem;text-align:center;color:#e2e8f0}
+.ir-abs-table th{background:rgba(94,234,212,.1);color:#5eead4;font-weight:700}
+.ir-abs-table td.ir-abs-hi{color:#fbbf24;font-weight:700}
+.ir-abs-qrow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.7rem 0;font-size:.9rem;color:#e2e8f0}
+.ir-abs-input{width:64px;padding:.45rem .5rem;border-radius:9px;border:2px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff;font-family:inherit;font-size:.9rem;text-align:center}
+.ir-abs-input.ir-abs-input-ok{border-color:#34d399}
+.ir-abs-input.ir-abs-input-ng{border-color:#f87171}
+.ir-abs-grid4{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:.9rem 0}
+.ir-abs-negflag{color:#fbbf24;font-weight:800}
+.ir-abs-negsign{display:inline-block;color:#fff;background:#dc2626;padding:0 .4rem;border-radius:6px;margin-right:2px;font-weight:900;animation:irAbsPop .35s ease}
+.ir-abs-negnote{display:block;margin-top:.35rem;font-size:.8rem;color:#94a3b8;font-weight:500}
+.ir-abs-signtag{display:inline-block;padding:.15rem .55rem;border-radius:8px;font-weight:800;font-size:.85rem}
+.ir-abs-signtag.neg{background:rgba(248,113,113,.18);color:#fca5a5}
+.ir-abs-signtag.pos{background:rgba(96,165,250,.18);color:#93c5fd}
+.ir-abs-statsbar{display:flex;gap:1.1rem;justify-content:center;margin-bottom:.9rem;font-size:.9rem;font-weight:800}
+.ir-abs-statsbar .xp{color:#fbbf24}
+.ir-abs-statsbar .streak{color:#fb923c}
+.ir-abs-statsbar .hearts{letter-spacing:1px}
+.ir-abs-excard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:.9rem 1rem;margin-bottom:.7rem}
+.ir-abs-excard-h{font-weight:800;color:#5eead4;margin-bottom:.4rem;font-size:.95rem}
+.ir-abs-excard-b{font-size:.85rem;line-height:1.7;color:#e2e8f0}
+.ir-abs-flagbox{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);border-radius:12px;padding:.8rem 1rem;margin-bottom:.9rem;font-size:.85rem;line-height:1.7;color:#e2e8f0}
+.ir-abs-nav{display:flex;justify-content:space-between;gap:.7rem;margin-top:1rem}
+.ir-abs-nav button{flex:1;padding:.85rem;border-radius:13px;border:2px solid #5eead4;background:transparent;color:#5eead4;font-family:inherit;font-size:.92rem;font-weight:700;cursor:pointer;transition:all .2s}
+.ir-abs-nav button:hover{background:rgba(94,234,212,.12)}
+.ir-abs-nav button:disabled{opacity:.35;cursor:not-allowed}
+@keyframes irAbsPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes irAbsFadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 </style>
 </head>
 <body>
@@ -417,6 +586,11 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
         <div class="name" style="color:#a5b4fc;font-size:.9rem;margin-top:6px;text-align:center">소인수분해의 동굴</div>
         <div class="desc" style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:3px">소수로 쪼개기 · 수학의 원자</div>
       </div>
+      <div class="topic-card" onclick="showScreen('intrat-hub')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(147,197,253,.3);background:linear-gradient(155deg,#071320,#0d1e30)">
+        <div class="ico" style="font-size:2.2rem">❄️</div>
+        <div class="name" style="color:#93c5fd;font-size:.9rem;margin-top:6px;text-align:center">정수와 유리수의 얼음 협곡</div>
+        <div class="desc" style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:3px">영상과 영하, 부호의 세계</div>
+      </div>
       <div class="topic-card" onclick="showScreen('equation-hub')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(168,85,247,.3);background:linear-gradient(155deg,#120820,#1c0f2e)">
         <div class="ico" style="font-size:2.2rem">⚖️</div>
         <div class="name" style="color:#d8b4fe;font-size:.9rem;margin-top:6px;text-align:center">방정식의 천칭 사원</div>
@@ -432,7 +606,41 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
         <div class="name" style="color:#86efac;font-size:.9rem;margin-top:6px;text-align:center">평균·가능성의 안개 등대</div>
         <div class="desc" style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:3px">초5에서 처음 배웠어요</div>
       </div>
+      <div class="topic-card" onclick="showScreen('func-hub')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(52,211,153,.3);background:linear-gradient(155deg,#05181a,#0b2426)">
+        <div class="ico" style="font-size:2.2rem">📈</div>
+        <div class="name" style="color:#34d399;font-size:.9rem;margin-top:6px;text-align:center">함수</div>
+        <div class="desc" style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:3px">좌표평면 · 정비례 · 반비례</div>
+      </div>
     </div>
+  </div>
+</div>
+
+<div id="func-hub" class="screen">
+  <div style="width:100%;max-width:620px">
+    <div class="nav-bar" style="max-width:620px">
+      <button class="nav-back" onclick="goBack()">← 중1 대수</button>
+      <h2 style="flex:1;font-family:'Jua',sans-serif;font-size:.95rem;text-align:center;color:#34d399">📈 함수</h2>
+      <div style="width:60px"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+      <div class="topic-card" onclick="showScreen('func-why')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.1)">
+        <div class="ico" style="font-size:2.2rem">🤔</div>
+        <div class="name" style="color:#34d399;font-size:.9rem;margin-top:6px;text-align:center">왜 함수?</div>
+        <div class="desc" style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:3px">보고 · 움직여 보고 · 맞혀 보기</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="func-why" class="screen">
+  <div style="width:100%;max-width:620px">
+    <div class="nav-bar" style="max-width:620px">
+      <button class="nav-back" onclick="goBack()">← 함수</button>
+      <h2 style="flex:1;font-family:'Jua',sans-serif;font-size:.95rem;text-align:center;color:#34d399">🤔 왜 함수?</h2>
+      <div style="width:60px"></div>
+    </div>
+    <iframe src="https://github.serion.dev/" title="왜 함수?" loading="lazy" style="display:block;width:100%;height:78vh;border:0;border-radius:12px;background:#fff"></iframe>
+    <div style="text-align:center;margin-top:8px"><a href="https://github.serion.dev/" target="_blank" rel="noopener" style="font-size:.78rem;color:#94a3b8">화면이 작으면 새 창으로 열기 ↗</a></div>
   </div>
 </div>
 
@@ -742,6 +950,385 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 </div>
 
 <!-- ══════════════════════════════════
+     정수와 유리수 허브 (math_game/phaser_game.html 포팅)
+══════════════════════════════════ -->
+<div id="intrat-hub" class="screen">
+  <div style="width:100%;max-width:620px">
+    <div class="nav-bar" style="max-width:620px">
+      <button class="nav-back" onclick="goBack()">← 수학여행</button>
+      <h2 style="flex:1;font-family:'Jua',sans-serif;font-size:.95rem;text-align:center;color:#93c5fd">❄️ 정수와 유리수의 얼음 협곡</h2>
+      <div style="width:60px"></div>
+    </div>
+    <button class="ir-abs-entry-btn" onclick="irAbsOpen()">📖 먼저, 절댓값이 뭔지 보기</button>
+    <div class="ir-card">
+      <div class="ir-sec-label">📚 학습 유형</div>
+      <div class="ir-grid2" style="margin-bottom:.85rem">
+        <button class="ir-sel-btn" id="ir-btn-int" onclick="irPickMode('int')">
+          <span class="ir-icon">🔢</span>정수 연산<div class="ir-sub">+ − × ÷ 음수 포함</div>
+        </button>
+        <button class="ir-sel-btn" id="ir-btn-rat" onclick="irPickMode('rat')">
+          <span class="ir-icon">🔣</span>유리수 연산<div class="ir-sub">분수 + − × ÷</div>
+        </button>
+      </div>
+      <div class="ir-sec-label">⚡ 난이도</div>
+      <div class="ir-grid3" style="margin-bottom:.85rem">
+        <button class="ir-sel-btn" id="ir-btn-easy" onclick="irPickDiff('easy')"><span class="ir-icon">😊</span>쉬움</button>
+        <button class="ir-sel-btn" id="ir-btn-medium" onclick="irPickDiff('medium')"><span class="ir-icon">🤔</span>보통</button>
+        <button class="ir-sel-btn" id="ir-btn-hard" onclick="irPickDiff('hard')"><span class="ir-icon">🔥</span>어려움</button>
+      </div>
+      <div class="ir-concept-preview" id="ir-concept-preview">
+        <div class="ir-concept-box" id="ir-concept-box"></div>
+      </div>
+      <button class="ir-start-btn" id="ir-start-btn" onclick="irStartGame()" disabled>🚀 게임 시작!</button>
+    </div>
+  </div>
+</div>
+
+<div id="ir-absconcept" class="screen">
+  <div class="ir-abs-wrap">
+    <div class="ir-abs-topbar">
+      <button onclick="goBack()">← 뒤로</button>
+      <div class="ir-abs-progress"><span id="ir-abs-step-num">1</span> / 16</div>
+    </div>
+    <div class="ir-abs-stage">
+
+      <div class="ir-abs-step active" data-n="1">
+        <div class="ir-abs-title">오늘은 <b>절댓값</b>이 뭔지 알아볼 거야.</div>
+        <div class="ir-abs-body">음수가 섞인 계산을 할 때 꼭 필요한 개념이야. 하나씩 차근차근 보자.</div>
+      </div>
+
+      <div class="ir-abs-step" data-n="2">
+        <div class="ir-abs-title">절댓값이란?</div>
+        <div class="ir-abs-body">어떤 수가 <b>0으로부터 얼마나 떨어져 있는지</b>를 나타내는 거야.<br>기호는 <b>| |</b> (절댓값 기호)를 써.<br>예를 들어 5의 절댓값은 <b>|5|</b>라고 써.</div>
+      </div>
+
+      <div class="ir-abs-step" data-n="3">
+        <div class="ir-abs-title">수직선으로 보면?</div>
+        <div class="ir-abs-body">−5와 +5를 수직선에 찍어보면...</div>
+        <div class="ir-abs-nl" id="ir-abs-nl-3"></div>
+        <div class="ir-abs-body">둘 다 0에서 <b>5칸</b> 떨어져 있어! 방향(부호)은 다르지만 거리는 같아.<br><b>|−5| = 5</b>, <b>|5| = 5</b></div>
+      </div>
+
+      <div class="ir-abs-step" data-n="4">
+        <div class="ir-abs-title">온도로 생각하면?</div>
+        <div class="ir-abs-body">🌡️ 영하 5도와 영상 5도는 반대 방향(춥다/덥다)이지만, 0도로부터 <b>춥거나 더운 정도(거리)</b>는 똑같이 5야.<br>이게 바로 절댓값이야 — 방향은 무시하고 <b>거리</b>만 보는 것.</div>
+      </div>
+
+      <div class="ir-abs-step" data-n="5" id="ir-abs-step5">
+        <div class="ir-abs-title">문제: <b>|−8|</b>은 얼마일까?</div>
+        <div class="ir-abs-choices">
+          <button class="ir-abs-choice" onclick="irAbsCheck5(8,this)">8</button>
+          <button class="ir-abs-choice" onclick="irAbsCheck5(-8,this)">−8</button>
+          <button class="ir-abs-choice" onclick="irAbsCheck5(0,this)">0</button>
+          <button class="ir-abs-choice" onclick="irAbsCheck5(16,this)">16</button>
+        </div>
+        <div class="ir-abs-feedback" id="ir-abs-fb5"></div>
+        <div class="ir-abs-reveal" id="ir-abs-reveal5">
+          <div class="ir-abs-nl" id="ir-abs-nl-5"></div>
+        </div>
+        <div style="margin-top:14px"><div style="display:flex;gap:8px;align-items:stretch">
+          <button type="button" class="btn btn-ghost" style="flex:1 1 0;width:auto;min-width:0;padding:11px 8px" onclick="mrAsk('irabs','abs8')">📌 이 문제를 나중에 다시 풀어 볼까요?</button>
+        </div><div id="rvq-irabs-abs8"></div></div>
+      </div>
+
+      <div class="ir-abs-step" data-n="6" id="ir-abs-step6">
+        <div class="ir-abs-title">그럼 <b>|−3| = −3</b> 일까?</div>
+        <div class="ir-abs-choices">
+          <button class="ir-abs-choice" onclick="irAbsCheck6(true,this)">맞다 (−3)</button>
+          <button class="ir-abs-choice" onclick="irAbsCheck6(false,this)">아니다</button>
+        </div>
+        <div class="ir-abs-feedback" id="ir-abs-fb6"></div>
+        <div class="ir-abs-reveal" id="ir-abs-reveal6">
+          <div class="ir-abs-nl" id="ir-abs-nl-6"></div>
+        </div>
+        <div style="margin-top:14px"><div style="display:flex;gap:8px;align-items:stretch">
+          <button type="button" class="btn btn-ghost" style="flex:1 1 0;width:auto;min-width:0;padding:11px 8px" onclick="mrAsk('irabs','neg3eq')">📌 이 문제를 나중에 다시 풀어 볼까요?</button>
+        </div><div id="rvq-irabs-neg3eq"></div></div>
+      </div>
+
+      <div class="ir-abs-step" data-n="7">
+        <div class="ir-abs-title">핵심 정리</div>
+        <div class="ir-abs-body">절댓값은 <b>항상 0 또는 양수</b>야. 절대 음수가 될 수 없어.<br>음수의 절댓값도 거리이기 때문에 양수가 돼. (|−3| = 3, |−100| = 100)</div>
+      </div>
+
+      <div class="ir-abs-step" data-n="8">
+        <div class="ir-abs-title">연습: 절댓값이 <b>7</b>인 수를 모두 찾아보자!</div>
+        <div class="ir-abs-choices" id="ir-abs-checklist">
+          <button class="ir-abs-choice" data-v="-7" onclick="irAbsToggle8(this)">−7</button>
+          <button class="ir-abs-choice" data-v="4" onclick="irAbsToggle8(this)">4</button>
+          <button class="ir-abs-choice" data-v="-2" onclick="irAbsToggle8(this)">−2</button>
+          <button class="ir-abs-choice" data-v="9" onclick="irAbsToggle8(this)">9</button>
+          <button class="ir-abs-choice" data-v="-9" onclick="irAbsToggle8(this)">−9</button>
+          <button class="ir-abs-choice" data-v="2" onclick="irAbsToggle8(this)">2</button>
+          <button class="ir-abs-choice" data-v="7" onclick="irAbsToggle8(this)">7</button>
+          <button class="ir-abs-choice" data-v="0" onclick="irAbsToggle8(this)">0</button>
+        </div>
+        <button class="ir-abs-choice" onclick="irAbsCheck8()">채점</button>
+        <div class="ir-abs-feedback" id="ir-abs-fb8"></div>
+      </div>
+
+      <div class="ir-abs-step" data-n="9" id="ir-abs-step9">
+        <div class="ir-abs-title">그런데 숫자 대신 <b>문자</b>로 나오면?</div>
+        <div class="ir-abs-body">a의 절댓값, <b>|a|</b>는 얼마일까? a 앞에 −가 없으니까... 항상 |a| = a일까?</div>
+        <div class="ir-abs-choices">
+          <button class="ir-abs-choice" onclick="irAbsCheck9(true,this)">맞다 (항상 |a|=a)</button>
+          <button class="ir-abs-choice" onclick="irAbsCheck9(false,this)">아니다</button>
+        </div>
+        <div class="ir-abs-feedback" id="ir-abs-fb9"></div>
+        <div class="ir-abs-reveal" id="ir-abs-reveal9">
+          <div class="ir-abs-body">반례: <b>a = −3</b>이라면? |a| = |−3| = 3. 그런데 a는 −3이니까 <b>3 ≠ a</b>, 오히려 <b>3 = −a</b>!</div>
+          <div class="ir-abs-nl" id="ir-abs-nl-9"></div>
+          <div class="ir-abs-body"><b>a 앞에 −가 있고 없고는 중요하지 않아. a가 양수인지 음수인지가 중요해.</b><br>a ≥ 0이면 |a| = a / a &lt; 0이면 |a| = −a</div>
+        </div>
+        <div style="margin-top:14px"><div style="display:flex;gap:8px;align-items:stretch">
+          <button type="button" class="btn btn-ghost" style="flex:1 1 0;width:auto;min-width:0;padding:11px 8px" onclick="mrAsk('irabs','litA')">📌 이 문제를 나중에 다시 풀어 볼까요?</button>
+        </div><div id="rvq-irabs-litA"></div></div>
+      </div>
+
+      <div class="ir-abs-step" data-n="10">
+        <div class="ir-abs-title">직접 해봐야 확실해지지!</div>
+        <div class="ir-abs-body">a에 여러 숫자를 넣어보면서 |a|가 뭔지 눈으로 확인해보자.</div>
+        <div class="ir-abs-choices" id="ir-abs-dynpicks">
+          <button class="ir-abs-choice" onclick="irAbsDynSet(-7,this)">a = −7</button>
+          <button class="ir-abs-choice" onclick="irAbsDynSet(-3,this)">a = −3</button>
+          <button class="ir-abs-choice" onclick="irAbsDynSet(-1,this)">a = −1</button>
+          <button class="ir-abs-choice" onclick="irAbsDynSet(0,this)">a = 0</button>
+          <button class="ir-abs-choice" onclick="irAbsDynSet(2,this)">a = 2</button>
+          <button class="ir-abs-choice" onclick="irAbsDynSet(5,this)">a = 5</button>
+          <button class="ir-abs-choice" onclick="irAbsDynSet(8,this)">a = 8</button>
+        </div>
+        <div class="ir-abs-qrow">직접 입력: <input type="text" id="ir-abs-dyn-input" class="ir-abs-input" inputmode="numeric" style="width:80px"> <button class="ir-abs-choice" onclick="irAbsDynCustom()">확인</button></div>
+        <div id="ir-abs-dyn-reveal" style="display:none;margin-top:.6rem">
+          <div class="ir-abs-nl" id="ir-abs-nl-dyn"></div>
+          <div class="ir-abs-body" id="ir-abs-dyn-text"></div>
+        </div>
+      </div>
+
+      <div class="ir-abs-step" data-n="11" id="ir-abs-step10">
+        <div class="ir-abs-title">그럼 <b>|−a| = a</b>일까?</div>
+        <div class="ir-abs-body">−가 붙어 있으니까 이번엔 음수... 아닐까?</div>
+        <div class="ir-abs-choices">
+          <button class="ir-abs-choice" onclick="irAbsCheck10(true,this)">맞다 (항상 |−a|=a)</button>
+          <button class="ir-abs-choice" onclick="irAbsCheck10(false,this)">아니다</button>
+        </div>
+        <div class="ir-abs-feedback" id="ir-abs-fb10"></div>
+        <div class="ir-abs-reveal" id="ir-abs-reveal10">
+          <div class="ir-abs-body"><b>먼저 −a 자체의 부호부터 보자.</b> −a는 항상 음수가 아니야 — a가 양수면 −a는 음수, a가 음수면 −a는 양수가 돼.</div>
+          <table class="ir-abs-table">
+            <tr><th></th><th>a = 3 (양수)</th><th>a = −3 (음수)</th></tr>
+            <tr><td>−a</td><td><span class="ir-abs-signtag neg">−3 → 음수</span></td><td><span class="ir-abs-signtag pos">3 → 양수</span></td></tr>
+            <tr><td>|−a|</td><td class="ir-abs-hi">3</td><td class="ir-abs-hi">3</td></tr>
+          </table>
+          <div class="ir-abs-body">봤지? <b>−a는 양수일 때도 있고 음수일 때도 있어.</b> a의 부호에 따라 달라지는 거야 — "−가 붙었으니 무조건 음수"가 아니야.<br>그런데 그 −a를 절댓값으로 한 번 더 싸면(|−a|), 둘 다 결과가 <b>3</b>으로 똑같아져.<br><b>|−a| = |a|</b> (언제나 성립)</div>
+        </div>
+        <div style="margin-top:14px"><div style="display:flex;gap:8px;align-items:stretch">
+          <button type="button" class="btn btn-ghost" style="flex:1 1 0;width:auto;min-width:0;padding:11px 8px" onclick="mrAsk('irabs','litNegA')">📌 이 문제를 나중에 다시 풀어 볼까요?</button>
+        </div><div id="rvq-irabs-litNegA"></div></div>
+      </div>
+
+      <div class="ir-abs-step" data-n="12">
+        <div class="ir-abs-title">가장 중요한 함정 정리</div>
+        <div class="ir-abs-body">− 기호를 보고 판단하지 마. <b>a에 실제로 어떤 수가 들어있는지</b>를 봐야 해.</div>
+        <table class="ir-abs-table">
+          <tr><th>a의 값</th><th>a</th><th>−a</th><th>|a|</th><th>|−a|</th></tr>
+          <tr><td>a &gt; 0 (예: 3)</td><td>3</td><td>−3</td><td class="ir-abs-hi">3</td><td class="ir-abs-hi">3</td></tr>
+          <tr><td>a = 0</td><td>0</td><td>0</td><td class="ir-abs-hi">0</td><td class="ir-abs-hi">0</td></tr>
+          <tr><td>a &lt; 0 (예: −3)</td><td>−3</td><td>3</td><td class="ir-abs-hi">3</td><td class="ir-abs-hi">3</td></tr>
+        </table>
+        <div class="ir-abs-body">겉모습(기호)이 아니라 <b>실제 부호</b>로 판단해야 해.</div>
+      </div>
+
+      <div class="ir-abs-step" data-n="13">
+        <div class="ir-abs-title">마지막 연습!</div>
+        <div class="ir-abs-body">이번엔 숫자를 넣지 않고, <b>범위</b>만 보고 문자 그대로 답해보자.</div>
+        <div class="ir-abs-body"><b>a &lt; 0</b>일 때:</div>
+        <div class="ir-abs-qrow">|a| =
+          <button class="ir-abs-choice" data-ans="a" onclick="irAbsSym('r1a',this)">a</button>
+          <button class="ir-abs-choice" data-ans="-a" onclick="irAbsSym('r1a',this)">−a</button>
+        </div>
+        <div class="ir-abs-qrow">|−a| =
+          <button class="ir-abs-choice" data-ans="a" onclick="irAbsSym('r1b',this)">a</button>
+          <button class="ir-abs-choice" data-ans="-a" onclick="irAbsSym('r1b',this)">−a</button>
+        </div>
+        <div class="ir-abs-feedback" id="ir-abs-fb13r1"></div>
+
+        <div id="ir-abs-row2" style="display:none;margin-top:1rem">
+          <div class="ir-abs-body"><b>a &gt; 0</b>일 때:</div>
+          <div class="ir-abs-qrow">|a| =
+            <button class="ir-abs-choice" data-ans="a" onclick="irAbsSym('r2a',this)">a</button>
+            <button class="ir-abs-choice" data-ans="-a" onclick="irAbsSym('r2a',this)">−a</button>
+          </div>
+          <div class="ir-abs-qrow">|−a| =
+            <button class="ir-abs-choice" data-ans="a" onclick="irAbsSym('r2b',this)">a</button>
+            <button class="ir-abs-choice" data-ans="-a" onclick="irAbsSym('r2b',this)">−a</button>
+          </div>
+          <div class="ir-abs-feedback" id="ir-abs-fb13r2"></div>
+        </div>
+
+        <div id="ir-abs-row3" style="display:none;margin-top:1rem">
+          <div class="ir-abs-body">그럼 반대로 — a가 <b>어떤 수</b>일 때 <b>|a| = −a</b>가 성립할까? (해당하는 경우를 <b>모두</b> 골라봐)</div>
+          <div class="ir-abs-choices" id="ir-abs-12c-choices">
+            <button class="ir-abs-choice" data-v="pos" onclick="irAbsToggle12c(this)">a &gt; 0 → −a &lt; 0</button>
+            <button class="ir-abs-choice" data-v="zero" onclick="irAbsToggle12c(this)">a = 0 → −a = 0</button>
+            <button class="ir-abs-choice" data-v="neg" onclick="irAbsToggle12c(this)">a &lt; 0 → −a &gt; 0</button>
+          </div>
+          <button class="ir-abs-choice" onclick="irAbsCheck12c()">채점</button>
+          <div class="ir-abs-feedback" id="ir-abs-fb12c"></div>
+        </div>
+
+        <div id="ir-abs-done" style="display:none;margin-top:1rem">
+          <div class="ir-abs-body">🎉 끝! 핵심만 다시: <b>겉모습(− 기호)이 아니라 a의 실제 부호를 봐야 해.</b></div>
+          <button class="ir-abs-choice" onclick="irAbsNext()">다음: 범위로 식 간단히 연습 →</button>
+        </div>
+      </div>
+
+      <div class="ir-abs-step" data-n="14">
+        <div class="ir-abs-title">예제: 6가지 유형 풀이 먼저 보기</div>
+        <div class="ir-abs-flagbox">
+          <b style="color:#fbbf24">🔥 심화 — 사실 고1 과정 내용이에요!</b><br>
+          원래 중1보다 높은 학년에서 배우지만, <b>원리(기준점 찾기 → 범위로 부호 판단 → 벗기기)</b>만 알면 충분히 할 수 있어서 여기 넣었어.
+        </div>
+        <div class="ir-abs-body">다음 쪽에서 연습하기 전에, 각 유형이 어떻게 풀리는지 먼저 보자.</div>
+        <div id="ir-abs-excards">
+          <div class="ir-abs-excard">
+            <div class="ir-abs-excard-h">1. a − 1</div>
+            <div class="ir-abs-excard-b"><b>a &lt; 1</b>일 때, <b>a − 1</b>의 부호는?<br>a &lt; 1 → (양쪽에서 1을 빼면) a − 1 &lt; 1 − 1 = 0 → <b>음수</b><br>그러므로 |a − 1| = −(a − 1) = <b>−a + 1</b></div>
+          </div>
+          <div class="ir-abs-excard">
+            <div class="ir-abs-excard-h">2. a + 2</div>
+            <div class="ir-abs-excard-b"><b>a &gt; −2</b>일 때, <b>a + 2</b>의 부호는?<br>a &gt; −2 → (양쪽에 2를 더하면) a + 2 &gt; −2 + 2 = 0 → <b>양수</b><br>그러므로 |a + 2| = <b>a + 2</b> (그대로)</div>
+          </div>
+          <div class="ir-abs-excard">
+            <div class="ir-abs-excard-h">3. 2a − 4</div>
+            <div class="ir-abs-excard-b"><b>a &lt; 2</b>일 때, <b>2a − 4</b>의 부호는?<br>a &lt; 2 → (양쪽에 2를 곱하면) 2a &lt; 4 → (양쪽에서 4를 빼면) 2a − 4 &lt; 0 → <b>음수</b><br>그러므로 |2a − 4| = −(2a − 4) = <b>−2a + 4</b></div>
+          </div>
+          <div class="ir-abs-excard">
+            <div class="ir-abs-excard-h">4. 3a + 6</div>
+            <div class="ir-abs-excard-b"><b>a &gt; −2</b>일 때, <b>3a + 6</b>의 부호는?<br>a &gt; −2 → (양쪽에 3을 곱하면) 3a &gt; −6 → (양쪽에 6을 더하면) 3a + 6 &gt; 0 → <b>양수</b><br>그러므로 |3a + 6| = <b>3a + 6</b> (그대로)</div>
+          </div>
+          <div class="ir-abs-excard">
+            <div class="ir-abs-excard-h">5. 2a − 5</div>
+            <div class="ir-abs-excard-b"><b>a &gt; 5/2</b>일 때, <b>2a − 5</b>의 부호는?<br>a &gt; 5/2 → (양쪽에 2를 곱하면) 2a &gt; 5 → (양쪽에서 5를 빼면) 2a − 5 &gt; 0 → <b>양수</b><br>그러므로 |2a − 5| = <b>2a − 5</b> (그대로)</div>
+          </div>
+          <div class="ir-abs-excard">
+            <div class="ir-abs-excard-h">6. 2a + 3</div>
+            <div class="ir-abs-excard-b"><b>a &lt; −3/2</b>일 때, <b>2a + 3</b>의 부호는?<br>a &lt; −3/2 → (양쪽에 2를 곱하면) 2a &lt; −3 → (양쪽에 3을 더하면) 2a + 3 &lt; 0 → <b>음수</b><br>그러므로 |2a + 3| = −(2a + 3) = <b>−2a − 3</b></div>
+          </div>
+        </div>
+        <div class="ir-abs-body">다음 쪽에서 직접 풀어보자!</div>
+      </div>
+
+      <div class="ir-abs-step" data-n="15">
+        <div class="ir-abs-title">연습: 범위가 있으면 절댓값을 간단히 할 수 있어!</div>
+        <div class="ir-abs-statsbar" id="ir-abs-statsbar"></div>
+        <div class="ir-abs-body">레벨을 골라봐 (헷갈리는 짝끼리 묶어놨어):</div>
+        <div class="ir-abs-choices" id="ir-abs-lvl-btns"></div>
+        <button class="ir-abs-choice" onclick="irAbsExReroll()" style="margin-top:.5rem">🔄 같은 레벨, 다른 범위로 다시</button>
+
+        <div class="ir-abs-body" id="ir-abs-ex-prob" style="margin-top:1rem"></div>
+        <div class="ir-abs-body" id="ir-abs-ex-pairnote" style="font-size:.8rem;color:#5eead4;margin-top:-.4rem"></div>
+        <div class="ir-abs-choices" id="ir-abs-ex-signchoices">
+          <button class="ir-abs-choice" onclick="irAbsExSign('pos',this)">양수 (+)</button>
+          <button class="ir-abs-choice" onclick="irAbsExSign('neg',this)">음수 (−)</button>
+        </div>
+        <div class="ir-abs-feedback" id="ir-abs-ex-fb1"></div>
+
+        <div id="ir-abs-ex-step2" style="display:none;margin-top:.9rem">
+          <div class="ir-abs-body" id="ir-abs-ex-q2"></div>
+          <div class="ir-abs-choices" id="ir-abs-ex-simchoices"></div>
+          <div class="ir-abs-feedback" id="ir-abs-ex-fb2"></div>
+        </div>
+        <div style="margin-top:14px"><div style="display:flex;gap:8px;align-items:stretch">
+          <button type="button" class="btn btn-ghost" style="flex:1 1 0;width:auto;min-width:0;padding:11px 8px" onclick="mrAsk('irabs','rangeprob')">📌 이 문제를 나중에 다시 풀어 볼까요?</button>
+        </div><div id="rvq-irabs-rangeprob"></div></div>
+      </div>
+
+      <div class="ir-abs-step" data-n="16">
+        <div class="ir-abs-title">✍️ 오늘 배운 것 적기</div>
+        <div id="ir-abs-notecard"></div>
+      </div>
+
+    </div>
+    <div class="ir-abs-nav">
+      <button id="ir-abs-prev" onclick="irAbsPrev()" disabled>← 이전</button>
+      <button id="ir-abs-next" onclick="irAbsNext()">다음 →</button>
+    </div>
+  </div>
+</div>
+
+<div id="ir-game" class="screen">
+  <div style="width:100%;max-width:620px">
+    <div class="ir-game-header">
+      <div class="ir-prog-wrap">
+        <div class="ir-prog-label" id="ir-prog-label">1 / 10</div>
+        <div class="ir-prog-bar"><div class="ir-prog-fill" id="ir-prog-fill" style="width:0%"></div></div>
+      </div>
+      <div class="ir-score-badge" id="ir-score-badge">⭐ 0</div>
+      <div class="ir-streak-badge" id="ir-streak-badge">🔥 0</div>
+    </div>
+    <div class="ir-tip-card" id="ir-tip-card"></div>
+    <div class="ir-timer-row">
+      <div class="ir-timer-bar"><div class="ir-timer-fill" id="ir-timer-fill" style="width:100%"></div></div>
+      <div class="ir-timer-num" id="ir-timer-num">30</div>
+    </div>
+    <div class="ir-prob-card">
+      <div class="ir-prob-label">문제</div>
+      <div class="ir-prob-expr" id="ir-prob-expr"></div>
+      <button class="ir-hint-btn" id="ir-hint-btn" onclick="irShowHint()">💡 힌트 보기</button>
+    </div>
+    <div class="ir-ans-grid" id="ir-ans-grid"></div>
+    <div class="ir-feedback" id="ir-feedback"></div>
+  </div>
+</div>
+
+<div id="ir-result" class="screen">
+  <div style="width:100%;max-width:620px">
+    <div class="ir-title" style="padding-top:.5rem"><h1 id="ir-res-emoji" style="font-size:3rem"></h1></div>
+    <div class="ir-result-score">
+      <div class="ir-num" id="ir-res-score">0</div>
+      <div class="ir-lbl">점 / 100점</div>
+    </div>
+    <div class="ir-result-msg" id="ir-res-msg"></div>
+    <div class="ir-result-stats">
+      <div class="ir-stat"><div class="ir-v" id="ir-res-correct">0</div><div class="ir-k">정답 ✅</div></div>
+      <div class="ir-stat"><div class="ir-v" id="ir-res-wrong">0</div><div class="ir-k">오답 ❌</div></div>
+      <div class="ir-stat"><div class="ir-v" id="ir-res-acc">0%</div><div class="ir-k">정확도</div></div>
+    </div>
+    <div id="ir-mistake-section" style="display:none">
+      <div class="ir-card" style="padding:1rem">
+        <div class="ir-sec-label" style="color:#f87171;margin-bottom:.6rem">❌ 오답 노트</div>
+        <div class="ir-mistake-list" id="ir-mistake-list"></div>
+      </div>
+    </div>
+    <div class="ir-result-btns">
+      <button class="ir-btn-main" onclick="irGoMenu()">🏠 메인</button>
+      <button class="ir-btn-retry" onclick="irRetryGame()">🔄 다시 하기</button>
+    </div>
+  </div>
+</div>
+
+<div id="ir-flash-overlay" class="ir-flash-overlay"></div>
+<div id="ir-hint-overlay" class="ir-hint-overlay">
+  <div class="ir-hint-modal">
+    <div class="ir-hint-title">💡 힌트</div>
+    <div class="ir-hint-tip" id="ir-hint-tip"></div>
+    <ul class="ir-hint-rules" id="ir-hint-rules"></ul>
+    <button class="ir-hint-close" onclick="irCloseHint()">✅ 알겠어요! 닫기</button>
+  </div>
+</div>
+<div id="ir-explain-overlay" class="ir-explain-overlay">
+  <div class="ir-explain-modal">
+    <div class="ir-wrong-banner">
+      <span class="ir-wrong-x" id="ir-wrong-x">❌</span>
+      <span class="ir-wrong-title" id="ir-wrong-title-text">틀렸어요!</span>
+    </div>
+    <div class="ir-explain-subtitle">📚 이렇게 풀어요!</div>
+    <ol class="ir-explain-steps" id="ir-explain-steps"></ol>
+    <button class="ir-next-btn" onclick="irNextQ()">다음 문제 →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
      일차방정식 허브
 ══════════════════════════════════ -->
 <div id="equation-hub" class="screen">
@@ -844,8 +1431,8 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
       </div>
       <div class="topic-card" onclick="showScreen('eq-meaning-list')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(134,239,172,.4);background:rgba(134,239,172,.1)">
         <div class="ico" style="font-size:2.2rem">💡</div>
-        <div class="name" style="color:#86efac;font-size:.85rem;margin-top:6px;text-align:center">뜻 (만드는 중)</div>
-        <div class="desc" style="font-size:.6rem;color:#94a3b8;text-align:center;margin-top:3px">카드 4장</div>
+        <div class="name" style="color:#86efac;font-size:.85rem;margin-top:6px;text-align:center">방정식의 뜻</div>
+        <div class="desc" style="font-size:.6rem;color:#94a3b8;text-align:center;margin-top:3px">해 · 등식의 성질 · 이항 · 일차방정식</div>
       </div>
       <div class="topic-card" onclick="startCards('eq-hard','eq-cards-list')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(248,113,113,.3);background:rgba(248,113,113,.1)">
         <div class="ico" style="font-size:2.2rem">🔥</div>
@@ -867,15 +1454,10 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
         <div class="name" style="color:#86efac;font-size:.85rem;margin-top:6px;text-align:center">3가지 관점 개념 가이드</div>
         <div class="desc" style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:3px">3장</div>
       </div>
-      <div class="topic-card" onclick="startCards('eq-havruta-lesson','eq-cards-list')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(253,230,138,.4);background:rgba(253,230,138,.1)">
-        <div class="ico" style="font-size:2.2rem">📝</div>
-        <div class="name" style="color:#fde68a;font-size:.85rem;margin-top:6px;text-align:center">하브루타 수업안</div>
-        <div class="desc" style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:3px">8장</div>
-      </div>
       <div class="topic-card" onclick="startCards('eq-zero-div','eq-cards-list')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(253,230,138,.3);background:rgba(253,230,138,.08)">
         <div class="ico" style="font-size:2.2rem">💡</div>
         <div class="name" style="color:#fde68a;font-size:.85rem;margin-top:6px;text-align:center">0으로 나누면 안 되는 이유</div>
-        <div class="desc" style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:3px">4장</div>
+        <div class="desc" style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:3px">1장</div>
       </div>
       <div class="topic-card" onclick="startCards('eq-havruta-cards','eq-cards-list')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(253,230,138,.3);background:rgba(253,230,138,.1)">
         <div class="ico" style="font-size:2.2rem">💬</div>
@@ -930,7 +1512,7 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
   <div style="width:100%;max-width:620px">
     <div class="nav-bar" style="max-width:620px">
       <button class="nav-back" onclick="goBack()">← 일차방정식</button>
-      <h2 style="flex:1;font-family:'Jua',sans-serif;font-size:.9rem;text-align:center;color:#86efac">💡 뜻 (만드는 중)</h2>
+      <h2 style="flex:1;font-family:'Jua',sans-serif;font-size:.9rem;text-align:center;color:#86efac">💡 방정식의 뜻</h2>
       <div style="width:60px"></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
@@ -942,13 +1524,37 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
         <div style="font-family:Jua,sans-serif;color:#fde68a;font-size:1.25rem;line-height:1.5;text-align:center">2 + 3 = 5<br>x + 3 = 5</div>
         <div class="name" style="color:#86efac;font-size:.85rem;margin-top:6px;text-align:center">방정식이란 무엇인가?</div>
       </div>
+      <div class="topic-card" onclick="eqmOpen(5)" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px;border:1px solid rgba(134,239,172,.4);background:rgba(134,239,172,.1)">
+        <div class="ico" style="font-size:2.2rem">🔑</div>
+        <div class="name" style="color:#86efac;font-size:.85rem;margin-top:6px;text-align:center">"푼다"는 무슨 뜻일까?</div>
+      </div>
       <div class="topic-card" onclick="showScreen('eq-meaning-prop')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px;border:1px solid rgba(253,230,138,.45);background:rgba(253,230,138,.08)">
         <div style="background:#fff;border-radius:8px;padding:4px;width:100%"><svg viewBox="8 38 384 196" style="display:block;width:100%;height:auto" aria-hidden="true"><polygon points="150,226 250,226 236,206 164,206" fill="#64748b"/><rect x="196" y="60" width="8" height="150" fill="#94a3b8"/><rect x="52" y="54" width="296" height="8" rx="4" fill="#475569"/><circle cx="200" cy="58" r="9" fill="#334155"/><g stroke="#64748b" stroke-width="2" fill="none"><line x1="60" y1="62" x2="20" y2="150"/><line x1="60" y1="62" x2="100" y2="150"/><line x1="340" y1="62" x2="300" y2="150"/><line x1="340" y1="62" x2="380" y2="150"/></g><path d="M20 150 Q60 188 100 150 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><path d="M300 150 Q340 188 380 150 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><g fill="#ef4444" stroke="#991b1b" stroke-width="1.5"><circle cx="36" cy="139" r="11"/><circle cx="60" cy="139" r="11"/><circle cx="84" cy="139" r="11"/></g><g stroke="#166534" stroke-width="2" stroke-linecap="round"><line x1="36" y1="128" x2="38" y2="123"/><line x1="60" y1="128" x2="62" y2="123"/><line x1="84" y1="128" x2="86" y2="123"/></g><polygon points="308,150 332,150 327,128 313,128" fill="#475569" stroke="#1e293b" stroke-width="1.5"/><circle cx="320" cy="123" r="4.5" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="358" cy="139" r="11" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/><line x1="358" y1="128" x2="360" y2="123" stroke="#166534" stroke-width="2" stroke-linecap="round"/></svg></div>
         <div class="name" style="color:#fde68a;font-size:.85rem;margin-top:6px;text-align:center">등식의 성질이 도대체 뭘까요?</div>
       </div>
+      <div class="topic-card" onclick="eqmOpen(6)" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px;border:1px solid rgba(134,239,172,.4);background:rgba(134,239,172,.1)">
+        <div class="ico" style="font-size:2.2rem">➗</div>
+        <div class="name" style="color:#86efac;font-size:.85rem;margin-top:6px;text-align:center">양쪽을 0으로 나누어도 될까?</div>
+      </div>
+      <div class="topic-card" onclick="eqmOpen(7)" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px;border:1px solid rgba(134,239,172,.4);background:rgba(134,239,172,.1)">
+        <div class="ico" style="font-size:2.2rem">🔄</div>
+        <div class="name" style="color:#86efac;font-size:.85rem;margin-top:6px;text-align:center">'넘긴다'는 마법일까? — 이항의 정체</div>
+      </div>
+      <div class="topic-card" onclick="eqmOpen(8)" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px;border:1px solid rgba(134,239,172,.4);background:rgba(134,239,172,.1)">
+        <div class="ico" style="font-size:2.2rem">✏️</div>
+        <div class="name" style="color:#86efac;font-size:.85rem;margin-top:6px;text-align:center">일차방정식, 한 문장으로 정의해 볼까?</div>
+      </div>
+      <div class="topic-card" onclick="eqmOpen(9)" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px;border:1px solid rgba(134,239,172,.4);background:rgba(134,239,172,.1)">
+        <div class="ico" style="font-size:2.2rem">🔍</div>
+        <div class="name" style="color:#86efac;font-size:.85rem;margin-top:6px;text-align:center">이것도 일차방정식일까?</div>
+      </div>
       <div class="topic-card" onclick="eqmOpen(4)" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px;border:1px solid rgba(134,239,172,.4);background:rgba(134,239,172,.1)">
         <div class="ico" style="font-size:2.2rem">🚌</div>
         <div class="name" style="color:#86efac;font-size:.85rem;margin-top:6px;text-align:center">오늘 학교 오는 길에 방정식이 있었나요?</div>
+      </div>
+      <div class="topic-card" onclick="startCards('eq-meaning-note','eq-meaning-list')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px;border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.08)">
+        <div class="ico" style="font-size:2.2rem">✍️</div>
+        <div class="name" style="color:#fbbf24;font-size:.85rem;margin-top:6px;text-align:center">오늘 배운 것 적기</div>
       </div>
     </div>
   </div>
@@ -956,7 +1562,7 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 <div id="eq-meaning-prop" class="screen">
   <div style="width:100%;max-width:620px">
     <div class="nav-bar" style="max-width:620px">
-      <button class="nav-back" onclick="goBack()">← 뜻</button>
+      <button class="nav-back" onclick="goBack()">← 방정식의 뜻</button>
       <h2 style="flex:1;font-family:'Jua',sans-serif;font-size:.9rem;text-align:center;color:#fde68a">등식의 성질이 도대체 뭘까요?</h2>
       <div style="width:60px"></div>
     </div>
@@ -1895,6 +2501,72 @@ x = 3` },
 <span style="font-size:.8rem;color:#aaa">방정식의 출발은 교과서가 아니라 내 주변이에요.</span>
 </div>`,
     ans:null },
+  { tag:'"푼다"는 무슨 뜻일까?', tagColor:'#86efac',
+    bg:'rgba(134,239,172,.07)', bd:'rgba(134,239,172,.3)',
+    body:`<div style="font-size:.85rem;color:#e2e8f0;line-height:1.85">
+<div style="font-size:.8rem;color:#cbd5e1;background:rgba(0,0,0,.2);border-left:3px solid #86efac;border-radius:6px;padding:.5rem .8rem;margin-bottom:10px">🔙 앞에서 배운 것: x에 넣는 수에 따라 참이 되기도 하고 거짓이 되기도 하는 등식이 방정식이었어요.</div>
+x + 3 = 5 의 x에 수를 넣어 봐요.
+<table style="width:100%;border-collapse:collapse;margin:.5rem 0;text-align:center;font-size:.84rem"><tr style="background:rgba(0,0,0,.25)"><td style="padding:4px;border:1px solid rgba(255,255,255,.15)">x</td><td style="border:1px solid rgba(255,255,255,.15)">0</td><td style="border:1px solid rgba(255,255,255,.15)">1</td><td style="border:1px solid rgba(255,255,255,.15)">2</td><td style="border:1px solid rgba(255,255,255,.15)">3</td></tr><tr><td style="padding:4px;border:1px solid rgba(255,255,255,.15)">좌변 x + 3</td><td style="border:1px solid rgba(255,255,255,.15)">3</td><td style="border:1px solid rgba(255,255,255,.15)">4</td><td style="border:1px solid rgba(255,255,255,.15)">5</td><td style="border:1px solid rgba(255,255,255,.15)">6</td></tr><tr><td style="padding:4px;border:1px solid rgba(255,255,255,.15)">참/거짓</td><td style="border:1px solid rgba(255,255,255,.15);color:#f87171">거짓</td><td style="border:1px solid rgba(255,255,255,.15);color:#f87171">거짓</td><td style="border:1px solid rgba(255,255,255,.15);color:#86efac"><b>참</b></td><td style="border:1px solid rgba(255,255,255,.15);color:#f87171">거짓</td></tr></table>
+<span style="font-size:.78rem;color:#94a3b8">질문을 누르면 답이 나와요.</span>
+<details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 1</b> x + 3 = 5 를 참으로 만드는 x는 몇 개일까요?</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)"><b style="color:#86efac">1개, x = 2뿐이에요.</b> 2보다 작은 수를 넣으면 좌변이 5보다 작고, 2보다 큰 수를 넣으면 5보다 커요.</div></details>
+<details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 2</b> x를 '푼다'는 건 결국 무엇을 찾는 일일까요?</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)"><b style="color:#86efac">식을 참으로 만드는 값을 찾는 일이에요.</b></div></details>
+<details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 3</b> 지우: "2x = 8 의 해는 3이야." 맞는지 어떻게 확인할까요?</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)"><b style="color:#86efac">x에 3을 넣어 봐요.</b> 2 × 3 = 6 ≠ 8 이라 거짓이니 3은 해가 아니에요. 4를 넣으면 2 × 4 = 8, 참이에요.</div></details>
+<details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 4</b> x + 3 = x + 3 의 해는 무엇일까요?</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)"><b style="color:#86efac">어떤 수를 넣어도 참이에요.</b> 그래서 모든 수가 해예요(항등식).</div></details>
+<details style="margin:8px 0;background:rgba(134,239,172,.07);border:1px solid rgba(134,239,172,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#86efac">▸ </span><b style="color:#86efac">정리</b></summary><div style="margin-top:6px">방정식을 참이 되게 하는 미지수의 값을 그 방정식의 <b style="color:#fde68a">해</b> 또는 <b style="color:#fde68a">근</b>이라 하고, 해를 구하는 것을 <b style="color:#fde68a">방정식을 푼다</b>고 해요.<br>해가 맞는지는 <b style="color:#fde68a">넣어 보면</b> 알 수 있어요.</div></details>
+</div>` },
+  { tag:'양쪽을 0으로 나누어도 될까?', tagColor:'#86efac',
+    bg:'rgba(134,239,172,.07)', bd:'rgba(134,239,172,.3)',
+    body:`<div style="font-size:.85rem;color:#e2e8f0;line-height:1.85">
+<div style="font-size:.8rem;color:#cbd5e1;background:rgba(0,0,0,.2);border-left:3px solid #86efac;border-radius:6px;padding:.5rem .8rem;margin-bottom:10px">🔙 등식의 성질 정리에 "(c ≠ 0)"이 붙어 있었어요. 다른 수로는 다 나눌 수 있는데, 왜 0으로만 나누면 안 될까요?</div>
+<button onclick="duoStart('zero-div')" style="display:block;width:100%;font-family:'Jua',sans-serif;font-size:1.15rem;color:#fff;background:#58cc02;border:0;border-radius:16px;padding:14px;box-shadow:0 4px 0 #58a700;cursor:pointer;margin:6px 0 8px">▶ 직접 해 보기</button>
+<div style="text-align:center;font-size:.75rem;color:#94a3b8;margin-bottom:14px">한 단계씩 풀어 봐요 · 아래는 요약이에요</div>
+<span style="font-size:.78rem;color:#94a3b8">질문을 누르면 답이 나와요.</span>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-items:start;margin:8px 0 12px">
+<details style="word-break:keep-all;background:linear-gradient(160deg,rgba(253,230,138,.10),rgba(255,255,255,.02));border:1px solid rgba(253,230,138,.35);border-radius:14px;padding:12px 14px"><summary style="cursor:pointer;list-style:none"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#fde68a;color:#1e293b;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem">1</span><b style="color:#fde68a;font-family:'Jua',sans-serif;font-size:1rem">나눗셈의 정체</b></div><div style="font-size:.92rem;line-height:1.7">6 ÷ 2 = 3. 이게 맞는 걸 어떻게 확인할까요?</div><div style="margin-top:8px"><span style="display:inline-block;font-size:.75rem;color:#86efac;border:1px solid rgba(134,239,172,.5);border-radius:999px;padding:1px 12px">답 보기 ▾</span></div></summary><div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.2)"><b style="color:#86efac">3 × 2 = 6</b> 이니까 맞아요.<div style="width:fit-content;background:rgba(0,0,0,.25);border-radius:8px;padding:.5rem 1.6rem;margin:.5rem auto;text-align:center;line-height:2.1">a ÷ b = c<br>⟺<br><b style="color:#fde68a">c × b = a</b></div><div style="font-family:'Jua',sans-serif;font-size:1rem;line-height:1.6;color:#fde68a;text-align:center;word-break:keep-all;background:rgba(253,230,138,.12);border:1px solid rgba(253,230,138,.45);border-radius:10px;padding:.6rem .6rem;margin:.6rem 0">나눗셈은 항상 곱셈으로 확인할 수 있어요.<br>이게 나눗셈의 정의입니다.</div></div></details>
+<details style="word-break:keep-all;background:linear-gradient(160deg,rgba(253,230,138,.10),rgba(255,255,255,.02));border:1px solid rgba(253,230,138,.35);border-radius:14px;padding:12px 14px"><summary style="cursor:pointer;list-style:none"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#fde68a;color:#1e293b;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem">2</span><b style="color:#fde68a;font-family:'Jua',sans-serif;font-size:1rem">6 ÷ 0 을 구해봐</b></div><div style="font-size:.92rem;line-height:1.7">6 ÷ 0 = □ 라면, □ × 0 = 6 이어야 해요. □에 무엇을 넣으면 될까요?</div><div style="margin-top:8px"><span style="display:inline-block;font-size:.75rem;color:#86efac;border:1px solid rgba(134,239,172,.5);border-radius:999px;padding:1px 12px">답 보기 ▾</span></div></summary><div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.2)">하나씩 넣어 봐요.<div style="width:fit-content;background:rgba(0,0,0,.25);border-radius:8px;padding:.5rem 1.2rem;margin:.5rem auto;line-height:2.3"><span style="display:inline-block;min-width:2.4em;text-align:center;border:2px solid #fde68a;border-radius:4px;padding:0 4px;line-height:1.5">0</span> × 0 = <span style="color:#f87171">0</span> &nbsp;(6 아님)<br><span style="display:inline-block;min-width:2.4em;text-align:center;border:2px solid #fde68a;border-radius:4px;padding:0 4px;line-height:1.5">1</span> × 0 = <span style="color:#f87171">0</span> &nbsp;(6 아님)<br><span style="display:inline-block;min-width:2.4em;text-align:center;border:2px solid #fde68a;border-radius:4px;padding:0 4px;line-height:1.5">100</span> × 0 = <span style="color:#f87171">0</span> &nbsp;(6 아님)<br><span style="display:inline-block;min-width:2.4em;text-align:center;border:2px solid #fde68a;border-radius:4px;padding:0 4px;line-height:1.5">999</span> × 0 = <span style="color:#f87171">0</span> &nbsp;(6 아님)</div><b style="color:#86efac">어떤 수를 넣어도 0이 나와요. 6이 안 나와요.</b> 6 ÷ 0 의 답이 될 수 있는 수는 하나도 없어요.</div></details>
+<details style="word-break:keep-all;background:linear-gradient(160deg,rgba(253,230,138,.10),rgba(255,255,255,.02));border:1px solid rgba(253,230,138,.35);border-radius:14px;padding:12px 14px"><summary style="cursor:pointer;list-style:none"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#fde68a;color:#1e293b;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem">3</span><b style="color:#fde68a;font-family:'Jua',sans-serif;font-size:1rem">0 ÷ 0 은 다를까?</b></div><div style="font-size:.92rem;line-height:1.7">0 ÷ 0 = □ 라면 □ × 0 = 0 이면 돼요. 이번엔 □에 무엇을 넣을 수 있을까요?</div><div style="margin-top:8px"><span style="display:inline-block;font-size:.75rem;color:#86efac;border:1px solid rgba(134,239,172,.5);border-radius:999px;padding:1px 12px">답 보기 ▾</span></div></summary><div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.2)"><div style="width:fit-content;background:rgba(0,0,0,.25);border-radius:8px;padding:.5rem 1.2rem;margin:.5rem auto;line-height:2.3"><span style="display:inline-block;min-width:2.4em;text-align:center;border:2px solid #fde68a;border-radius:4px;padding:0 4px;line-height:1.5">1</span> × 0 = <span style="color:#86efac">0</span> &nbsp;✓<br><span style="display:inline-block;min-width:2.4em;text-align:center;border:2px solid #fde68a;border-radius:4px;padding:0 4px;line-height:1.5">2</span> × 0 = <span style="color:#86efac">0</span> &nbsp;✓<br><span style="display:inline-block;min-width:2.4em;text-align:center;border:2px solid #fde68a;border-radius:4px;padding:0 4px;line-height:1.5">5</span> × 0 = <span style="color:#86efac">0</span> &nbsp;✓</div><b style="color:#86efac">뭐든 다 돼요.</b><br>6 ÷ 0 은 답이 하나도 없고, 0 ÷ 0 은 답이 너무 많아요. 모양은 달라도 둘 다 <b style="color:#fde68a">답을 하나로 정할 수 없다</b>는 점은 같아요.</div></details>
+</div>
+<details style="background:rgba(134,239,172,.07);border:1px solid rgba(134,239,172,.35);border-radius:14px;padding:10px 14px"><summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#86efac;color:#1e293b;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem">✓</span><b style="color:#86efac;font-family:'Jua',sans-serif;font-size:1rem">결론</b><span style="margin-left:auto;font-size:.75rem;color:#86efac;border:1px solid rgba(134,239,172,.5);border-radius:999px;padding:1px 12px">보기 ▾</span></summary><div style="margin-top:8px;text-align:center">0으로 나누면 답이 없거나(6 ÷ 0) 하나로 정해지지 않아요(0 ÷ 0).<br>그래서 등식의 양변은 <b style="color:#fde68a">0으로 나누지 않아요.</b><div style="width:fit-content;background:rgba(0,0,0,.25);border-radius:8px;padding:.5rem 1.6rem;margin:.5rem auto;text-align:center;line-height:2.2">a = b이면 <span class="frac"><span class="num">a</span><span class="den">c</span></span> = <span class="frac"><span class="num">b</span><span class="den">c</span></span> (c ≠ 0)</div></div></details>
+</div>` },
+  { tag:"'넘긴다'는 마법일까? — 이항의 정체", tagColor:'#86efac',
+    bg:'rgba(134,239,172,.07)', bd:'rgba(134,239,172,.3)',
+    body:`<div style="font-size:.85rem;color:#e2e8f0;line-height:1.85">
+<div style="font-size:.8rem;color:#cbd5e1;background:rgba(0,0,0,.2);border-left:3px solid #86efac;border-radius:6px;padding:.5rem .8rem;margin-bottom:10px">🔙 등식의 성질: 양쪽에 같은 수를 더하거나 빼도 등식은 그대로였어요.</div>
+<b style="color:#fde68a">"x+3=5 에서 양변에 3을 빼서 x=5-3 이 됐어.<br>그런데 옆 반 친구는 '+3을 반대편으로 넘기면 -3이 된다'고 외웠대.<br>이 둘은 같은 거야, 다른 거야?"</b>
+<div style="background:rgba(0,0,0,.25);border-radius:8px;padding:.7rem 1rem;margin:.5rem 0;font-size:.84rem;line-height:2.1">
+<span style="color:#86efac">[등식의 성질]</span> x + 3 − 3 = 5 − 3 → x = 5 − 3<br>
+<span style="color:#c4b5fd">[넘기기]</span> x + 3 = 5 → x = 5 − 3
+</div>
+<span style="font-size:.78rem;color:#94a3b8">질문을 누르면 답이 나와요.</span>
+<details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 1</b> 두 방법의 결과는 어떤가요?</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)"><b style="color:#86efac">같아요.</b> 둘 다 x = 2 예요.</div></details>
+<details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 2</b> '넘긴다'는 건 사실 뭘 한 거지? 마법이야, 아니면 아까 그 성질이야?</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)"><b style="color:#86efac">양변에서 3을 뺀 거예요.</b> 좌변의 +3 − 3 은 0이 되어 사라지고, 우변에 −3만 남은 모습을 줄여 쓴 거예요.</div></details>
+<details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 3</b> 3x − 1 = 5 에서 −1을 넘기면? 등식의 성질로 하면?</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)">양변에 1을 더하면 3x − 1 + 1 = 5 + 1, 즉 <b style="color:#86efac">3x = 6</b>. 넘기기 결과(3x = 5 + 1)와 같아요.</div></details>
+<details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 4</b> 하은: "2x = 8 에서 2를 넘기면 x = 8 − 2 야." 맞을까요?</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)"><b style="color:#f87171">틀려요.</b> 2x 는 2 × x 라서 2는 더해진 수가 아니라 곱해진 수예요. 양변을 2로 나누어 x = 4 예요. 규칙만 외우면 여기서 틀려요.</div></details>
+<details style="margin:8px 0;background:rgba(134,239,172,.07);border:1px solid rgba(134,239,172,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#86efac">▸ </span><b style="color:#86efac">정리</b></summary><div style="margin-top:6px">등식의 성질을 이용하여 등식의 한 변에 있는 항을 부호를 바꾸어 다른 변으로 옮기는 것을 <b style="color:#fde68a">이항</b>이라 해요.<div style="font-family:'Jua',sans-serif;font-size:1.15rem;line-height:1.6;color:#fde68a;text-align:center;background:rgba(253,230,138,.12);border:1px solid rgba(253,230,138,.45);border-radius:10px;padding:.7rem .8rem;margin:.6rem 0">이항은 새 규칙이 아니라<br>등식의 성질을 줄여 부르는 말이에요.</div></div></details>
+</div>` },
+  { tag:'일차방정식, 한 문장으로 정의해 볼까?', tagColor:'#86efac',
+    bg:'rgba(134,239,172,.07)', bd:'rgba(134,239,172,.3)',
+    body:`<div style="font-size:.85rem;color:#e2e8f0;line-height:1.85">
+<div style="font-size:.8rem;color:#cbd5e1;background:rgba(0,0,0,.2);border-left:3px solid #86efac;border-radius:6px;padding:.5rem .8rem;margin-bottom:10px">🔙 문자와 식에서: 차수가 1인 다항식을 일차식이라고 했어요.</div>
+<div style="background:rgba(0,0,0,.25);border-radius:8px;padding:.7rem 1rem;margin:.5rem 0;font-size:.9rem;line-height:2.1;text-align:center">x + 3 = 5 &nbsp;&nbsp; 2x = 8 &nbsp;&nbsp; 3x − 1 = 5</div>
+<span style="font-size:.78rem;color:#94a3b8">질문을 누르면 답이 나와요.</span>
+<details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 1</b> 이것들의 공통점은? 한 문장으로 정의해 봐.</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)"><b style="color:#86efac">우변이 0이 되도록 이항해 보면 알 수 있어요.</b><div style="background:rgba(0,0,0,.25);border-radius:8px;padding:.6rem .8rem;margin:.5rem 0;line-height:2.1">x + 3 = 5 → x − 2 = 0<br>2x = 8 → 2x − 8 = 0<br>3x − 1 = 5 → 3x − 6 = 0</div>우변이 0이 되었을 때, 좌변이 모두 <b style="color:#fde68a">x의 차수가 1인 일차식</b>이에요. 그래서 공통점은 <b style="color:#fde68a">(일차식) = 0</b> 꼴이 된다는 것이에요.<br><span style="font-size:.8rem;color:#cbd5e1">⚠️ 우변을 0으로 만들기 전의 모양만 보고 판단하면 안 돼요. (다음 카드 질문 4)</span></div></details>
+<details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 2</b> x² + 1 = 5 는 같은 무리일까요?</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)"><b style="color:#f87171">아니요.</b> 우변을 0으로 만들면 x² − 4 = 0 이고, x² 은 차수가 2예요.</div></details>
+<details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 3</b> 3 = 5 는요?</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)"><b style="color:#f87171">x가 없어요.</b> 방정식이 아니라 거짓인 등식이에요.</div></details>
+<details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 4</b> 0·x = 8 은요?</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)">우변을 0으로 만들면 0·x − 8 = 0, 즉 −8 = 0 이에요. x에 0이 곱해져 x가 사라졌으니 좌변이 일차식이 아니에요. <b style="color:#f87171">일차방정식이 아니에요.</b></div></details>
+<details style="margin:8px 0;background:rgba(134,239,172,.07);border:1px solid rgba(134,239,172,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#86efac">▸ </span><b style="color:#86efac">정리</b></summary><div style="margin-top:6px">방정식의 모든 항을 좌변으로 이항하여 정리했을 때 <b style="color:#fde68a">(x에 대한 일차식) = 0</b> 꼴이 되는 방정식을 x에 대한 <b style="color:#fde68a">일차방정식</b>이라 해요.</div></details>
+</div>` },
+  { tag:'이것도 일차방정식일까?', tagColor:'#86efac',
+    bg:'rgba(134,239,172,.07)', bd:'rgba(134,239,172,.3)',
+    body:`<div style="font-size:.85rem;color:#e2e8f0;line-height:1.85">
+<div style="font-size:.8rem;color:#cbd5e1;background:rgba(0,0,0,.2);border-left:3px solid #86efac;border-radius:6px;padding:.5rem .8rem;margin-bottom:10px">🔙 앞 카드의 정의: 모든 항을 좌변으로 이항해 우변을 0으로 만들었을 때 (일차식) = 0 꼴이면 일차방정식이에요.</div>
+<b style="color:#fde68a">"이것도 일차방정식일까? 아까 만든 정의에 비춰보면?"</b><br>
+<span style="font-size:.78rem;color:#94a3b8">질문을 누르면 답이 나와요.</span>
+<details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 1</b> 3(x − 2) = 2x + 1</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)">이항하면 3x − 6 − 2x − 1 = 0, 즉 x − 7 = 0 이라 <b style="color:#86efac">일차방정식이에요.</b><br>해는 x = 7 이고, 넣어 보면 3 × 5 = 15, 2 × 7 + 1 = 15 로 참이에요.</div></details>
+<details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#f87171">함정 ①</b> 0·x = 5</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)">x에 무엇을 넣어도 0 = 5 라 거짓이에요. <b style="color:#86efac">해가 없어요.</b><br>x의 계수가 0이라 <b style="color:#f87171">일차방정식이 아니에요.</b></div></details>
+<details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#f87171">함정 ②</b> 0·x = 0</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)">x에 무엇을 넣어도 0 = 0 이라 참이에요. <b style="color:#86efac">해가 무수히 많아요</b>(항등식).<br>x의 계수가 0이라 <b style="color:#f87171">일차방정식이 아니에요.</b></div></details>
+<details style="margin:8px 0;background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.3);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;list-style:none"><span style="color:#fde68a">▸ </span><b style="color:#fde68a">질문 4</b> x² + 2x = x² − 3</summary><div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2)">x² 이 있어 아닌 것 같지만, 이항하면 x² 이 지워져 2x + 3 = 0 이 돼요. <b style="color:#86efac">일차방정식이에요.</b></div></details>
+</div>` },
 ],
 'eq-guide': [
   { tag:'🔍 발견형 1/3 — 이미 쓰고 있었어', tagColor:'#86efac',
@@ -2139,67 +2811,22 @@ x + a = b 에서<br>
 </div>` }
 ],
 
-/* ── 0으로 나누면 안 되는 이유 (4장) ──────────── */
+/* ── 0으로 나누면 안 되는 이유 (1장) ──────────── */
 
 
 'eq-zero-div': [
-
-  { tag:'✡️ 1 — 나눗셈의 정체', tagColor:'#fde68a',
+  { tag:'✡️ 0으로 나누면 안 되는 이유', tagColor:'#fde68a',
     bg:'rgba(253,230,138,.07)', bd:'rgba(253,230,138,.3)',
     body:`<div style="font-size:.85rem;color:#e2e8f0;line-height:1.85">
-<b style="color:#fde68a">"6 ÷ 2 = 3. 이게 맞는 걸 어떻게 확인해?"</b><br><br>
-학생: <i>"3 × 2 = 6 이니까요."</i><br><br>
-<div style="background:rgba(0,0,0,.25);border-radius:8px;padding:.8rem 1.1rem;margin:.5rem 0;font-size:.88rem;text-align:center;line-height:2.2">
-a ÷ b = c<br>
-⟺<br>
-<b style="color:#fde68a">c × b = a</b>
+<button onclick="duoStart('zero-div')" style="display:block;width:100%;font-family:'Jua',sans-serif;font-size:1.15rem;color:#fff;background:#58cc02;border:0;border-radius:16px;padding:14px;box-shadow:0 4px 0 #58a700;cursor:pointer;margin:6px 0 8px">▶ 직접 해 보기</button>
+<div style="text-align:center;font-size:.75rem;color:#94a3b8;margin-bottom:14px">한 단계씩 풀어 봐요 · 아래는 요약이에요</div>
+<span style="font-size:.78rem;color:#94a3b8">질문을 누르면 답이 나와요.</span>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-items:start;margin:8px 0 12px">
+<details style="word-break:keep-all;background:linear-gradient(160deg,rgba(253,230,138,.10),rgba(255,255,255,.02));border:1px solid rgba(253,230,138,.35);border-radius:14px;padding:12px 14px"><summary style="cursor:pointer;list-style:none"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#fde68a;color:#1e293b;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem">1</span><b style="color:#fde68a;font-family:'Jua',sans-serif;font-size:1rem">나눗셈의 정체</b></div><div style="font-size:.92rem;line-height:1.7">6 ÷ 2 = 3. 이게 맞는 걸 어떻게 확인할까요?</div><div style="margin-top:8px"><span style="display:inline-block;font-size:.75rem;color:#86efac;border:1px solid rgba(134,239,172,.5);border-radius:999px;padding:1px 12px">답 보기 ▾</span></div></summary><div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.2)"><b style="color:#86efac">3 × 2 = 6</b> 이니까 맞아요.<div style="width:fit-content;background:rgba(0,0,0,.25);border-radius:8px;padding:.5rem 1.6rem;margin:.5rem auto;text-align:center;line-height:2.1">a ÷ b = c<br>⟺<br><b style="color:#fde68a">c × b = a</b></div><div style="font-family:'Jua',sans-serif;font-size:1rem;line-height:1.6;color:#fde68a;text-align:center;word-break:keep-all;background:rgba(253,230,138,.12);border:1px solid rgba(253,230,138,.45);border-radius:10px;padding:.6rem .6rem;margin:.6rem 0">나눗셈은 항상 곱셈으로 확인할 수 있어요.<br>이게 나눗셈의 정의입니다.</div></div></details>
+<details style="word-break:keep-all;background:linear-gradient(160deg,rgba(253,230,138,.10),rgba(255,255,255,.02));border:1px solid rgba(253,230,138,.35);border-radius:14px;padding:12px 14px"><summary style="cursor:pointer;list-style:none"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#fde68a;color:#1e293b;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem">2</span><b style="color:#fde68a;font-family:'Jua',sans-serif;font-size:1rem">6 ÷ 0 을 구해봐</b></div><div style="font-size:.92rem;line-height:1.7">6 ÷ 0 = □ 라면, □ × 0 = 6 이어야 해요. □에 무엇을 넣으면 될까요?</div><div style="margin-top:8px"><span style="display:inline-block;font-size:.75rem;color:#86efac;border:1px solid rgba(134,239,172,.5);border-radius:999px;padding:1px 12px">답 보기 ▾</span></div></summary><div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.2)">하나씩 넣어 봐요.<div style="width:fit-content;background:rgba(0,0,0,.25);border-radius:8px;padding:.5rem 1.2rem;margin:.5rem auto;line-height:2.3"><span style="display:inline-block;min-width:2.4em;text-align:center;border:2px solid #fde68a;border-radius:4px;padding:0 4px;line-height:1.5">0</span> × 0 = <span style="color:#f87171">0</span> &nbsp;(6 아님)<br><span style="display:inline-block;min-width:2.4em;text-align:center;border:2px solid #fde68a;border-radius:4px;padding:0 4px;line-height:1.5">1</span> × 0 = <span style="color:#f87171">0</span> &nbsp;(6 아님)<br><span style="display:inline-block;min-width:2.4em;text-align:center;border:2px solid #fde68a;border-radius:4px;padding:0 4px;line-height:1.5">100</span> × 0 = <span style="color:#f87171">0</span> &nbsp;(6 아님)<br><span style="display:inline-block;min-width:2.4em;text-align:center;border:2px solid #fde68a;border-radius:4px;padding:0 4px;line-height:1.5">999</span> × 0 = <span style="color:#f87171">0</span> &nbsp;(6 아님)</div><b style="color:#86efac">어떤 수를 넣어도 0이 나와요. 6이 안 나와요.</b> 6 ÷ 0 의 답이 될 수 있는 수는 하나도 없어요.</div></details>
+<details style="word-break:keep-all;background:linear-gradient(160deg,rgba(253,230,138,.10),rgba(255,255,255,.02));border:1px solid rgba(253,230,138,.35);border-radius:14px;padding:12px 14px"><summary style="cursor:pointer;list-style:none"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#fde68a;color:#1e293b;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem">3</span><b style="color:#fde68a;font-family:'Jua',sans-serif;font-size:1rem">0 ÷ 0 은 다를까?</b></div><div style="font-size:.92rem;line-height:1.7">0 ÷ 0 = □ 라면 □ × 0 = 0 이면 돼요. 이번엔 □에 무엇을 넣을 수 있을까요?</div><div style="margin-top:8px"><span style="display:inline-block;font-size:.75rem;color:#86efac;border:1px solid rgba(134,239,172,.5);border-radius:999px;padding:1px 12px">답 보기 ▾</span></div></summary><div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.2)"><div style="width:fit-content;background:rgba(0,0,0,.25);border-radius:8px;padding:.5rem 1.2rem;margin:.5rem auto;line-height:2.3"><span style="display:inline-block;min-width:2.4em;text-align:center;border:2px solid #fde68a;border-radius:4px;padding:0 4px;line-height:1.5">1</span> × 0 = <span style="color:#86efac">0</span> &nbsp;✓<br><span style="display:inline-block;min-width:2.4em;text-align:center;border:2px solid #fde68a;border-radius:4px;padding:0 4px;line-height:1.5">2</span> × 0 = <span style="color:#86efac">0</span> &nbsp;✓<br><span style="display:inline-block;min-width:2.4em;text-align:center;border:2px solid #fde68a;border-radius:4px;padding:0 4px;line-height:1.5">5</span> × 0 = <span style="color:#86efac">0</span> &nbsp;✓</div><b style="color:#86efac">뭐든 다 돼요.</b><br>6 ÷ 0 은 답이 하나도 없고, 0 ÷ 0 은 답이 너무 많아요. 모양은 달라도 둘 다 <b style="color:#fde68a">답을 하나로 정할 수 없다</b>는 점은 같아요.</div></details>
 </div>
-<span style="font-size:.82rem;color:#aaa">→ 나눗셈은 항상 곱셈으로 확인할 수 있어요.<br>이게 나눗셈의 정의입니다.</span>
-</div>`, ans:null },
-
-  { tag:'✡️ 2 — 6 ÷ 0 을 구해봐', tagColor:'#fde68a',
-    bg:'rgba(253,230,138,.07)', bd:'rgba(253,230,138,.3)',
-    body:`<div style="font-size:.85rem;color:#e2e8f0;line-height:1.85">
-<b style="color:#fde68a">"6 ÷ 0 = □ 라면, □ × 0 = 6 이어야 해.<br>□에 뭘 넣으면 될까?"</b><br><br>
-학생이 시도한다.<br><br>
-<div style="background:rgba(0,0,0,.25);border-radius:8px;padding:.8rem 1rem;margin:.4rem 0;font-size:.84rem;line-height:2.1;font-family:monospace">
-1 × 0 = <span style="color:#f87171">0</span> &nbsp;(6 아님)<br>
-100 × 0 = <span style="color:#f87171">0</span> &nbsp;(6 아님)<br>
-999 × 0 = <span style="color:#f87171">0</span> &nbsp;(6 아님)
-</div>
-학생: <i style="color:#c4b5fd">"어떤 수를 넣어도 0이 나와요. 6이 안 나와요."</i><br><br>
-<span style="font-size:.82rem;color:#aaa">교사는 아무 말 하지 않는다.</span>
-</div>`, ans:null },
-
-  { tag:'✡️ 3 — 0 ÷ 0 은 다를까?', tagColor:'#fde68a',
-    bg:'rgba(253,230,138,.07)', bd:'rgba(253,230,138,.3)',
-    body:`<div style="font-size:.85rem;color:#e2e8f0;line-height:1.85">
-<b style="color:#fde68a">"그럼 0 ÷ 0 = □ 라면, □ × 0 = 0 이면 돼. 이번엔 □에 뭘 넣을 수 있어?"</b><br><br>
-<div style="background:rgba(0,0,0,.25);border-radius:8px;padding:.8rem 1rem;margin:.4rem 0;font-size:.84rem;line-height:2.1;font-family:monospace">
-1 × 0 = <span style="color:#86efac">0</span> &nbsp;✓<br>
-2 × 0 = <span style="color:#86efac">0</span> &nbsp;✓<br>
-5 × 0 = <span style="color:#86efac">0</span> &nbsp;✓<br>
-<span style="color:#c4b5fd">뭐든 다 돼요...</span>
-</div>
-<div style="background:rgba(253,230,138,.08);border:1px solid rgba(253,230,138,.25);border-radius:8px;padding:.7rem 1rem;margin:.5rem 0;font-size:.83rem">
-<b style="color:#fde68a">교사:</b> "6÷0은 답이 하나도 없고,<br>0÷0은 답이 너무 많아.<br>이 둘은 어떻게 달라?"
-</div>
-<span style="font-size:.81rem;color:#aaa">→ 짝과 토론한다.</span>
-</div>`, ans:null },
-
-  { tag:'✡️ 4 — 충돌 장치 & 결론', tagColor:'#fde68a',
-    bg:'rgba(253,230,138,.07)', bd:'rgba(253,230,138,.3)',
-    body:`<div style="font-size:.85rem;color:#e2e8f0;line-height:1.85">
-<b style="color:#fde68a">"만약 억지로 6 ÷ 0 = a 라고 정하면?"</b><br><br>
-<div style="background:rgba(0,0,0,.25);border-radius:8px;padding:.8rem 1rem;margin:.4rem 0;font-size:.84rem;line-height:2.2">
-6 ÷ 0 = a &nbsp;&nbsp;이고<br>
-1 ÷ 0 = a &nbsp;&nbsp;이면<br>
-6 ÷ 0 = 1 ÷ 0<br>
-양변에 0을 곱하면 →&nbsp; <b style="color:#f87171">6 = 1</b>
-</div>
-학생: <i style="color:#c4b5fd">"말이 안 돼요."</i><br><br>
-<b style="color:#fde68a">교사:</b> "선생님이 '안 된다'는 규칙을 준 게 아니야.<br>너희가 방금 이유를 찾은 거야.<br>한 문장으로 말해봐."<br><br>
-<span style="font-size:.81rem;color:#aaa">→ 학생: "0으로 나누면 수학이 망가져요."<br>→ 그게 '정의할 수 없다'의 진짜 의미입니다.</span>
+<details style="background:rgba(134,239,172,.07);border:1px solid rgba(134,239,172,.35);border-radius:14px;padding:10px 14px"><summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#86efac;color:#1e293b;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem">✓</span><b style="color:#86efac;font-family:'Jua',sans-serif;font-size:1rem">결론</b><span style="margin-left:auto;font-size:.75rem;color:#86efac;border:1px solid rgba(134,239,172,.5);border-radius:999px;padding:1px 12px">보기 ▾</span></summary><div style="margin-top:8px;text-align:center">0으로 나누면 답이 없거나(6 ÷ 0) 하나로 정해지지 않아요(0 ÷ 0).<br>그래서 등식의 양변은 <b style="color:#fde68a">0으로 나누지 않아요.</b><div style="width:fit-content;background:rgba(0,0,0,.25);border-radius:8px;padding:.5rem 1.6rem;margin:.5rem auto;text-align:center;line-height:2.2">a = b이면 <span class="frac"><span class="num">a</span><span class="den">c</span></span> = <span class="frac"><span class="num">b</span><span class="den">c</span></span> (c ≠ 0)</div></div></details>
 </div>`, ans:null }
 ],
 
@@ -14959,7 +15586,7 @@ function activateScreen(name){
   if(window.lmOnScreen) window.lmOnScreen(name);
 }
 let navStack = ['middle-home'];
-const NAV_STATEFUL_SCREENS = ['cardviewer','quiz','result','fm-quiz','fm-report','fm-scroll'];
+const NAV_STATEFUL_SCREENS = ['cardviewer','quiz','result','fm-quiz','fm-report','fm-scroll','ir-game','ir-result'];
 function showScreen(name){
   activateScreen(name);
   if(NAV_STATEFUL_SCREENS.includes(name)) return;
@@ -14969,6 +15596,905 @@ function goBack(){
   if(navStack.length>1) navStack.pop();
   activateScreen(navStack[navStack.length-1]);
 }
+
+// ══════════════════════════════════════════════════════
+// 정수와 유리수 게임 (math_game/phaser_game.html 포팅, ir- 접두사로 격리)
+// ══════════════════════════════════════════════════════
+const irS = { mode:null, diff:null, qs:[], cur:0, score:0,
+            correct:0, wrong:0, streak:0, tLeft:30,
+            timerID:null, answered:false, mistakes:[] };
+
+const irRi  = (lo,hi) => Math.floor(Math.random()*(hi-lo+1))+lo;
+const irRnz = (lo,hi) => { let v; do{v=irRi(lo,hi);}while(v===0); return v; };
+const irGcd = (a,b)   => { a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1; };
+const irSimp= (n,d)   => { if(d<0){n=-n;d=-d;}const g=irGcd(Math.abs(n),d);return{n:n/g,d:d/g}; };
+const irFs  = f       => f.d===1?String(f.n):`${f.n}/${f.d}`;
+const irWrapNum = v   => v<0?`(${v})`:String(v);
+function irFh(n,d){
+  if(d===1) return `<strong>${n}</strong>`;
+  return `<span class="ir-frac"><span class="ir-ft">${n}</span><span class="ir-fb">${d}</span></span>`;
+}
+function irLcm(a,b){ return a*b/irGcd(a,b); }
+
+const irCONCEPTS = {
+  int_easy:{
+    title:'정수의 덧셈 · 뺄셈',
+    rules:[
+      '(+) + (+) → 절댓값의 합, 양수(+)',
+      '(−) + (−) → 절댓값의 합, 음수(−)',
+      '부호가 다를 때 → 절댓값의 차, 큰 쪽 부호',
+      '뺄셈: a − b = a + (−b) 로 변환'
+    ],
+    ex:'(-3) + 8 = ?  →  |8|−|3| = 5,  큰 쪽(8)이 양수 → 답: 5'
+  },
+  int_medium:{
+    title:'정수의 곱셈 · 나눗셈 · 연산 순서',
+    rules:[
+      '(+)×(+)=(+),  (−)×(−)=(+)',
+      '(+)×(−)=(−),  (−)×(+)=(−)',
+      '나눗셈 부호 규칙도 동일',
+      '연산 순서: ×, ÷ 먼저 → 그 다음 +, −'
+    ],
+    ex:'2 + (-3) × 4 = ?  →  (-3)×4=-12 먼저,  2+(-12)=-10'
+  },
+  int_hard:{
+    title:'복합 연산 (사칙연산 · 괄호)',
+    rules:[
+      '① 소괄호() → 중괄호{} → 대괄호[] 순서',
+      '② 괄호 없으면: × ÷ 먼저',
+      '③ 같은 우선순위: 왼쪽부터',
+      '④ 마지막 + −',
+      '가감승제 2~4개 혼합 문제 포함!'
+    ],
+    ex:'3 + 2×(−4) − 6÷(−2) = 3 + (−8) − (−3) = −2'
+  },
+  rat_easy:{
+    title:'유리수의 덧셈 · 뺄셈 (같은 분모)',
+    rules:[
+      '분모가 같으면 → 분자만 계산, 분모 그대로',
+      '결과는 항상 약분(기약분수)으로',
+      '음수 분자 가능 → 부호 주의'
+    ],
+    ex:'2/5 + 1/5 = 3/5  /  3/4 − 1/4 = 2/4 = 1/2'
+  },
+  rat_medium:{
+    title:'유리수의 연산 (다른 분모 · 곱셈)',
+    rules:[
+      '다른 분모 덧셈: 최소공배수(LCM)로 통분 후 계산',
+      '곱셈: 분자×분자, 분모×분모',
+      '결과는 항상 약분'
+    ],
+    ex:'1/3 + 1/4: LCM=12 → 4/12+3/12=7/12'
+  },
+  rat_hard:{
+    title:'유리수 복합 연산 (괄호·혼합·4분수)',
+    rules:[
+      '괄호 먼저: (a/b ± c/d) × e/f → 괄호 안 통분 후 곱셈',
+      '연속 × ÷: 왼→오 순서로 차례 계산',
+      '4분수 혼합: ÷와 × 각각 먼저, 결과를 통분하여 ± 계산',
+      '최종 결과 반드시 약분!'
+    ],
+    ex:'(1/2+1/3)×3/5 = 5/6×3/5 = 1/2'
+  }
+};
+
+const irTIPS = {
+  int_easy:'💡 부호가 같으면 절댓값 합, 다르면 절댓값 차  /  뺄셈은 더하기로 변환',
+  int_medium:'💡 곱셈·나눗셈: 같은 부호=양수, 다른 부호=음수  /  × ÷ 먼저 계산',
+  int_hard:'💡 순서: ① 괄호(){}[] ② × ÷ ③ + −  /  가감승제 혼합: × ÷ 모두 계산 후 + −',
+  rat_easy:'💡 분모가 같으면 분자끼리만 계산 → 약분 확인',
+  rat_medium:'💡 다른 분모: LCM으로 통분  /  곱셈: 분자×분자, 분모×분모',
+  rat_hard:'💡 괄호 먼저 → × ÷ 우선 → 통분 → + −  /  연속 × ÷는 왼→오  /  4분수: ÷와 × 각각 계산 후 통분!'
+};
+
+// ── 정수 문제 생성 ──────────────────────────────────────
+function irGenInt(diff){
+  let question, answer, steps=[];
+
+  if(diff==='easy'){
+    const a=irRi(-20,20), b=irRi(-20,20), op=Math.random()<.5?'+':'-';
+    answer = op==='+'?a+b:a-b;
+    question = `${irWrapNum(a)} ${op} ${irWrapNum(b)} = ?`;
+    if(op==='+'){
+      if(a>=0&&b>=0){
+        steps=['두 양수(+)의 합',`${a} + ${b} = <strong>${answer}</strong>`];
+      }else if(a<0&&b<0){
+        steps=[
+          '두 음수(−)의 합: 절댓값을 더하고 음수(-) 부호',
+          `|${a}| + |${b}| = ${Math.abs(a)} + ${Math.abs(b)} = ${Math.abs(a)+Math.abs(b)}`,
+          `두 음수이므로 → <strong>${answer}</strong>`
+        ];
+      }else{
+        const big=Math.abs(a)>=Math.abs(b)?a:b;
+        const small=Math.abs(a)<Math.abs(b)?a:b;
+        steps=[
+          '부호가 다른 두 수의 합 → 절댓값의 차, 큰 쪽 부호',
+          `절댓값의 차: ${Math.abs(big)} − ${Math.abs(small)} = ${Math.abs(big)-Math.abs(small)}`,
+          `절댓값이 큰 수(${Math.abs(big)})는 ${big>0?'양수(+)':'음수(−)'}`,
+          `정답: <strong>${answer}</strong>`
+        ];
+      }
+    }else{
+      const b2=-b;
+      steps=['뺄셈 → 덧셈으로 변환: a − b = a + (−b)',
+             `${irWrapNum(a)} − ${irWrapNum(b)} = ${irWrapNum(a)} + (${b2})`];
+      if(a>=0&&b2>=0) steps.push(`두 양수의 합: ${a} + ${b2} = <strong>${answer}</strong>`);
+      else if(a<0&&b2<0) steps.push(`두 음수의 합: −(${Math.abs(a)}+${Math.abs(b2)}) = <strong>${answer}</strong>`);
+      else{
+        const big=Math.abs(a)>=Math.abs(b2)?a:b2;
+        const small=Math.abs(a)<Math.abs(b2)?a:b2;
+        steps.push(`절댓값의 차: ${Math.abs(big)} − ${Math.abs(small)} = ${Math.abs(big)-Math.abs(small)}`);
+        steps.push(`큰 쪽(${big>0?'양수':'음수'}) 부호 → <strong>${answer}</strong>`);
+      }
+    }
+
+  }else if(diff==='medium'){
+    const t=irRi(0,2);
+    if(t===0){
+      const a=irRnz(-12,12),b=irRnz(-12,12);
+      answer=a*b; question=`${irWrapNum(a)} × ${irWrapNum(b)} = ?`;
+      const same=(a>0&&b>0)||(a<0&&b<0);
+      steps=[
+        '곱셈 부호 규칙: 같은 부호 → (+), 다른 부호 → (−)',
+        `${a<0?'(−)':'(+)'} × ${b<0?'(−)':'(+)'} = ${same?'<strong>(+)</strong>':'<strong>(−)</strong>'}`,
+        `절댓값 곱: ${Math.abs(a)} × ${Math.abs(b)} = ${Math.abs(a*b)}`,
+        `정답: <strong>${answer}</strong>`
+      ];
+    }else if(t===1){
+      const b=irRnz(-10,10),r=irRnz(-10,10); const a=b*r;
+      answer=r; question=`${irWrapNum(a)} ÷ ${irWrapNum(b)} = ?`;
+      const same=(a>0&&b>0)||(a<0&&b<0);
+      steps=[
+        '나눗셈 부호 규칙: 곱셈과 동일 (같은 부호→양수, 다른 부호→음수)',
+        `${a<0?'(−)':'(+)'} ÷ ${b<0?'(−)':'(+)'} = ${same?'<strong>(+)</strong>':'<strong>(−)</strong>'}`,
+        `절댓값 나눗셈: ${Math.abs(a)} ÷ ${Math.abs(b)} = ${Math.abs(r)}`,
+        `정답: <strong>${answer}</strong>`
+      ];
+    }else{
+      const a=irRi(-10,10),b=irRnz(-6,6),c=irRnz(-6,6);
+      answer=a+b*c; question=`${irWrapNum(a)} + ${irWrapNum(b)} × ${irWrapNum(c)} = ?`;
+      steps=[
+        '연산 순서: 곱셈(×)을 덧셈(+)보다 먼저!',
+        `① 곱셈 먼저: ${irWrapNum(b)} × ${irWrapNum(c)} = <strong>${b*c}</strong>`,
+        `② 덧셈: ${irWrapNum(a)} + ${irWrapNum(b*c)} = <strong>${answer}</strong>`
+      ];
+    }
+
+  }else{
+    const t=Math.floor(Math.random()*5);
+    if(t===0){
+      const a=irRi(-10,10),b=irRi(-10,10),c=irRnz(-6,6);
+      answer=(a+b)*c; question=`(${a} + ${irWrapNum(b)}) × ${irWrapNum(c)} = ?`;
+      steps=[
+        '소괄호 안을 먼저 계산!',
+        `① 소괄호(): ${a} + ${irWrapNum(b)} = <strong>${a+b}</strong>`,
+        `② 곱셈: ${irWrapNum(a+b)} × ${irWrapNum(c)} = <strong>${answer}</strong>`
+      ];
+    }else if(t===1){
+      const a=irRnz(-8,8),b=irRnz(-8,8),c=irRi(-10,10);
+      answer=a*b-c; question=`${irWrapNum(a)} × ${irWrapNum(b)} − ${irWrapNum(c)} = ?`;
+      steps=[
+        '연산 순서: 곱셈(×) 먼저, 그 다음 뺄셈',
+        `① 곱셈: ${irWrapNum(a)} × ${irWrapNum(b)} = <strong>${a*b}</strong>`,
+        `② 뺄셈: ${irWrapNum(a*b)} − ${irWrapNum(c)} = <strong>${answer}</strong>`
+      ];
+    }else if(t===2){
+      const x=irRi(-4,4),b=irRi(-6,6),a=irRi(-6,6),c=irRnz(-3,3);
+      const inner=b-x, mid=a+inner;
+      answer=c*mid;
+      question=`${irWrapNum(c)} × [${a} + {${b} − (${irWrapNum(x)})}] = ?`;
+      steps=[
+        '순서: 소괄호() → 중괄호{} → 대괄호[] → 곱셈',
+        `① 소괄호(): ${irWrapNum(x)} = ${x}`,
+        `② 중괄호{}: ${b} − (${x}) = <strong>${inner}</strong>`,
+        `③ 대괄호[]: ${a} + ${inner} = <strong>${mid}</strong>`,
+        `④ 곱셈: ${irWrapNum(c)} × ${mid} = <strong>${answer}</strong>`
+      ];
+    }else if(t===3){
+      const a=irRi(-10,10),b=irRnz(-5,5),c=irRnz(-5,5),d=irRi(-8,8);
+      const bc=b*c;
+      answer=a+bc-d;
+      question=`${irWrapNum(a)} + ${irWrapNum(b)} × ${irWrapNum(c)} − ${irWrapNum(d)} = ?`;
+      steps=[
+        '규칙: × ÷ 먼저, 그 다음 + − (왼→오)!',
+        `① 곱셈 먼저: ${irWrapNum(b)} × ${irWrapNum(c)} = <strong>${bc}</strong>`,
+        `② 덧셈: ${irWrapNum(a)} + ${irWrapNum(bc)} = <strong>${a+bc}</strong>`,
+        `③ 뺄셈: ${irWrapNum(a+bc)} − ${irWrapNum(d)} = <strong>${answer}</strong>`
+      ];
+    }else{
+      const dv=irRnz(-4,4), cv=dv*irRnz(-3,3);
+      const a=irRnz(-5,5), b=irRnz(-5,5), e=irRi(-8,8);
+      const mult=a*b, div=cv/dv;
+      answer=mult+div-e;
+      question=`${irWrapNum(a)} × ${irWrapNum(b)} + ${irWrapNum(cv)} ÷ ${irWrapNum(dv)} − ${irWrapNum(e)} = ?`;
+      steps=[
+        '가감승제 모두! 규칙: × ÷ 먼저, 왼쪽부터',
+        `① 곱셈: ${irWrapNum(a)} × ${irWrapNum(b)} = <strong>${mult}</strong>`,
+        `② 나눗셈: ${irWrapNum(cv)} ÷ ${irWrapNum(dv)} = <strong>${div}</strong>`,
+        `③ 덧셈: ${mult} + ${div} = <strong>${mult+div}</strong>`,
+        `④ 뺄셈: ${irWrapNum(mult+div)} − ${irWrapNum(e)} = <strong>${answer}</strong>`
+      ];
+    }
+  }
+
+  steps.push(`✅ 정답: <strong>${answer}</strong>`);
+  const ws=new Set();
+  while(ws.size<3){const d=irRnz(-Math.max(8,Math.abs(answer||8)),Math.max(8,Math.abs(answer||8)));if(answer+d!==answer)ws.add(answer+d);}
+  return{type:'int',question,answer:String(answer),choices:[String(answer),...[...ws].map(String)].sort(()=>Math.random()-.5),steps};
+}
+
+// ── 유리수 문제 생성 ───────────────────────────────────
+const irDENS=[2,3,4,5,6,8];
+function irGenRat(diff){
+  let question,ansF,steps=[];
+
+  if(diff==='easy'){
+    const d=irDENS[irRi(0,3)],n1=irRi(1,d),n2=irRi(1,d),op=Math.random()<.5?'+':'-';
+    const rn=op==='+'?n1+n2:n1-n2;
+    ansF=irSimp(rn,d);
+    question=`${irFh(n1,d)} ${op} ${irFh(n2,d)} = ?`;
+    steps=[
+      `분모가 같아요(${d}) → 분자끼리만 계산, 분모는 그대로!`,
+      `분자 계산: ${n1} ${op} ${n2} = <strong>${rn}</strong>`,
+      `결과: ${irFh(rn,d)}`
+    ];
+    if(ansF.d!==d) steps.push(`약분 (÷${irGcd(Math.abs(rn),d)}): ${irFh(rn,d)} = <strong>${irFh(ansF.n,ansF.d)}</strong>`);
+    else steps.push(`이미 기약분수: <strong>${irFh(ansF.n,ansF.d)}</strong>`);
+
+  }else if(diff==='medium'){
+    if(Math.random()<.5){
+      let d1=irDENS[irRi(0,4)],d2=irDENS[irRi(0,4)]; while(d2===d1)d2=irDENS[irRi(0,4)];
+      const n1=irRi(1,d1),n2=irRi(1,d2),op=Math.random()<.5?'+':'-';
+      const L=irLcm(d1,d2),m1=L/d1,m2=L/d2;
+      const rn=op==='+'?n1*m1+n2*m2:n1*m1-n2*m2;
+      ansF=irSimp(rn,L);
+      question=`${irFh(n1,d1)} ${op} ${irFh(n2,d2)} = ?`;
+      steps=[
+        `분모가 달라요(${d1}과 ${d2}) → 통분 필요!`,
+        `최소공배수(LCM) = <strong>${L}</strong>`,
+        `${irFh(n1,d1)} = ${irFh(n1*m1,L)} (분자·분모에 ${m1} 곱함)`,
+        `${irFh(n2,d2)} = ${irFh(n2*m2,L)} (분자·분모에 ${m2} 곱함)`,
+        `${irFh(n1*m1,L)} ${op} ${irFh(n2*m2,L)} = ${irFh(rn,L)}`
+      ];
+      if(ansF.d!==L) steps.push(`약분 (÷${irGcd(Math.abs(rn),L)}): <strong>${irFh(ansF.n,ansF.d)}</strong>`);
+      else steps.push(`기약분수: <strong>${irFh(ansF.n,ansF.d)}</strong>`);
+    }else{
+      const d1=irDENS[irRi(0,4)],d2=irDENS[irRi(0,4)],n1=irRi(1,d1),n2=irRi(1,d2);
+      ansF=irSimp(n1*n2,d1*d2);
+      question=`${irFh(n1,d1)} × ${irFh(n2,d2)} = ?`;
+      steps=[
+        '분수 곱셈: 분자×분자, 분모×분모',
+        `분자: ${n1} × ${n2} = <strong>${n1*n2}</strong>`,
+        `분모: ${d1} × ${d2} = <strong>${d1*d2}</strong>`,
+        `결과: ${irFh(n1*n2,d1*d2)}`
+      ];
+      if(ansF.d!==d1*d2) steps.push(`약분 (÷${irGcd(n1*n2,d1*d2)}): <strong>${irFh(ansF.n,ansF.d)}</strong>`);
+      else steps.push(`기약분수: <strong>${irFh(ansF.n,ansF.d)}</strong>`);
+    }
+  }else{
+    const rt=Math.floor(Math.random()*5);
+    if(rt===0){
+      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1);
+      const d2=irDENS[irRi(0,3)],n2=irRi(1,d2);
+      const d3=irDENS[irRi(0,3)],n3=irRi(1,d3);
+      const L=irLcm(d1,d2);
+      const sN=n1*(L/d1)+n2*(L/d2);
+      const sF=irSimp(sN,L);
+      const rN=sF.n*n3, rD=sF.d*d3;
+      ansF=irSimp(rN,rD);
+      question=`(${irFh(n1,d1)} + ${irFh(n2,d2)}) × ${irFh(n3,d3)} = ?`;
+      steps=[
+        '괄호 먼저! 안쪽 통분 후 곱셈',
+        `① 통분(LCM=${L}): ${irFh(n1*(L/d1),L)} + ${irFh(n2*(L/d2),L)} = ${irFh(sN,L)} = <strong>${irFh(sF.n,sF.d)}</strong>`,
+        `② 곱셈: ${irFh(sF.n,sF.d)} × ${irFh(n3,d3)} = ${irFh(rN,rD)}`,
+        `③ 약분: <strong>${irFh(ansF.n,ansF.d)}</strong>`
+      ];
+    }else if(rt===1){
+      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1);
+      const d2=irDENS[irRi(0,3)],n2=irRi(1,d2);
+      const d3=irDENS[irRi(0,3)],n3=irRi(1,d3);
+      const m1N=n1*n2, m1D=d1*d2;
+      const m1F=irSimp(m1N,m1D);
+      const rN=m1F.n*d3, rD=m1F.d*n3;
+      ansF=irSimp(rN,rD);
+      question=`${irFh(n1,d1)} × ${irFh(n2,d2)} ÷ ${irFh(n3,d3)} = ?`;
+      steps=[
+        '× ÷ 왼쪽부터 차례로 계산!',
+        `① ${irFh(n1,d1)} × ${irFh(n2,d2)} = ${irFh(m1N,m1D)} = <strong>${irFh(m1F.n,m1F.d)}</strong>`,
+        `② ${irFh(m1F.n,m1F.d)} ÷ ${irFh(n3,d3)} = ${irFh(m1F.n,m1F.d)} × ${irFh(d3,n3)} = ${irFh(rN,rD)}`,
+        `③ 약분: <strong>${irFh(ansF.n,ansF.d)}</strong>`
+      ];
+    }else if(rt===2){
+      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1);
+      const d2=irDENS[irRi(0,3)],n2=irRi(1,d2);
+      const d3=irDENS[irRi(0,3)],n3=irRi(1,d3);
+      const mN=n2*n3, mD=d2*d3;
+      const mF=irSimp(mN,mD);
+      const L=irLcm(d1,mF.d);
+      const rN=n1*(L/d1)+mF.n*(L/mF.d);
+      ansF=irSimp(rN,L);
+      question=`${irFh(n1,d1)} + ${irFh(n2,d2)} × ${irFh(n3,d3)} = ?`;
+      steps=[
+        '곱셈(×) 먼저!',
+        `① ${irFh(n2,d2)} × ${irFh(n3,d3)} = ${irFh(mN,mD)} = <strong>${irFh(mF.n,mF.d)}</strong>`,
+        `② 통분(LCM=${L}): ${irFh(n1*(L/d1),L)} + ${irFh(mF.n*(L/mF.d),L)} = ${irFh(rN,L)}`,
+        `③ 약분: <strong>${irFh(ansF.n,ansF.d)}</strong>`
+      ];
+    }else if(rt===3){
+      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1);
+      let d2=irDENS[irRi(1,4)],n2=irRi(1,d2);
+      let d3=irDENS[irRi(1,4)],n3=irRi(1,d3);
+      let L2=irLcm(d2,d3);
+      let sN=n2*(L2/d2)-n3*(L2/d3);
+      if(sN<=0){n2=n2+1;sN=n2*(L2/d2)-n3*(L2/d3);}
+      if(sN<=0){n3=Math.max(1,n3-1);sN=n2*(L2/d2)-n3*(L2/d3);}
+      const sF=irSimp(Math.max(sN,1),L2);
+      const rN=n1*sF.n, rD=d1*sF.d;
+      ansF=irSimp(rN,rD);
+      question=`${irFh(n1,d1)} × (${irFh(n2,d2)} − ${irFh(n3,d3)}) = ?`;
+      steps=[
+        '괄호 먼저! 뺄셈 통분 후 곱셈',
+        `① 통분(LCM=${L2}): ${irFh(n2*(L2/d2),L2)} − ${irFh(n3*(L2/d3),L2)} = ${irFh(sN,L2)} = <strong>${irFh(sF.n,sF.d)}</strong>`,
+        `② 곱셈: ${irFh(n1,d1)} × ${irFh(sF.n,sF.d)} = ${irFh(rN,rD)}`,
+        `③ 약분: <strong>${irFh(ansF.n,ansF.d)}</strong>`
+      ];
+    }else{
+      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1);
+      const d2=irDENS[irRi(0,3)],n2=irRi(1,d2);
+      const d3=irDENS[irRi(0,3)],n3=irRi(1,d3);
+      const d4=irDENS[irRi(0,3)],n4=irRi(1,d4);
+      const p1N=n1*d2, p1D=d1*n2;
+      const p1F=irSimp(p1N,p1D);
+      const p2N=n3*n4, p2D=d3*d4;
+      const p2F=irSimp(p2N,p2D);
+      const L=irLcm(p1F.d,p2F.d);
+      const rN=p1F.n*(L/p1F.d)+p2F.n*(L/p2F.d);
+      ansF=irSimp(rN,L);
+      question=`${irFh(n1,d1)} ÷ ${irFh(n2,d2)} + ${irFh(n3,d3)} × ${irFh(n4,d4)} = ?`;
+      steps=[
+        '÷ 와 × 각각 먼저 계산 후 + !',
+        `① ${irFh(n1,d1)} ÷ ${irFh(n2,d2)} = ${irFh(p1N,p1D)} = <strong>${irFh(p1F.n,p1F.d)}</strong>`,
+        `② ${irFh(n3,d3)} × ${irFh(n4,d4)} = ${irFh(p2N,p2D)} = <strong>${irFh(p2F.n,p2F.d)}</strong>`,
+        `③ 통분(LCM=${L}): ${irFh(p1F.n*(L/p1F.d),L)} + ${irFh(p2F.n*(L/p2F.d),L)} = ${irFh(rN,L)}`,
+        `④ 약분: <strong>${irFh(ansF.n,ansF.d)}</strong>`
+      ];
+    }
+  }
+
+  steps.push(`✅ 정답: <strong>${irFh(ansF.n,ansF.d)}</strong>`);
+  const ca=irFs(ansF),used=new Set([ca]),wrongs=[];
+  const cands=[irSimp(ansF.n+1,ansF.d),irSimp(ansF.n-1,ansF.d),irSimp(ansF.n,ansF.d+1),irSimp(ansF.d,ansF.n||1),irSimp(ansF.n+2,ansF.d)];
+  for(const w of cands){const s=irFs(w);if(w.d>0&&!used.has(s)&&wrongs.length<3){used.add(s);wrongs.push(w);}}
+  while(wrongs.length<3){const w=irSimp(ansF.n+irRnz(-3,3),ansF.d+irRi(0,2));const s=irFs(w);if(w.d>0&&!used.has(s)){used.add(s);wrongs.push(w);}}
+  return{type:'rat',question,answer:ca,choices:[ca,...wrongs.map(irFs)].sort(()=>Math.random()-.5),steps};
+}
+
+// ── 메뉴 ──────────────────────────────────────────────
+function irPickMode(m){
+  irS.mode=m;
+  ['int','rat'].forEach(k=>document.getElementById('ir-btn-'+k).classList.toggle('active',k===m));
+  irUpdateConceptPreview(); irUpdateStartBtn();
+}
+function irPickDiff(d){
+  irS.diff=d;
+  ['easy','medium','hard'].forEach(k=>document.getElementById('ir-btn-'+k).classList.toggle('active',k===d));
+  irUpdateConceptPreview(); irUpdateStartBtn();
+}
+function irUpdateStartBtn(){
+  document.getElementById('ir-start-btn').disabled=!(irS.mode&&irS.diff);
+}
+function irUpdateConceptPreview(){
+  const cp=document.getElementById('ir-concept-preview');
+  const cb=document.getElementById('ir-concept-box');
+  if(!irS.mode||!irS.diff){cp.classList.remove('show');return;}
+  const key=irS.mode+'_'+irS.diff;
+  const c=irCONCEPTS[key];
+  if(!c){cp.classList.remove('show');return;}
+  cb.innerHTML=`<h4>📐 ${c.title}</h4><div class="rule">${c.rules.map(r=>`• ${r}`).join('<br>')}</div><div class="example">💡 예시: ${c.ex}</div>`;
+  cp.classList.add('show');
+}
+
+// ── 게임 시작 ──────────────────────────────────────────
+function irStartGame(){
+  irS.qs=Array.from({length:10},()=>irS.mode==='int'?irGenInt(irS.diff):irGenRat(irS.diff));
+  irS.cur=0;irS.score=0;irS.correct=0;irS.wrong=0;irS.streak=0;irS.mistakes=[];
+  showScreen('ir-game');
+  document.getElementById('ir-tip-card').innerHTML=irTIPS[irS.mode+'_'+irS.diff]||'';
+  irLoadQ();
+}
+function irRetryGame(){ irStartGame(); }
+
+// ── 문제 로드 ──────────────────────────────────────────
+function irLoadQ(){
+  const q=irS.qs[irS.cur];
+  irS.answered=false;
+  document.getElementById('ir-prog-label').textContent=`${irS.cur+1} / 10`;
+  document.getElementById('ir-prog-fill').style.width=`${irS.cur/10*100}%`;
+  document.getElementById('ir-score-badge').textContent=`⭐ ${irS.score}`;
+  document.getElementById('ir-prob-expr').innerHTML=q.question;
+  document.getElementById('ir-feedback').textContent='';
+  document.getElementById('ir-feedback').className='ir-feedback';
+  document.getElementById('ir-hint-overlay').classList.remove('show');
+
+  const sb=document.getElementById('ir-streak-badge');
+  if(irS.streak>=2){sb.textContent=`🔥 ${irS.streak}연속`;sb.classList.add('show');}
+  else sb.classList.remove('show');
+
+  const grid=document.getElementById('ir-ans-grid');
+  grid.innerHTML=q.choices.map((c,i)=>`
+    <button class="ir-ans-btn" id="ir-ab${i}" onclick="irCheckAns(${i})">
+      ${irS.mode==='rat'?irFhFromStr(c):c}
+    </button>`).join('');
+
+  clearInterval(irS.timerID);
+  irS.tLeft=30; irUpdTimer();
+  irS.timerID=setInterval(()=>{
+    irS.tLeft--; irUpdTimer();
+    if(irS.tLeft<=0){clearInterval(irS.timerID);irTimeUp();}
+  },1000);
+}
+
+function irFhFromStr(s){
+  if(!s.includes('/')) return `<strong>${s}</strong>`;
+  const [n,d]=s.split('/');
+  return `<span class="ir-frac"><span class="ir-ft">${n}</span><span class="ir-fb">${d}</span></span>`;
+}
+
+function irUpdTimer(){
+  const pct=irS.tLeft/30*100;
+  const f=document.getElementById('ir-timer-fill');
+  f.style.width=pct+'%';
+  f.className='ir-timer-fill'+(irS.tLeft<=5?' danger':irS.tLeft<=10?' warn':'');
+  document.getElementById('ir-timer-num').textContent=irS.tLeft;
+}
+
+// ── 정답 확인 ──────────────────────────────────────────
+function irCheckAns(idx){
+  if(irS.answered)return;
+  irS.answered=true;
+  clearInterval(irS.timerID);
+  const q=irS.qs[irS.cur];
+  const ok=q.choices[idx]===q.answer;
+
+  irDisableAnswers();
+  if(ok){
+    document.getElementById('ir-ab'+idx).classList.add('correct');
+    const bonus=Math.floor(irS.tLeft/30*10);
+    irS.score+=10+bonus; irS.correct++; irS.streak++;
+    const fb=document.getElementById('ir-feedback');
+    fb.className='ir-feedback ok';
+    fb.textContent=`✅ 정답! +${10+bonus}점${bonus>0?' (시간 보너스 +'+bonus+')':''}`;
+    irSpawnParticles();
+    setTimeout(()=>irNextQ(),1400);
+  }else{
+    document.getElementById('ir-ab'+idx).classList.add('wrong');
+    irS.wrong++; irS.streak=0;
+    irS.mistakes.push({q:q.question.replace(/<[^>]+>/g,''),a:q.answer});
+    const cbtn=q.choices.findIndex(c=>c===q.answer);
+    if(cbtn>=0) document.getElementById('ir-ab'+cbtn).classList.add('correct');
+    const fb=document.getElementById('ir-feedback');
+    fb.className='ir-feedback ng'; fb.textContent='❌ 틀렸어요. 풀이를 확인해봐요!';
+    irShowExplanation(q, false);
+  }
+}
+
+function irTimeUp(){
+  if(irS.answered)return;
+  irS.answered=true;
+  irS.wrong++; irS.streak=0;
+  const q=irS.qs[irS.cur];
+  irS.mistakes.push({q:q.question.replace(/<[^>]+>/g,''),a:q.answer});
+  irDisableAnswers();
+  const cbtn=q.choices.findIndex(c=>c===q.answer);
+  if(cbtn>=0) document.getElementById('ir-ab'+cbtn).classList.add('correct');
+  const fb=document.getElementById('ir-feedback');
+  fb.className='ir-feedback ng'; fb.textContent='⏰ 시간 초과!';
+  irShowExplanation(q, true);
+}
+
+function irDisableAnswers(){
+  for(let i=0;i<4;i++){const b=document.getElementById('ir-ab'+i);if(b)b.disabled=true;}
+}
+
+// ── 풀이 모달 표시 ────────────────────────────────────
+function irShowExplanation(q, isTimeUp){
+  const flash=document.getElementById('ir-flash-overlay');
+  flash.className='ir-flash-overlay';
+  void flash.offsetWidth;
+  flash.className='ir-flash-overlay '+(isTimeUp?'orange':'red');
+
+  const titleEl=document.getElementById('ir-wrong-title-text');
+  const xEl=document.getElementById('ir-wrong-x');
+  titleEl.textContent=isTimeUp?'시간 초과!':'틀렸어요!';
+  xEl.textContent=isTimeUp?'⏰':'❌';
+
+  const list=document.getElementById('ir-explain-steps');
+  list.innerHTML=q.steps.map((s,i)=>{
+    const isLast=i===q.steps.length-1;
+    const delay=`${i*140+100}ms`;
+    return `<li class="${isLast?'highlight':''}" style="animation-delay:${delay}">
+      <span class="step-num ${isLast?'final':''}">${isLast?'✅':`${i+1}.`}</span> ${s}
+    </li>`;
+  }).join('');
+
+  document.getElementById('ir-explain-overlay').classList.add('show');
+  window.scrollTo(0,0);
+}
+
+function irNextQ(){
+  document.getElementById('ir-explain-overlay').classList.remove('show');
+  irS.cur++;
+  if(irS.cur>=10) irShowResult();
+  else irLoadQ();
+}
+
+// ── 파티클 ──────────────────────────────────────────
+function irSpawnParticles(){
+  const emojis=['⭐','✨','💫','🎉','🌟','💥'];
+  for(let i=0;i<10;i++){
+    const p=document.createElement('div');
+    p.className='ir-particle';
+    p.textContent=emojis[irRi(0,5)];
+    p.style.left=irRi(5,95)+'%';
+    p.style.top=irRi(15,75)+'%';
+    p.style.animationDelay=(i*55)+'ms';
+    p.style.fontSize=irRi(14,28)+'px';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),950);
+  }
+}
+
+// ── 결과 ──────────────────────────────────────────────
+function irShowResult(){
+  clearInterval(irS.timerID);
+  showScreen('ir-result');
+  const acc=Math.round(irS.correct/10*100);
+  let emoji,msg;
+  if(acc>=90){emoji='🏆';msg='완벽해! 수학 천재 인정!';}
+  else if(acc>=70){emoji='⭐';msg='훌륭해! 조금만 더 연습하면 완벽!';}
+  else if(acc>=50){emoji='👍';msg='잘했어! 오답 노트로 부족한 부분 복습해봐!';}
+  else{emoji='💪';msg='괜찮아! 개념을 다시 읽고 도전해봐!';}
+  document.getElementById('ir-res-emoji').textContent=emoji;
+  document.getElementById('ir-res-score').textContent=irS.score;
+  document.getElementById('ir-res-msg').textContent=msg;
+  document.getElementById('ir-res-correct').textContent=irS.correct;
+  document.getElementById('ir-res-wrong').textContent=irS.wrong;
+  document.getElementById('ir-res-acc').textContent=acc+'%';
+
+  const ms=document.getElementById('ir-mistake-section');
+  const ml=document.getElementById('ir-mistake-list');
+  if(irS.mistakes.length>0){
+    ms.style.display='block';
+    ml.innerHTML=irS.mistakes.map(m=>`
+      <div class="ir-mistake-item">
+        <div class="ir-mq">문제: ${m.q}</div>
+        <div class="ir-ma">정답: <strong>${m.a}</strong></div>
+      </div>`).join('');
+  }else{
+    ms.style.display='none';
+  }
+}
+
+// ── 힌트 ──────────────────────────────────────────────
+function irShowHint(){
+  const key=irS.mode+'_'+irS.diff;
+  const concept=irCONCEPTS[key];
+  const tip=irTIPS[key]||'';
+
+  document.getElementById('ir-hint-tip').textContent=tip.replace(/^💡\s*/,'');
+
+  const ul=document.getElementById('ir-hint-rules');
+  ul.innerHTML=(concept?concept.rules:[]).map((r,i)=>
+    `<li style="animation-delay:${i*110+80}ms">• ${r}</li>`
+  ).join('');
+
+  document.getElementById('ir-hint-overlay').classList.add('show');
+  window.scrollTo(0,0);
+}
+function irCloseHint(){
+  document.getElementById('ir-hint-overlay').classList.remove('show');
+}
+
+function irGoMenu(){ showScreen('intrat-hub'); }
+
+// ── 절댓값 개념 영상 ──────────────────────────────────────
+function irAbsNL(marks){
+  const W=440,H=120,pad=26;
+  const xr=v=>pad+(v+10)*(W-2*pad)/20;
+  let ticks='';
+  for(let i=-10;i<=10;i++){
+    const x=xr(i), major=i%5===0;
+    ticks+=`<line x1="${x}" y1="${H-40}" x2="${x}" y2="${H-40+(major?10:6)}" stroke="#4a5a72" stroke-width="${major?2:1}"/>`;
+    if(major) ticks+=`<text x="${x}" y="${H-10}" text-anchor="middle" font-size="11" fill="#7c8db0">${i}</text>`;
+  }
+  let arcs='',dots='';
+  marks.forEach((m,idx)=>{
+    const x0=xr(0),x1=xr(m.v),mx=(x0+x1)/2,peak=H-40-34,col=m.color||'#60a5fa';
+    if(m.v!==0){
+      arcs+=`<path class="ir-nl-arc" d="M${x0},${H-40} Q${mx},${peak} ${x1},${H-40}" fill="none" stroke="${col}" stroke-width="2.5" style="animation-delay:${idx*300+150}ms"/>`;
+      arcs+=`<text x="${mx}" y="${peak-6}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}" class="ir-nl-arclabel" style="animation-delay:${idx*300+450}ms">${Math.abs(m.v)}</text>`;
+    }
+    dots+=`<circle cx="${x1}" cy="${H-40}" r="6" fill="${col}" class="ir-nl-dot" style="animation-delay:${idx*300}ms"/>`;
+    dots+=`<text x="${x1}" y="${H-52}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}" class="ir-nl-marklabel" style="animation-delay:${idx*300}ms">${m.label}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" class="ir-nl-svg"><line x1="${pad}" y1="${H-40}" x2="${W-pad}" y2="${H-40}" stroke="#4a5a72" stroke-width="2"/>${ticks}<circle cx="${xr(0)}" cy="${H-40}" r="5" fill="#94a3b8"/>${arcs}${dots}</svg>`;
+}
+let irAbsN=1;
+const IR_ABS_TOTAL=16;
+function irAbsFmt(v){ return v<0?'−'+Math.abs(v):String(v); }
+function irAbsGoto(n){
+  if(n<1)n=1; if(n>IR_ABS_TOTAL)n=IR_ABS_TOTAL;
+  irAbsN=n;
+  document.querySelectorAll('.ir-abs-step').forEach(el=>el.classList.toggle('active',+el.dataset.n===n));
+  document.getElementById('ir-abs-step-num').textContent=n;
+  document.getElementById('ir-abs-prev').disabled=(n===1);
+  document.getElementById('ir-abs-next').style.display=(n===IR_ABS_TOTAL)?'none':'';
+  window.scrollTo(0,0);
+  irAbsStepInit(n);
+}
+function irAbsNext(){ irAbsGoto(irAbsN+1); }
+function irAbsPrev(){ irAbsGoto(irAbsN-1); }
+function irAbsOpen(){
+  showScreen('ir-absconcept');
+  irAbsGoto(1);
+  Object.keys(irAbsSymState).forEach(k=>delete irAbsSymState[k]);
+  document.querySelectorAll('#ir-abs-row2,#ir-abs-row3,#ir-abs-done').forEach(el=>el.style.display='none');
+  document.querySelectorAll('#ir-abs-fb13r1,#ir-abs-fb13r2').forEach(el=>{el.className='ir-abs-feedback';el.textContent='';});
+  document.querySelectorAll('[data-n="13"] .ir-abs-choice').forEach(b=>b.classList.remove('ir-abs-sel','ir-abs-right','ir-abs-wrong'));
+  const fb12c=document.getElementById('ir-abs-fb12c'); if(fb12c){ fb12c.className='ir-abs-feedback'; fb12c.textContent=''; }
+  irAbsEx=null;
+  irAbsLvl=0;
+  irAbsLastDir=null;
+  irAbsXP=0; irAbsStreak=0; irAbsHearts=3;
+}
+function irAbsStepInit(n){
+  if(n===3){
+    const el=document.getElementById('ir-abs-nl-3');
+    if(!el.dataset.done){ el.innerHTML=irAbsNL([{v:-5,label:'−5',color:'#f87171'},{v:5,label:'+5',color:'#60a5fa'}]); el.dataset.done='1'; }
+  }
+  if(n===15 && !irAbsEx){ irAbsRenderLvlBtns(); irAbsRenderStats(); irAbsGenEx(); }
+  if(n===16){ const nc=document.getElementById('ir-abs-notecard'); if(nc && !nc.innerHTML) nc.innerHTML=mrNoteBody('irabs'); }
+}
+function irAbsCheck5(val,el){
+  const correct=val===8;
+  el.classList.add(correct?'ir-abs-right':'ir-abs-wrong');
+  const fb=document.getElementById('ir-abs-fb5');
+  fb.textContent=correct?'✅ 맞아! 0에서 8칸 떨어져 있으니까 8이야.':'❌ 아니야. 절댓값은 거리니까 음수가 될 수 없어. |−8| = 8';
+  fb.className='ir-abs-feedback show '+(correct?'ok':'ng');
+  document.getElementById('ir-abs-nl-5').innerHTML=irAbsNL([{v:-8,label:'−8',color:'#f87171'}]);
+  document.getElementById('ir-abs-reveal5').classList.add('show');
+}
+function irAbsCheck6(isYes,el){
+  el.classList.add(!isYes?'ir-abs-right':'ir-abs-wrong');
+  const fb=document.getElementById('ir-abs-fb6');
+  fb.textContent=!isYes?'✅ 맞아! 절댓값은 거리라서 절대 음수가 될 수 없어. |−3| = 3 (−3이 아니라 3!)':'❌ 아니야! 거리는 음수가 될 수 없어. |−3|은 0에서 3칸 떨어진 거리니까 양수 3이야.';
+  fb.className='ir-abs-feedback show '+(!isYes?'ok':'ng');
+  document.getElementById('ir-abs-nl-6').innerHTML=irAbsNL([{v:-3,label:'−3',color:'#f87171'}]);
+  document.getElementById('ir-abs-reveal6').classList.add('show');
+}
+function irAbsToggle8(el){ el.classList.toggle('ir-abs-sel'); }
+function irAbsCheck8(){
+  const btns=[...document.querySelectorAll('#ir-abs-checklist .ir-abs-choice')];
+  const correctSet=[-7,7];
+  const sel=btns.filter(b=>b.classList.contains('ir-abs-sel')).map(b=>Number(b.dataset.v));
+  const isCorrect=sel.length===2&&correctSet.every(v=>sel.includes(v));
+  btns.forEach(b=>{
+    const v=Number(b.dataset.v);
+    b.classList.remove('ir-abs-right','ir-abs-wrong');
+    if(correctSet.includes(v)) b.classList.add('ir-abs-right');
+    else if(b.classList.contains('ir-abs-sel')) b.classList.add('ir-abs-wrong');
+  });
+  const fb=document.getElementById('ir-abs-fb8');
+  fb.textContent=isCorrect?'✅ 맞아! −7과 7, 둘 다 0에서 7칸 떨어져 있어서 절댓값이 7이야.':'다시 봐봐 — 0에서 7칸 떨어진 수는 두 개야 (초록 표시 확인!)';
+  fb.className='ir-abs-feedback show '+(isCorrect?'ok':'ng');
+}
+function irAbsCheck9(isYes,el){
+  el.classList.add(!isYes?'ir-abs-right':'ir-abs-wrong');
+  const fb=document.getElementById('ir-abs-fb9');
+  fb.textContent=!isYes?'✅ 맞아! 항상 |a| = a인 건 아니야. a가 음수일 수도 있으니까.':'❌ a 앞에 −가 없다고 양수라고 확신할 수 없어. a 자체가 음수를 나타낼 수도 있거든!';
+  fb.className='ir-abs-feedback show '+(!isYes?'ok':'ng');
+  document.getElementById('ir-abs-nl-9').innerHTML=irAbsNL([{v:-3,label:'a=−3',color:'#f87171'}]);
+  document.getElementById('ir-abs-reveal9').classList.add('show');
+}
+function irAbsDynRender(v){
+  document.querySelectorAll('#ir-abs-dynpicks .ir-abs-choice').forEach(b=>b.classList.toggle('ir-abs-sel', Number(b.getAttribute('onclick').match(/-?\d+/)[0])===v));
+  document.getElementById('ir-abs-dyn-reveal').style.display='block';
+  const col=v<0?'#f87171':(v>0?'#60a5fa':'#94a3b8');
+  document.getElementById('ir-abs-nl-dyn').innerHTML=irAbsNL([{v:v,label:'a='+irAbsFmt(v),color:col}]);
+  const rule=v>=0?`a ≥ 0 이니까 |a| = a = ${Math.abs(v)}`:`a &lt; 0 이니까 |a| = <span class="ir-abs-negflag"><span class="ir-abs-negsign">−</span>a</span> = ${Math.abs(v)}<span class="ir-abs-negnote">※ 앞에 −가 있어도 결과는 양수! 여기 −는 '음수'가 아니라 '반대수(부호를 바꾼다)'라는 뜻이야.</span>`;
+  document.getElementById('ir-abs-dyn-text').innerHTML=`<b>a = ${irAbsFmt(v)}</b> 일 때 <b>|a| = ${Math.abs(v)}</b><br>${rule}`;
+}
+function irAbsDynSet(v,el){ irAbsDynRender(v); }
+function irAbsDynCustom(){
+  const raw=(document.getElementById('ir-abs-dyn-input').value||'').trim();
+  const v=Number(raw);
+  if(raw===''||Number.isNaN(v)) return;
+  irAbsDynRender(v);
+}
+function irAbsCheck10(isYes,el){
+  el.classList.add(!isYes?'ir-abs-right':'ir-abs-wrong');
+  const fb=document.getElementById('ir-abs-fb10');
+  fb.textContent=!isYes?'✅ 맞아! |−a|가 항상 a인 건 아니야.':'❌ a가 음수일 때도 확인해봐 (아래 표).';
+  fb.className='ir-abs-feedback show '+(!isYes?'ok':'ng');
+  document.getElementById('ir-abs-reveal10').classList.add('show');
+}
+const IR_ABS_SYM_CORRECT={r1a:'-a',r1b:'-a',r2a:'a',r2b:'a'};
+const irAbsSymState={};
+function irAbsSym(key,el){
+  el.parentElement.querySelectorAll('.ir-abs-choice').forEach(b=>b.classList.remove('ir-abs-sel'));
+  el.classList.add('ir-abs-sel');
+  irAbsSymState[key]=el.dataset.ans;
+  if(key==='r1a'||key==='r1b') irAbsSymCheck(['r1a','r1b'],'ir-abs-fb13r1','ir-abs-row2','a<0이면 a는 이미 음수라서 |a|=−a(양수)가 되고, |−a|도 결과는 똑같이 −a야.');
+  if(key==='r2a'||key==='r2b') irAbsSymCheck(['r2a','r2b'],'ir-abs-fb13r2','ir-abs-row3','a>0이면 |a|=a, 그리고 |−a|도 |a|와 같아서 결과는 a야.');
+}
+function irAbsSymCheck(keys,fbId,revealId,okMsg){
+  if(keys.some(k=>!irAbsSymState[k])) return;
+  const ok=keys.every(k=>irAbsSymState[k]===IR_ABS_SYM_CORRECT[k]);
+  const fb=document.getElementById(fbId);
+  if(ok){
+    fb.textContent='✅ 맞아! '+okMsg;
+    fb.className='ir-abs-feedback show ok';
+    document.getElementById(revealId).style.display='block';
+  }else{
+    fb.textContent='❌ 다시 생각해봐. 둘 다 맞아야 다음으로 넘어가.';
+    fb.className='ir-abs-feedback show ng';
+  }
+}
+
+// ── 범위 → 식 간단히 연습 ──────────────────────────────────
+let irAbsEx=null;
+function irAbsFmtExpr(k,c){
+  let s = k===1 ? 'a' : (k===-1 ? '−a' : irAbsFmt(k)+'a');
+  if(c>0) s += ' + '+c; else if(c<0) s += ' − '+Math.abs(c);
+  return s;
+}
+function irAbsGcdN(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }
+function irAbsRootLabel(c,k){
+  if(c===0) return '0';
+  let num=-c, den=k;
+  if(den<0){ num=-num; den=-den; }
+  const g=irAbsGcdN(num,den);
+  num/=g; den/=g;
+  return den===1 ? String(num) : `${num}/${den}`;
+}
+const IR_ABS_LEVELS=[
+  {k:1,csign:-1,label:'a − n',pairNote:'🔍 1↔2 비교: a−n vs a+n — 상수 부호가 바뀌면 기준점이 반대로 움직여.'},
+  {k:1,csign:1, label:'a + n',pairNote:'🔍 2↔1 비교: a+n vs a−n — 상수 부호가 바뀌면 기준점이 반대로 움직여.'},
+  {k:2,csign:-1,label:'2a − n',pairNote:'🔍 3↔4 비교: 계수가 커져도(2,3) 부호 판단 원리는 똑같아, 기준점만 달라져.'},
+  {k:3,csign:1, label:'3a + n',pairNote:'🔍 4↔3 비교: 계수(1,2,3)가 달라져도 판단 원리는 똑같아.'},
+  {k:2,csign:-1,label:'2a − n',pairNote:'🔍 5↔6 비교: 계수는 같아도 상수 부호에 따라 기준점이 달라져.'},
+  {k:2,csign:1, label:'2a + n',pairNote:'🔍 6↔5 비교: 계수는 같아도 상수 부호에 따라 기준점이 달라져.'}
+];
+let irAbsLvl=0;
+let irAbsLastDir=null;
+function irAbsNextDir(){ irAbsLastDir = (irAbsLastDir==='gt') ? 'lt' : 'gt'; return irAbsLastDir; }
+let irAbsXP=0, irAbsStreak=0, irAbsHearts=3;
+function irAbsRenderStats(){
+  const bar=document.getElementById('ir-abs-statsbar');
+  if(!bar) return;
+  bar.innerHTML = `<span class="xp">⭐ ${irAbsXP}</span><span class="streak">🔥 ${irAbsStreak}</span><span class="hearts">${'❤️'.repeat(irAbsHearts)}${'🖤'.repeat(3-irAbsHearts)}</span>`;
+}
+function irAbsCorrectEvent(){
+  irAbsXP+=10;
+  irAbsStreak+=1;
+  if(irAbsStreak%5===0 && irAbsHearts<3) irAbsHearts++;
+  irAbsRenderStats();
+}
+function irAbsWrongEvent(){
+  irAbsStreak=0;
+  irAbsHearts=Math.max(0,irAbsHearts-1);
+  irAbsRenderStats();
+}
+function irAbsRenderLvlBtns(){
+  document.getElementById('ir-abs-lvl-btns').innerHTML = IR_ABS_LEVELS.map((lv,i)=>
+    `<button class="ir-abs-choice${i===irAbsLvl?' ir-abs-sel':''}" onclick="irAbsPickLevel(${i})">${i+1}. ${lv.label}</button>`
+  ).join('');
+}
+function irAbsPickLevel(i){
+  irAbsLvl=i;
+  irAbsRenderLvlBtns();
+  irAbsGenEx();
+}
+function irAbsExReroll(){ irAbsGenEx(); }
+function irAbsGenEx(){
+  const lv=IR_ABS_LEVELS[irAbsLvl];
+  const mag=1+Math.floor(Math.random()*9);
+  const c=lv.csign*mag;
+  const dir=irAbsNextDir();
+  const sign = dir==='lt' ? (lv.k>0?'neg':'pos') : (lv.k>0?'pos':'neg');
+  irAbsEx={k:lv.k,c,dir,sign,rootLabel:irAbsRootLabel(c,lv.k),pairNote:lv.pairNote};
+  irAbsRenderEx();
+}
+function irAbsRenderEx(){
+  const {k,c,dir,rootLabel,pairNote}=irAbsEx;
+  const exprStr=irAbsFmtExpr(k,c);
+  const rangeStr = dir==='lt' ? `a &lt; ${rootLabel}` : `a &gt; ${rootLabel}`;
+  document.getElementById('ir-abs-ex-prob').innerHTML=`<b>${rangeStr}</b>일 때, <b>${exprStr}</b>의 부호는?`;
+  document.getElementById('ir-abs-ex-pairnote').textContent=pairNote||'';
+  document.getElementById('ir-abs-ex-step2').style.display='none';
+  ['ir-abs-ex-fb1','ir-abs-ex-fb2'].forEach(id=>{ const fb=document.getElementById(id); fb.className='ir-abs-feedback'; fb.textContent=''; });
+  document.querySelectorAll('#ir-abs-ex-signchoices .ir-abs-choice').forEach(b=>b.classList.remove('ir-abs-sel','ir-abs-right','ir-abs-wrong'));
+}
+function irAbsExSign(ans,el){
+  const correct=ans===irAbsEx.sign;
+  el.classList.add(correct?'ir-abs-right':'ir-abs-wrong');
+  const fb=document.getElementById('ir-abs-ex-fb1');
+  if(correct){
+    fb.textContent='✅ 맞아! ('+(irAbsEx.dir==='lt'?`a가 ${irAbsEx.rootLabel}보다 작으니까`:`a가 ${irAbsEx.rootLabel}보다 크니까`)+')';
+    fb.className='ir-abs-feedback show ok';
+    irAbsExShowStep2();
+  }else{
+    fb.textContent='❌ 다시 생각해봐. 식이 0이 되는 a값을 기준으로, 주어진 범위가 그보다 작은지 큰지 봐.';
+    fb.className='ir-abs-feedback show ng';
+    irAbsWrongEvent();
+  }
+}
+function irAbsExShowStep2(){
+  const {k,c}=irAbsEx;
+  const exprStr=irAbsFmtExpr(k,c);
+  const negStr=irAbsFmtExpr(-k,-c);
+  document.getElementById('ir-abs-ex-q2').innerHTML=`그러면 <b>|${exprStr}|</b>를 간단히 하면?`;
+  const opts = Math.random()<0.5 ? [['same',exprStr],['neg',negStr]] : [['neg',negStr],['same',exprStr]];
+  document.getElementById('ir-abs-ex-simchoices').innerHTML = opts.map(([tag,label])=>`<button class="ir-abs-choice" onclick="irAbsExSim('${tag}',this)">${label}</button>`).join('');
+  document.getElementById('ir-abs-ex-step2').style.display='block';
+}
+function irAbsExSim(ans,el){
+  const correct=(irAbsEx.sign==='pos'&&ans==='same')||(irAbsEx.sign==='neg'&&ans==='neg');
+  el.classList.add(correct?'ir-abs-right':'ir-abs-wrong');
+  const fb=document.getElementById('ir-abs-ex-fb2');
+  if(correct){
+    fb.textContent = (irAbsEx.sign==='pos' ? '✅ 맞아! 이미 양수니까 절댓값 기호만 벗으면 돼.' : '✅ 맞아! 음수니까 절댓값을 벗으려면 부호를 바꿔야(−를 곱해야) 해.') + ' (+10 ⭐) 위 "🔄 다른 범위로 다시" 또는 다른 레벨로 계속해봐.';
+    fb.className='ir-abs-feedback show ok';
+    irAbsCorrectEvent();
+  }else{
+    fb.textContent='❌ 다시 생각해봐. 음수면 −를 곱해서 양수로 만들어야 절댓값을 벗을 수 있어.';
+    fb.className='ir-abs-feedback show ng';
+    irAbsWrongEvent();
+  }
+}
+function irAbsToggle12c(el){ el.classList.toggle('ir-abs-sel'); }
+function irAbsCheck12c(){
+  const btns=[...document.querySelectorAll('#ir-abs-12c-choices .ir-abs-choice')];
+  const correctSet=['zero','neg'];
+  const sel=btns.filter(b=>b.classList.contains('ir-abs-sel')).map(b=>b.dataset.v);
+  const isCorrect=sel.length===2&&correctSet.every(v=>sel.includes(v));
+  btns.forEach(b=>{
+    const v=b.dataset.v;
+    b.classList.remove('ir-abs-right','ir-abs-wrong');
+    if(correctSet.includes(v)) b.classList.add('ir-abs-right');
+    else if(b.classList.contains('ir-abs-sel')) b.classList.add('ir-abs-wrong');
+  });
+  const fb=document.getElementById('ir-abs-fb12c');
+  fb.textContent=isCorrect?'✅ 맞아! a=0이거나 a<0(즉 a≤0)일 때 |a| = −a가 성립해.':'다시 봐봐 — 초록 표시된 경우를 확인해!';
+  fb.className='ir-abs-feedback show '+(isCorrect?'ok':'ng');
+  if(isCorrect) document.getElementById('ir-abs-done').style.display='block';
+}
+
+// ── 정원 연동(복습핀 + 오늘 배운 것 적기) ──────────────────
+MR_UNITS['irabs'] = { make: mrIrAbsMake };
+function mrIrAbsMake(id){
+  if(id==='abs8') return {spec:{kind:'choice',options:['8','−8','0','16'],answer:'8',reason:null}, q:mrSnapWrap('<b>|−8|</b>은 얼마일까?'), s:mrSnapWrap('0에서 8칸 떨어져 있으니 |−8| = 8')};
+  if(id==='neg3eq') return {spec:{kind:'choice',options:['맞다 (−3)','아니다'],answer:'아니다',reason:null}, q:mrSnapWrap('<b>|−3| = −3</b> 일까?'), s:mrSnapWrap('절댓값은 거리라서 음수가 될 수 없어. |−3| = 3')};
+  if(id==='litA') return {spec:{kind:'choice',options:['맞다 (항상 |a|=a)','아니다'],answer:'아니다',reason:null}, q:mrSnapWrap('문자 a의 절댓값, <b>항상 |a| = a</b>일까?'), s:mrSnapWrap('a=−3이면 |a|=3≠a. a≥0이면 |a|=a, a&lt;0이면 |a|=−a가 돼.')};
+  if(id==='litNegA') return {spec:{kind:'choice',options:['맞다 (항상 |−a|=a)','아니다'],answer:'아니다',reason:null}, q:mrSnapWrap('<b>|−a| = a</b>일까?'), s:mrSnapWrap('|−a|는 항상 |a|와 같아. a가 음수면 |−a|=−a가 돼.')};
+  if(id==='rangeprob'){
+    if(!irAbsEx) return null;
+    const exprStr=irAbsFmtExpr(irAbsEx.k, irAbsEx.c);
+    const negStr=irAbsFmtExpr(-irAbsEx.k, -irAbsEx.c);
+    const ansStr = irAbsEx.sign==='pos' ? exprStr : negStr;
+    const probEl=document.getElementById('ir-abs-ex-prob');
+    return {spec:{kind:'self'}, q:mrSnapWrap(probEl?probEl.innerHTML:''), s:mrSnapWrap('|'+exprStr+'| = '+ansStr)};
+  }
+  return null;
+}
+mrNoteUnit('irabs', {
+  groups: { A: /절댓값|수직선|원점|거리/, B: /부호|음수|양수/, C: /기준점|범위/ },
+  words: /절댓값|수직선|원점|거리|부호|음수|양수|기준점|범위/g,
+  keywordMsg: '절댓값과 관련된 낱말(절댓값·수직선·원점·거리·부호·음수·양수·기준점·범위 등)을 넣어서 더 적어볼까요?',
+  prompt: '오늘 절댓값에서 배운 걸 내 말로 적어보자!',
+  sampleAnswer: '절댓값은 수직선에서 원점까지의 거리라서 항상 0 이상이고, 음수의 절댓값도 양수가 된다. 문자 a의 절댓값은 a의 부호에 따라 a이거나 −a이다.',
+  texts: function(){ return '절댓값은 수직선에서 원점까지의 거리를 나타내고 항상 0 또는 양수이다. 음수의 절댓값도 양수가 된다. 문자 a의 절댓값은 a의 부호에 따라 a이거나 −a이다. 범위가 주어지면 기준점을 기준으로 부호를 판단해서 절댓값을 간단히 할 수 있다.'; }
+});
 
 // ST state + utils + genQs + startQuiz/startQuizHard
 const ST = {
@@ -18191,6 +19717,28 @@ FMN_SETS.forEach(function(set){
   CARD_DATA[set].push({tag: '✍️ 오늘 배운 것 적기', tagColor: '#fbbf24', bg: 'rgba(251,191,36,.06)', bd: 'rgba(251,191,36,.3)', body: mrNoteBody('factmult')});
 });
 
+// 방정식의 뜻: 목록에서 카드를 한 장씩 연다(eqmOpen이 만드는 한 장짜리 묶음). 정원이 편지 주소(?open=묶음:0)로 바로 열 수 있게 그 묶음을 미리 만들어 둔다.
+// 값은 카드를 닫고 돌아갈 목록 화면.
+var EQM_SLICES = {'eq-meaning-0-1': 'eq-meaning-list', 'eq-meaning-1-2': 'eq-meaning-prop', 'eq-meaning-2-3': 'eq-meaning-prop', 'eq-meaning-3-4': 'eq-meaning-list', 'eq-meaning-4-5': 'eq-meaning-list', 'eq-meaning-5-6': 'eq-meaning-list', 'eq-meaning-6-7': 'eq-meaning-list', 'eq-meaning-7-8': 'eq-meaning-list', 'eq-meaning-8-9': 'eq-meaning-list', 'eq-meaning-9-10': 'eq-meaning-list'};
+Object.keys(EQM_SLICES).forEach(function(k){ var p = k.split('-'); CARD_DATA[k] = CARD_DATA['eq-meaning'].slice(+p[2], +p[3]); });
+mrCardUnit('eqmcard', {
+  sets: Object.keys(EQM_SLICES),
+  home: function(set){ return EQM_SLICES[set]; },
+  kindOf: function(){ return 'open'; }
+});
+mrNoteUnit('eqmeaning', {
+  groups: {A: /방정식|항등식/, B: /등식의성질|양변|양쪽|똑같이|같은수|저울|이항/, C: /참|거짓|넣/},
+  words: /일차방정식|방정식|항등식|등식의성질|등식|양변|양쪽|똑같이|같은수|저울|이항|참|거짓|x|\d+/g,
+  keywordMsg: '방정식(또는 항등식)이 무엇인지와 함께, 양쪽에 똑같이 하면 등식이 그대로라는 것이나 x에 넣는 수에 따라 참·거짓이 바뀌는 것을 적어 주세요.',
+  prompt: '방정식은 어떤 식인지, 그리고 양쪽에 같은 수를 더하거나 곱해도 왜 괜찮은지 내 말로 써 보세요.',
+  sampleAnswer: 'x에 어떤 수를 넣느냐에 따라 맞기도 하고 틀리기도 하는 식이 방정식이다. 저울 양쪽에 같은 무게를 올리거나 내려도 평형이 그대로이듯, 등식도 양쪽에 똑같이 하면 그대로다.',
+  texts: function(){
+    var box = document.createElement('div');
+    return CARD_DATA['eq-meaning'].map(function(c){ box.innerHTML = c.body + (c.ans || ''); return box.textContent; }).join('');
+  }
+});
+CARD_DATA['eq-meaning-note'] = [{tag: '✍️ 오늘 배운 것 적기', tagColor: '#fbbf24', bg: 'rgba(251,191,36,.06)', bd: 'rgba(251,191,36,.3)', body: mrNoteBody('eqmeaning')}];
+
 // 기본 퀴즈(fm): 푼 문제를 정원의 선택형 복습으로 보낸다. 문제는 한 판마다 랜덤으로 만들어지므로 그 판의 문제를 그대로 편지에 담는다.
 // 풀이는 buildQCExplain의 해설이고, 그 해설이 쓰는 색상 변수(--yellow)는 정원에 없어서 감싸는 상자에서 정해 준다.
 MR_UNITS['fmquiz'] = {
@@ -19069,6 +20617,164 @@ function renderNotebook(){
     setMode(pref());
   };
   new MutationObserver(queue).observe(document.body, {childList:true, subtree:true});
+})();
+</script>
+<!-- 듀오링고형 전체 화면 풀이 (카드의 ▶ 직접 해 보기) -->
+<style>
+#duo-ov{position:fixed;inset:0;z-index:9999;background:#fff;color:#3c3c3c;font-family:'Nanum Gothic',sans-serif;overflow-y:auto;display:none;text-align:left}
+#duo-ov.show{display:block}
+#duo-ov *{box-sizing:border-box}
+#duo-ov .d-app{max-width:600px;margin:0 auto;padding:0 16px}
+#duo-ov .d-top{display:flex;align-items:center;gap:14px;padding:18px 0 8px}
+#duo-ov .d-x{font-size:1.4rem;color:#afafaf;cursor:pointer;background:none;border:0;padding:0 4px}
+#duo-ov .d-bar{flex:1;height:16px;background:#e5e5e5;border-radius:999px;overflow:hidden}
+#duo-ov .d-bar i{display:block;height:100%;width:0;background:#58cc02;border-radius:999px;transition:width .5s cubic-bezier(.3,1.4,.6,1)}
+#duo-ov .d-stage{padding:18px 0 170px;word-break:keep-all}
+#duo-ov .d-kicker{font-family:'Jua',sans-serif;color:#1cb0f6;font-size:.95rem;margin-bottom:6px}
+#duo-ov h1{font-family:'Jua',sans-serif;font-weight:400;font-size:1.55rem;line-height:1.35;margin:0 0 18px;color:#3c3c3c}
+#duo-ov .d-lead{font-size:1rem;line-height:1.75;margin:0 0 18px}
+#duo-ov .d-eq{font-family:'Jua',sans-serif;font-size:2.2rem;text-align:center;margin:10px 0 22px}
+#duo-ov .d-box{display:inline-flex;min-width:1.7em;height:1.35em;align-items:center;justify-content:center;border:3px dashed #cecece;border-radius:10px;padding:0 .2em;vertical-align:middle}
+#duo-ov .d-box.on{border-style:solid;border-color:#1cb0f6;background:#ddf4ff;color:#1899d6;animation:dPop .3s}
+#duo-ov .d-res.bad{color:#ff4b4b;animation:dShake .4s;display:inline-block}
+#duo-ov .d-res.good{color:#58cc02;animation:dPop .3s;display:inline-block}
+#duo-ov .d-choices{display:grid;gap:12px}
+#duo-ov .d-choice,#duo-ov .d-tile{font:inherit;font-size:1.1rem;text-align:left;background:#fff;color:#3c3c3c;border:2px solid #e5e5e5;border-bottom-width:4px;border-radius:16px;padding:14px 16px;cursor:pointer}
+#duo-ov .d-choice:active,#duo-ov .d-tile:active{transform:translateY(2px);border-bottom-width:2px}
+#duo-ov .d-choice .k{display:inline-flex;width:28px;height:28px;border:2px solid #e5e5e5;border-radius:8px;align-items:center;justify-content:center;font-size:.8rem;color:#afafaf;margin-right:12px}
+#duo-ov .d-choice.sel{background:#ddf4ff;border-color:#84d8ff;color:#1899d6}
+#duo-ov .d-choice.right{background:#d7ffb8;border-color:#a5ed6e;color:#58a700}
+#duo-ov .d-choice.wrong{background:#ffdfe0;border-color:#ffb2b2;color:#ea2b2b;animation:dShake .4s}
+#duo-ov .d-tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:10px}
+#duo-ov .d-tile{font-family:'Jua',sans-serif;font-size:1.4rem;min-width:72px;text-align:center;padding:10px 14px}
+#duo-ov .d-tile.used{background:#f7f7f7;color:#bbb}
+#duo-ov .d-own{display:flex;gap:8px;justify-content:center;margin:4px 0 16px}
+#duo-ov .d-own input{font:inherit;font-size:1.1rem;width:120px;text-align:center;border:2px solid #e5e5e5;border-radius:12px;padding:8px;background:#f7f7f7;color:#3c3c3c}
+#duo-ov .d-own button{font:inherit;font-weight:800;color:#1cb0f6;background:#fff;border:2px solid #e5e5e5;border-bottom-width:4px;border-radius:12px;padding:0 14px;cursor:pointer}
+#duo-ov .d-log{list-style:none;padding:0;margin:0 auto 18px;width:fit-content;font-family:'Jua',sans-serif;font-size:1.2rem;line-height:2}
+#duo-ov .d-log li{animation:dIn .3s}
+#duo-ov .d-log .sq{display:inline-block;min-width:2.2em;text-align:center;border:2px solid #1cb0f6;border-radius:6px;line-height:1.3;color:#1899d6;background:#ddf4ff}
+#duo-ov .d-log .no{color:#ff4b4b} #duo-ov .d-log .ok{color:#58cc02}
+#duo-ov .d-log small{font-family:'Nanum Gothic',sans-serif;font-size:.85rem;color:#777}
+#duo-ov .d-count{text-align:center;color:#777;font-size:.85rem;margin-bottom:14px}
+#duo-ov .d-rule{border:2px solid #e5e5e5;border-radius:18px;padding:18px;text-align:center;font-family:'Jua',sans-serif;font-size:1.5rem;line-height:1.8;margin:0 auto 18px;width:fit-content;min-width:60%;animation:dIn .35s}
+#duo-ov .d-rule b{color:#1899d6;font-weight:400}
+#duo-ov .d-big{font-family:'Jua',sans-serif;font-size:1.25rem;line-height:1.6;text-align:center;background:#fff4cc;border:2px solid #ffc800;border-radius:16px;padding:14px;color:#7a5a00;animation:dIn .35s}
+#duo-ov .frac{color:inherit}
+#duo-ov .d-vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;animation:dIn .35s}
+#duo-ov .d-vs>div{border:2px solid #e5e5e5;border-radius:16px;padding:14px 10px;text-align:center}
+#duo-ov .d-vs .t{font-family:'Jua',sans-serif;font-size:1.4rem}
+#duo-ov .d-vs .s{font-size:.9rem;color:#777;margin-top:4px}
+#duo-ov .d-foot{position:fixed;left:0;right:0;bottom:0;border-top:2px solid #e5e5e5;background:#fff}
+#duo-ov .d-foot .in{max-width:600px;margin:0 auto;padding:16px 16px 22px;display:flex;flex-direction:column;gap:12px}
+#duo-ov .d-foot.ok{background:#d7ffb8;border-color:#d7ffb8}
+#duo-ov .d-foot.no{background:#ffdfe0;border-color:#ffdfe0}
+#duo-ov .d-fb{display:none;align-items:flex-start;gap:12px;animation:dIn .25s}
+#duo-ov .d-foot.ok .d-fb,#duo-ov .d-foot.no .d-fb{display:flex}
+#duo-ov .d-fb .ic{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:800}
+#duo-ov .d-foot.ok .ic{color:#58cc02} #duo-ov .d-foot.no .ic{color:#ff4b4b}
+#duo-ov .d-fb h3{margin:0 0 2px;font-family:'Jua',sans-serif;font-weight:400;font-size:1.35rem}
+#duo-ov .d-foot.ok h3,#duo-ov .d-foot.ok p{color:#58a700} #duo-ov .d-foot.no h3,#duo-ov .d-foot.no p{color:#ea2b2b}
+#duo-ov .d-fb p{margin:0;line-height:1.6;font-size:.95rem;word-break:keep-all}
+#duo-ov .d-btn{font:inherit;font-weight:800;font-size:1rem;border:0;border-radius:16px;padding:14px;color:#fff;background:#58cc02;box-shadow:0 4px 0 #58a700;cursor:pointer}
+#duo-ov .d-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #58a700}
+#duo-ov .d-btn:disabled{background:#e5e5e5;color:#afafaf;box-shadow:0 4px 0 #cecece;cursor:default;transform:none}
+#duo-ov .d-foot.no .d-btn{background:#ff4b4b;box-shadow:0 4px 0 #ea2b2b}
+#duo-ov .d-done{text-align:center;padding-top:30px}
+#duo-ov .d-done .tr{font-size:4.5rem;animation:dPop .6s}
+#duo-ov .d-stat{display:inline-block;border:2px solid #ffc800;border-radius:16px;overflow:hidden;min-width:140px;margin:22px 0}
+#duo-ov .d-stat .h{background:#ffc800;color:#fff;font-weight:800;font-size:.8rem;padding:4px}
+#duo-ov .d-stat .v{font-family:'Jua',sans-serif;font-size:1.5rem;padding:8px;color:#c79a00}
+@keyframes dPop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes dShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes dIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+<div id="duo-ov"><div class="d-app"><div class="d-top"><button class="d-x" onclick="duoClose()" title="닫기">✕</button><div class="d-bar"><i id="duo-bar"></i></div></div><div class="d-stage" id="duo-stage"></div></div>
+<div class="d-foot" id="duo-foot"><div class="in"><div class="d-fb"><div class="ic" id="duo-ic">✓</div><div><h3 id="duo-h"></h3><p id="duo-p"></p></div></div><button class="d-btn" id="duo-btn" disabled>확인</button></div></div></div>
+<script>
+(function(){
+  var ov, stage, foot, btn, steps, step, right, nQ;
+  function $(id){ return document.getElementById(id); }
+  function bar(){ $('duo-bar').style.width = (step/(steps.length-1)*100)+'%'; }
+  function reset(label, on, fn){ foot.className='d-foot'; btn.textContent=label; btn.disabled=!on; btn.onclick=fn||null; }
+  function feedback(ok, h, p, next){
+    foot.className='d-foot '+(ok?'ok':'no');
+    $('duo-ic').textContent=ok?'✓':'✕'; $('duo-h').innerHTML=h; $('duo-p').innerHTML=p;
+    btn.disabled=false; btn.textContent=ok?'계속':'다시 해 볼게요'; btn.onclick=next;
+  }
+  function go(i){ step=i; bar(); ov.scrollTop=0; steps[i](); }
+  function choice(o){
+    stage.innerHTML='<div class="d-kicker">'+o.kicker+'</div><h1>'+o.title+'</h1>'+(o.pre||'')+
+      '<div class="d-choices">'+o.choices.map(function(c,i){return '<button class="d-choice" data-i="'+i+'"><span class="k">'+(i+1)+'</span>'+c+'</button>';}).join('')+'</div>';
+    var sel=null, first=true;
+    reset('확인', false);
+    [].forEach.call(stage.querySelectorAll('.d-choice'), function(b){ b.onclick=function(){
+      if(foot.classList.contains('ok')) return;
+      [].forEach.call(stage.querySelectorAll('.d-choice'), function(x){ x.classList.remove('sel','wrong'); });
+      b.classList.add('sel'); sel=+b.getAttribute('data-i'); reset('확인', true, check);
+    }; });
+    function check(){
+      var b=stage.querySelector('.d-choice[data-i="'+sel+'"]'); b.classList.remove('sel');
+      if(sel===o.answer){ b.classList.add('right'); if(first) right++; feedback(true, o.okH, o.okP, function(){ go(step+1); }); }
+      else { first=false; b.classList.add('wrong'); feedback(false, '아쉬워요', o.noP, function(){ b.classList.remove('wrong'); sel=null; reset('확인', false); }); }
+    }
+  }
+  function tryIn(o){
+    stage.innerHTML='<div class="d-kicker">'+o.kicker+'</div><h1>'+o.title+'</h1><p class="d-lead">'+o.lead+'</p>'+
+      '<div class="d-eq"><span class="d-box" id="duo-sq">&nbsp;</span> × 0 = <span class="d-res" id="duo-rs">?</span></div>'+
+      '<div class="d-tiles">'+o.nums.map(function(n){return '<button class="d-tile" data-n="'+n+'">'+n+'</button>';}).join('')+'</div>'+
+      '<div class="d-own"><input id="duo-own" inputmode="numeric" placeholder="직접 넣기"><button id="duo-ownb">넣기</button></div>'+
+      '<div class="d-count" id="duo-cnt">수를 눌러 □에 넣어 보세요. ('+o.need+'번 이상)</div><ul class="d-log" id="duo-log"></ul>';
+    var tries=0; reset('확인', false);
+    function put(n){
+      if(n===''||isNaN(+n)) return;
+      var sq=$('duo-sq'), rs=$('duo-rs');
+      sq.textContent=n; sq.classList.remove('on'); void sq.offsetWidth; sq.classList.add('on');
+      rs.textContent='0'; rs.className='d-res'; void rs.offsetWidth; rs.classList.add(o.good?'good':'bad');
+      $('duo-log').insertAdjacentHTML('beforeend','<li><span class="sq">'+n+'</span> × 0 = <span class="'+(o.good?'ok':'no')+'">0</span> <small>'+(o.good?'✓ 돼요':'('+o.target+' 아님)')+'</small></li>');
+      tries++;
+      $('duo-cnt').textContent = tries<o.need ? (o.need-tries)+'번 더 넣어 보세요.' : '충분히 넣어 봤어요!';
+      if(tries===o.need) reset('계속', true, function(){ go(step+1); });
+    }
+    [].forEach.call(stage.querySelectorAll('.d-tile'), function(b){ b.onclick=function(){ b.classList.add('used'); put(b.getAttribute('data-n')); }; });
+    $('duo-ownb').onclick=function(){ var i=$('duo-own'); put(i.value.trim()); i.value=''; };
+    $('duo-own').onkeydown=function(e){ if(e.key==='Enter') $('duo-ownb').click(); };
+  }
+  function info(html){ stage.innerHTML=html; reset('계속', true, function(){ go(step+1); }); }
+  var FRAC=function(a,b){ return '<span class="frac"><span class="num">'+a+'</span><span class="den">'+b+'</span></span>'; };
+  var ZERO_DIV=[
+    function(){ choice({kicker:'1 · 나눗셈의 정체', title:'6 ÷ 2 = 3.<br>이게 맞는 걸 어떻게 확인할까요?',
+      choices:['6 + 2 = 8','3 × 2 = 6','6 − 2 = 4'], answer:1,
+      okH:'맞아요!', okP:'3 × 2 = 6 이니까 맞아요.', noP:'나눈 답(3)과 나눈 수(2)를 곱해 보세요.'}); },
+    function(){ info('<div class="d-kicker">1 · 나눗셈의 정체</div><h1>나눗셈은 곱셈으로 확인해요</h1>'+
+      '<div class="d-rule">a ÷ b = c<br>⟺<br><b>c × b = a</b></div>'+
+      '<div class="d-big">나눗셈은 항상 곱셈으로 확인할 수 있어요.<br>이게 나눗셈의 정의입니다.</div>'); },
+    function(){ tryIn({kicker:'2 · 6 ÷ 0 을 구해봐', title:'6 ÷ 0 = □ 라면?',
+      lead:'□ × 0 = 6 이어야 해요. □에 무엇을 넣으면 될까요?', nums:[0,1,100,999], need:3, good:false, target:6}); },
+    function(){ choice({kicker:'2 · 6 ÷ 0 을 구해봐', title:'그럼 6 ÷ 0 의 답은?', pre:'<p class="d-lead">□ × 0 은 늘 0 이었어요.</p>',
+      choices:['6','0','답이 될 수 있는 수가 하나도 없어요'], answer:2,
+      okH:'맞아요!', okP:'어떤 수를 넣어도 0이 나와요. 6이 안 나와요. 6 ÷ 0 의 답이 될 수 있는 수는 하나도 없어요.',
+      noP:'그 수를 □에 넣어 □ × 0 을 계산해 보세요. 6이 나오나요?'}); },
+    function(){ tryIn({kicker:'3 · 0 ÷ 0 은 다를까?', title:'0 ÷ 0 = □ 라면?',
+      lead:'□ × 0 = 0 이면 돼요. 이번엔 □에 무엇을 넣을 수 있을까요?', nums:[1,2,5], need:3, good:true, target:0}); },
+    function(){ choice({kicker:'3 · 0 ÷ 0 은 다를까?', title:'그럼 0 ÷ 0 의 답은?',
+      choices:['0 하나뿐이에요','1 하나뿐이에요','뭐든 다 돼요'], answer:2,
+      okH:'뭐든 다 돼요.', okP:'6 ÷ 0 은 답이 하나도 없고, 0 ÷ 0 은 답이 너무 많아요. 모양은 달라도 둘 다 <b>답을 하나로 정할 수 없다</b>는 점은 같아요.',
+      noP:'방금 1, 2, 5 를 넣었을 때 모두 ✓ 였어요.'}); },
+    function(){ info('<div class="d-kicker">결론</div><h1>그래서 0으로는 나누지 않아요</h1>'+
+      '<div class="d-vs"><div><div class="t">6 ÷ 0</div><div class="s">답이 없어요</div></div><div><div class="t">0 ÷ 0</div><div class="s">하나로 정해지지 않아요</div></div></div>'+
+      '<p class="d-lead" style="text-align:center">그래서 등식의 양변은 <b>0으로 나누지 않아요.</b></p>'+
+      '<div class="d-rule">a = b이면 '+FRAC('a','c')+' = '+FRAC('b','c')+' <b>(c ≠ 0)</b></div>'); },
+    function(){ stage.innerHTML='<div class="d-done"><div class="tr">🎉</div><h1>다 했어요!</h1>'+
+      '<div class="d-stat"><div class="h">한 번에 맞힘</div><div class="v">'+right+' / '+nQ+'</div></div></div>';
+      reset('카드로 돌아가기', true, duoClose); }
+  ];
+  window.duoStart = function(name){
+    ov=$('duo-ov'); stage=$('duo-stage'); foot=$('duo-foot'); btn=$('duo-btn');
+    steps = name==='zero-div' ? ZERO_DIV : null; if(!steps) return;
+    nQ=3; right=0; ov.classList.add('show'); document.body.style.overflow='hidden'; go(0);
+  };
+  window.duoClose = function(){ var o=$('duo-ov'); o.classList.remove('show'); document.body.style.overflow=''; };
 })();
 </script>
 </body>
