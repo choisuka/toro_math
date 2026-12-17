@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>🖨️ 공수 인쇄자료</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f1923;color:#f0f4f8;font-family:'Nanum Gothic',sans-serif;min-height:100vh;padding:20px;display:flex;flex-direction:column;align-items:center}
+.screen{display:none;width:100%;max-width:620px}
+.screen.active{display:block}
+.nav-bar{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:16px}
+.nav-back{background:#1a2a3a;border:none;border-radius:10px;color:#f0f4f8;padding:8px 14px;cursor:pointer;font-size:1rem;text-decoration:none;display:inline-block;font-family:inherit}
+h2{flex:1;font-family:'Jua',sans-serif;font-size:.95rem;text-align:center;color:#7dd3fc}
+.topic-card{background:#1a2a3a;border-radius:18px;padding:18px 14px;text-align:center;cursor:pointer;border:1px solid #2a3a4a;text-decoration:none;color:inherit;display:block;margin-bottom:10px}
+.topic-card .ico{font-size:2.2rem;margin-bottom:6px}
+.topic-card .name{font-family:'Jua',sans-serif;font-size:1.02rem}
+.topic-card .desc{font-size:.78rem;color:#8899aa;margin-top:4px}
+.topic-card .tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.item{aspect-ratio:2.2/1;display:flex;flex-direction:column;justify-content:center;border-radius:12px;padding:6px 6px;text-align:center;cursor:pointer;text-decoration:none;color:inherit;font-family:inherit}
+.item .ico{font-size:1.15rem}
+.item .name{font-family:'Jua',sans-serif;font-size:.66rem;margin:3px 0 1px;line-height:1.2}
+.item .fname{font-size:.52rem;color:#8899aa;line-height:1.2;word-break:break-all}
+</style>
+</head>
+<body>
+
+<div id="print-home" class="screen active">
+  <div class="nav-bar">
+    <a href="index.html" class="nav-back">← 토로매쓰 홈</a>
+    <h2>🖨️ 공수 인쇄자료</h2>
+    <div style="width:60px"></div>
+  </div>
+  <a class="topic-card" onclick="showScreen('print-gs1');return false" href="#" style="border-color:rgba(249,168,212,.35);background:linear-gradient(155deg,#1e0714,#2e0f1e)">
+    <div class="ico">📜</div>
+    <div class="name" style="color:#f9a8d4">공통수학1</div>
+    <div class="desc">다항식·나머지정리 · 여러가지방정식(고차·이차연립·부정)</div>
+    <span class="tag" style="background:rgba(249,168,212,.15);color:#f9a8d4;border:1px solid rgba(249,168,212,.35)">5개 파일</span>
+  </a>
+  <a class="topic-card" onclick="showScreen('print-gs2');return false" href="#" style="border-color:rgba(125,211,252,.35);background:linear-gradient(155deg,#071520,#0d1f2e)">
+    <div class="ico">📍</div>
+    <div class="name" style="color:#7dd3fc">공통수학2</div>
+    <div class="desc">집합·명제 · 직선/원의 방정식 · 도형의 이동 · 거리·수직 총정리</div>
+    <span class="tag" style="background:rgba(125,211,252,.15);color:#7dd3fc;border:1px solid rgba(125,211,252,.35)">16개 파일</span>
+  </a>
+  <a class="topic-card" href="_dev/학부모_메타인지와공부계획.html" target="_blank" style="border-color:rgba(251,191,36,.35);background:linear-gradient(155deg,#1e1a07,#2e2a0d)">
+    <div class="ico">👨‍👩‍👧</div>
+    <div class="name" style="color:#fbbf24">학부모 자료</div>
+    <div class="desc">메타인지와 공부 계획 — 학부모 설명회 안내서(체크리스트·주간계획표 포함)</div>
+    <span class="tag" style="background:rgba(251,191,36,.15);color:#fbbf24;border:1px solid rgba(251,191,36,.35)">1개 파일</span>
+  </a>
+</div>
+
+<div id="print-gs1" class="screen">
+  <div class="nav-bar">
+    <button class="nav-back" onclick="showScreen('print-home')">← 공수 인쇄자료</button>
+    <h2 style="color:#f9a8d4">📜 공통수학1</h2>
+    <div style="width:60px"></div>
+  </div>
+  <div class="grid">
+    <a class="item" href="_dev/공수1_다항식_나머지정리_1개념.html" target="_blank" style="background:linear-gradient(155deg,rgba(249,168,212,.1),rgba(249,168,212,.03));border:1px solid rgba(249,168,212,.3)">
+      <div class="ico">📜</div><div class="name" style="color:#f9a8d4">다항식·나머지정리<br>1개념</div><div class="fname">_1개념.html</div>
+    </a>
+    <a class="item" href="_dev/공수1_다항식_나머지정리_2실전훈련.html" target="_blank" style="background:linear-gradient(155deg,rgba(249,168,212,.1),rgba(249,168,212,.03));border:1px solid rgba(249,168,212,.3)">
+      <div class="ico">📜</div><div class="name" style="color:#f9a8d4">다항식·나머지정리<br>2실전훈련</div><div class="fname">_2실전훈련.html</div>
+    </a>
+    <a class="item" href="_dev/공수1_여러가지방정식_1개념.html" target="_blank" style="background:linear-gradient(155deg,rgba(248,113,113,.1),rgba(248,113,113,.03));border:1px solid rgba(248,113,113,.3)">
+      <div class="ico">⚡</div><div class="name" style="color:#f87171">여러가지방정식<br>1개념(고차)</div><div class="fname">_1개념.html</div>
+    </a>
+    <a class="item" href="_dev/공수1_여러가지방정식_2이차연립방정식_1개념.html" target="_blank" style="background:linear-gradient(155deg,rgba(251,191,36,.1),rgba(251,191,36,.03));border:1px solid rgba(251,191,36,.3)">
+      <div class="ico">🔗</div><div class="name" style="color:#fbbf24">이차연립방정식</div><div class="fname">_2이차연립방정식.html</div>
+    </a>
+    <a class="item" href="_dev/공수1_여러가지방정식_3부정방정식_1개념.html" target="_blank" style="background:linear-gradient(155deg,rgba(167,139,250,.1),rgba(167,139,250,.03));border:1px solid rgba(167,139,250,.3)">
+      <div class="ico">🧩</div><div class="name" style="color:#a78bfa">부정방정식</div><div class="fname">_3부정방정식.html</div>
+    </a>
+  </div>
+</div>
+
+<div id="print-gs2" class="screen">
+  <div class="nav-bar">
+    <button class="nav-back" onclick="showScreen('print-home')">← 공수 인쇄자료</button>
+    <h2 style="color:#7dd3fc">📍 공통수학2</h2>
+    <div style="width:60px"></div>
+  </div>
+  <div class="grid">
+    <a class="item" href="_dev/공수2_집합과명제.html" target="_blank" style="background:linear-gradient(155deg,rgba(45,212,191,.1),rgba(45,212,191,.03));border:1px solid rgba(45,212,191,.3)">
+      <div class="ico">🟢</div><div class="name" style="color:#2dd4bf">집합과 명제</div><div class="fname">집합과명제.html</div>
+    </a>
+    <a class="item" href="_dev/공수2_집합_실전훈련.html" target="_blank" style="background:linear-gradient(155deg,rgba(45,212,191,.1),rgba(45,212,191,.03));border:1px solid rgba(45,212,191,.3)">
+      <div class="ico">🟢</div><div class="name" style="color:#2dd4bf">집합<br>실전훈련</div><div class="fname">집합_실전훈련.html</div>
+    </a>
+    <a class="item" href="_dev/공수2_명제.html" target="_blank" style="background:linear-gradient(155deg,rgba(129,140,248,.1),rgba(129,140,248,.03));border:1px solid rgba(129,140,248,.3)">
+      <div class="ico">🔀</div><div class="name" style="color:#818cf8">명제</div><div class="fname">명제.html</div>
+    </a>
+    <a class="item" href="_dev/공수2_명제_실전훈련.html" target="_blank" style="background:linear-gradient(155deg,rgba(129,140,248,.1),rgba(129,140,248,.03));border:1px solid rgba(129,140,248,.3)">
+      <div class="ico">🔀</div><div class="name" style="color:#818cf8">명제<br>실전훈련</div><div class="fname">명제_실전훈련.html</div>
+    </a>
+    <a class="item" href="_dev/공수2_도형의방정식.html" target="_blank" style="background:linear-gradient(155deg,rgba(125,211,252,.1),rgba(125,211,252,.03));border:1px solid rgba(125,211,252,.3)">
+      <div class="ico">✏️</div><div class="name" style="color:#7dd3fc">도형의방정식</div><div class="fname">도형의방정식.html</div>
+    </a>
+    <a class="item" href="_dev/공수2_직선의방정식_1개념.html" target="_blank" style="background:linear-gradient(155deg,rgba(125,211,252,.1),rgba(125,211,252,.03));border:1px solid rgba(125,211,252,.3)">
+      <div class="ico">✏️</div><div class="name" style="color:#7dd3fc">직선의방정식<br>1개념</div><div class="fname">_1개념.html</div>
+    </a>
+    <a class="item" href="_dev/공수2_직선의방정식_2실전훈련.html" target="_blank" style="background:linear-gradient(155deg,rgba(125,211,252,.1),rgba(125,211,252,.03));border:1px solid rgba(125,211,252,.3)">
+      <div class="ico">✏️</div><div class="name" style="color:#7dd3fc">직선의방정식<br>2실전훈련</div><div class="fname">_2실전훈련.html</div>
+    </a>
+    <a class="item" href="_dev/공수2_원의방정식.html" target="_blank" style="background:linear-gradient(155deg,rgba(52,211,153,.1),rgba(52,211,153,.03));border:1px solid rgba(52,211,153,.3)">
+      <div class="ico">⭕</div><div class="name" style="color:#34d399">원의방정식</div><div class="fname">원의방정식.html</div>
+    </a>
+    <a class="item" href="_dev/공수2_원의방정식_1부_정의와접선.html" target="_blank" style="background:linear-gradient(155deg,rgba(52,211,153,.1),rgba(52,211,153,.03));border:1px solid rgba(52,211,153,.3)">
+      <div class="ico">⭕</div><div class="name" style="color:#34d399">원의방정식<br>1부·정의와접선</div><div class="fname">_1부.html</div>
+    </a>
+    <a class="item" href="_dev/공수2_원의방정식_2부_자취와두원.html" target="_blank" style="background:linear-gradient(155deg,rgba(52,211,153,.1),rgba(52,211,153,.03));border:1px solid rgba(52,211,153,.3)">
+      <div class="ico">⭕</div><div class="name" style="color:#34d399">원의방정식<br>2부·자취와두원</div><div class="fname">_2부.html</div>
+    </a>
+    <a class="item" href="_dev/공수2_원의방정식_3부_지도와연습.html" target="_blank" style="background:linear-gradient(155deg,rgba(52,211,153,.1),rgba(52,211,153,.03));border:1px solid rgba(52,211,153,.3)">
+      <div class="ico">⭕</div><div class="name" style="color:#34d399">원의방정식<br>3부·지도와연습</div><div class="fname">_3부.html</div>
+    </a>
+    <a class="item" href="_dev/공수2_원의방정식_2실전훈련.html" target="_blank" style="background:linear-gradient(155deg,rgba(52,211,153,.1),rgba(52,211,153,.03));border:1px solid rgba(52,211,153,.3)">
+      <div class="ico">⭕</div><div class="name" style="color:#34d399">원의방정식<br>2실전훈련</div><div class="fname">_2실전훈련.html</div>
+    </a>
+    <a class="item" href="_dev/공수2_직선에서원으로_총정리.html" target="_blank" style="background:linear-gradient(155deg,rgba(196,181,253,.1),rgba(196,181,253,.03));border:1px solid rgba(196,181,253,.3)">
+      <div class="ico">🔮</div><div class="name" style="color:#c4b5fd">직선→원<br>총정리</div><div class="fname">직선에서원으로_총정리.html</div>
+    </a>
+    <a class="item" href="_dev/공수2_도형의이동.html" target="_blank" style="background:linear-gradient(155deg,rgba(165,180,252,.1),rgba(165,180,252,.03));border:1px solid rgba(165,180,252,.3)">
+      <div class="ico">🔄</div><div class="name" style="color:#a5b4fc">도형의 이동</div><div class="fname">도형의이동.html</div>
+    </a>
+    <a class="item" href="_dev/공수2_거리공식_총정리.html" target="_blank" style="background:linear-gradient(155deg,rgba(251,191,36,.1),rgba(251,191,36,.03));border:1px solid rgba(251,191,36,.3)">
+      <div class="ico">📏</div><div class="name" style="color:#fbbf24">거리공식<br>총정리</div><div class="fname">거리공식_총정리.html</div>
+    </a>
+    <a class="item" href="_dev/공수2_수직의의미_총정리.html" target="_blank" style="background:linear-gradient(155deg,rgba(52,211,153,.1),rgba(52,211,153,.03));border:1px solid rgba(52,211,153,.3)">
+      <div class="ico">📐</div><div class="name" style="color:#34d399">수직의 의미<br>총정리</div><div class="fname">수직의의미_총정리.html</div>
+    </a>
+  </div>
+</div>
+
+<script>
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
