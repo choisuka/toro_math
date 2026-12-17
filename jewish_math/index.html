@@ -1588,15 +1588,41 @@ const CV_DATA = {
           </div>
         </div>
       </div></div>
-      <div style="font-size:.78rem;color:#f0c040;font-weight:700;margin:14px 0 6px">개념4 — 최소공배수: 공통 배수 중 가장 작은 수</div>
-      <div style="background:#0d1117;border:1px solid #30363d;border-radius:10px;padding:12px;margin:10px 0">
-        <div style="font-size:.78rem;color:#f0c040;font-weight:700;margin-bottom:8px;text-align:center">4분·6분마다 오는 버스, 언제 같이 올까?</div>
-        <div style="font-size:.78rem;text-align:center;line-height:1.9">
-          A버스(4분): 4, 8, <strong style="color:#3fb950">12</strong>, 16, 20, 24…<br>
-          B버스(6분): 6, <strong style="color:#3fb950">12</strong>, 18, 24…
+      <div style="font-size:.78rem;color:#f0c040;font-weight:700;margin:14px 0 10px">개념4 — 최소공배수: 공통 배수 중 가장 작은 수 (눌러서 보는 영상)</div>
+      <div class="e5g-wrap"><div class="e5g-card">
+        <button class="e5g-startbtn" id="e5glStartBtn" onclick="e5glStart()">▶ 눌러서 시작하기</button>
+        <div class="e5g-playArea" id="e5glPlayArea">
+          <div class="e5g-playControls">
+            <button class="e5g-pausebtn" id="e5glRewindBtn" onclick="e5glRestart()">↺ 되돌리기</button>
+            <button class="e5g-pausebtn" id="e5glPauseBtn" onclick="e5glTogglePause()">⏸ 정지</button>
+          </div>
+          <div class="e5g-soundRow" id="e5glSoundRow">
+            <button class="e5g-soundbtn active" data-prof="bright" onclick="e5glSetProfile('bright',this)">🔔 기본</button>
+            <button class="e5g-soundbtn" data-prof="soft" onclick="e5glSetProfile('soft',this)">🎐 차분</button>
+            <button class="e5g-soundbtn" data-prof="bouncy" onclick="e5glSetProfile('bouncy',this)">🎵 통통</button>
+            <button class="e5g-soundbtn" data-prof="off" onclick="e5glSetProfile('off',this)">🔇 무음</button>
+          </div>
+          <div class="e5g-story">
+            <div class="e5g-avatar">🐿️</div>
+            <div class="e5g-bubble" id="e5glBubble"></div>
+          </div>
+          <div id="e5glAfterIntro" style="display:none">
+            <div class="e5g-watch" id="e5glWatch">👀 가만히 지켜봐 주세요…</div>
+            <div class="e5g-board">
+              <div style="font-size:.72rem;color:#5b6472;margin-bottom:4px">🚌 A버스(4분마다)</div>
+              <div class="e5g-grid" id="e5glGridA"></div>
+              <div style="font-size:.72rem;color:#5b6472;margin:10px 0 4px">🚍 B버스(6분마다)</div>
+              <div class="e5g-grid" id="e5glGridB"></div>
+              <div class="e5g-feedback" id="e5glFb"></div>
+            </div>
+            <div class="e5g-reveal" id="e5glReveal">
+              <p style="font-size:.78rem;color:#5b6472;margin:10px 0 8px">이제 너도 해봐! 시각을 눌러서 두 버스가 그때 동시에 오는지 확인해보세요. 공통 배수를 찾아보세요!</p>
+              <div class="e5g-pickrow" id="e5glPicks"></div>
+              <div class="e5g-checklist" id="e5glChecklist"></div>
+            </div>
+          </div>
         </div>
-        <div style="text-align:center;font-size:.7rem;color:#8b949e;margin-top:8px">두 버스가 처음 같이 오는 시각 12분 — 최소공배수예요</div>
-      </div>
+      </div></div>
       <div style="font-size:.78rem;color:#f0c040;font-weight:700;margin:14px 0 6px">개념5 — 왜 두 수의 곱은 최대공약수×최소공배수와 같을까?</div>
       <div style="background:#0d1117;border:1px solid #30363d;border-radius:10px;padding:12px;margin:10px 0">
         <div style="font-size:.78rem;color:#f0c040;font-weight:700;margin-bottom:8px;text-align:center">24와 36을 최대공약수 12로 쪼개보면</div>
@@ -24908,6 +24934,220 @@ function e5gcRestart(){
   var bubble=document.getElementById('e5gcBubble');
   bubble.textContent=''; bubble.style.opacity=0;
   e5gcRunAutoplay();
+}
+
+// ---- 개념4(최소공배수) 게임: A버스(4분)·B버스(6분) 둘 다 배수인지 순서대로 확인 ----
+var e5glS = {audioCtx:null, paused:false, gen:0, found:{}, pickBtns:{}, profile:'bright'};
+function e5glUnlock(){
+  if(!e5glS.audioCtx){
+    try{ e5glS.audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){}
+  } else if(e5glS.audioCtx.state==='suspended'){ e5glS.audioCtx.resume(); }
+}
+function e5glBeep(freq,dur,type,vol){
+  var prof = E5G_SOUND_PROFILES[e5glS.profile];
+  if(!prof) return;
+  if(!e5glS.audioCtx || e5glS.audioCtx.state!=='running') return;
+  var osc=e5glS.audioCtx.createOscillator(), gain=e5glS.audioCtx.createGain();
+  osc.type=prof.wave||type||'sine'; osc.frequency.value=freq*prof.mul;
+  var now=e5glS.audioCtx.currentTime;
+  gain.gain.setValueAtTime(vol||0.07, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now+dur);
+  osc.connect(gain); gain.connect(e5glS.audioCtx.destination);
+  osc.start(now); osc.stop(now+dur);
+}
+function e5glSetProfile(name, btn){
+  e5glS.profile = name;
+  document.querySelectorAll('#e5glSoundRow .e5g-soundbtn').forEach(function(b){ b.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+  e5glUnlock();
+  if(name!=='off') e5glBeep(600,.06,'triangle',.05);
+}
+function e5glSndType(){ e5glBeep(680+Math.random()*120,.035,'square',.025); }
+function e5glSndPop(){ e5glBeep(440,.09,'triangle',.05); }
+function e5glSndGhost(){ e5glBeep(260,.12,'sine',.035); }
+function e5glSndOk(){ e5glBeep(523,.12,'triangle',.07); e5glDelay(110,function(){e5glBeep(659,.12,'triangle',.07);}); e5glDelay(220,function(){e5glBeep(784,.18,'triangle',.08);}); }
+function e5glSndNo(){ e5glBeep(220,.22,'sawtooth',.05); e5glDelay(140,function(){e5glBeep(174,.28,'sawtooth',.05);}); }
+function e5glSndClick(){ e5glBeep(500,.04,'square',.03); }
+function e5glDelay(ms, cb){
+  var start=null, elapsed=0;
+  function tick(ts){
+    if(start===null) start=ts;
+    if(!e5glS.paused){ elapsed += ts-start; }
+    start=ts;
+    if(elapsed>=ms){ cb(); return; }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+function e5glTogglePause(){
+  e5glS.paused=!e5glS.paused;
+  var b=document.getElementById('e5glPauseBtn');
+  if(b) b.textContent = e5glS.paused ? '▶ 계속' : '⏸ 정지';
+}
+function e5glTypewriter(el, text, charMs, cb){
+  el.textContent='';
+  var idx=0;
+  function step(){
+    if(idx>=text.length){ if(cb) e5glDelay(Math.max(900, text.length*32), cb); return; }
+    el.textContent += text[idx]; e5glSndType();
+    idx++;
+    e5glDelay(charMs, step);
+  }
+  step();
+}
+function e5glSay(text, cb){
+  var bubble=document.getElementById('e5glBubble');
+  if(!bubble) return;
+  bubble.style.opacity=0;
+  e5glDelay(300, function(){
+    bubble.style.opacity=1;
+    e5glTypewriter(bubble, text, 42, cb);
+  });
+}
+function e5glRenderChecklist(){
+  var want=[12,24];
+  var el=document.getElementById('e5glChecklist');
+  if(!el) return;
+  el.innerHTML='';
+  want.forEach(function(d){
+    var c=document.createElement('span'); c.className='e5g-chip'+(e5glS.found[d]?' got':'');
+    c.textContent=d; el.appendChild(c);
+  });
+}
+function e5glBuildOne(n, base, gridId, myGen, cb){
+  var grid=document.getElementById(gridId);
+  grid.style.gridTemplateColumns='repeat('+base+',17px)';
+  grid.innerHTML='';
+  var fullRows=Math.floor(n/base), rem=n-fullRows*base, full=fullRows*base;
+  var lastRowTotal=full+(rem>0?base:0), i=0;
+  function step(){
+    if(myGen!==e5glS.gen) return;
+    if(i<full){
+      var c=document.createElement('div'); c.className='e5g-cell anim';
+      c.style.setProperty('--r',(Math.random()*18-9).toFixed(1)+'deg');
+      grid.appendChild(c); e5glSndPop();
+      i++; e5glDelay(90+Math.random()*50, step);
+    } else if(rem>0 && i<lastRowTotal){
+      var posInRow=i-full, c=document.createElement('div');
+      if(posInRow<rem){
+        c.className='e5g-cell extra anim';
+        c.style.setProperty('--r',(Math.random()*18-9).toFixed(1)+'deg');
+        grid.appendChild(c); e5glSndPop();
+      } else {
+        c.className='e5g-cell ghost';
+        grid.appendChild(c); e5glSndGhost();
+      }
+      i++; e5glDelay(90+Math.random()*50, step);
+    } else {
+      cb(rem===0);
+    }
+  }
+  step();
+}
+function e5glTryBoth(n, btn, isDemo, onDone){
+  document.querySelectorAll('#e5glPicks .e5g-pick').forEach(function(p){p.classList.remove('active');});
+  if(btn) btn.classList.add('active');
+  var fb=document.getElementById('e5glFb');
+  var prefix=isDemo?'(예시) ':'';
+  fb.textContent=prefix+'A버스부터 확인할게요…'; fb.className='e5g-feedback';
+  document.getElementById('e5glGridB').innerHTML='';
+  var myGen=++e5glS.gen;
+  e5glBuildOne(n, 4, 'e5glGridA', myGen, function(okA){
+    if(myGen!==e5glS.gen) return;
+    if(!okA){
+      fb.textContent=prefix+n+'분 — A버스부터 안 맞아요! 두 버스가 동시에 오는 시각이 아니에요'; fb.className='e5g-feedback no';
+      e5glSndNo();
+      if(onDone) e5glDelay(500, onDone);
+      return;
+    }
+    fb.textContent=prefix+'A버스는 맞아요! 이번엔 B버스도 볼게요…';
+    e5glDelay(300, function(){
+      if(myGen!==e5glS.gen) return;
+      e5glBuildOne(n, 6, 'e5glGridB', myGen, function(okB){
+        if(myGen!==e5glS.gen) return;
+        if(okB){
+          fb.textContent=prefix+n+'분 — A버스 B버스 둘 다 와요! 공통 배수예요 🎉'; fb.className='e5g-feedback ok';
+          e5glS.found[n]=true; if(btn) btn.classList.add('found');
+          e5glRenderChecklist(); e5glSndOk();
+        } else {
+          fb.textContent=prefix+n+'분 — A버스는 오는데 B버스는 안 와요! 공통 배수가 아니에요'; fb.className='e5g-feedback no';
+          e5glSndNo();
+        }
+        if(onDone) e5glDelay(500, onDone);
+      });
+    });
+  });
+}
+var E5GL_BEATS=[
+  "이번엔 '최소공배수'가 뭔지 알아볼 거야.",
+  "최소공배수란, 두 수의 공통 배수(둘 다의 배수) 중에서 가장 작은 수를 말해.",
+  "4의 배수와 6의 배수 중에 둘 다 들어있는 수가 있어. 그게 공통배수야.",
+  "이걸 눈으로 보려고, 4분마다 오는 A버스랑 6분마다 오는 B버스를 같이 볼게.",
+  "두 버스가 처음 같이 도착하는 시각이 바로 최소공배수야!"
+];
+function e5glPlayBeats(cb){
+  var i=0;
+  function next(){
+    if(i>=E5GL_BEATS.length){ cb(); return; }
+    var text=E5GL_BEATS[i]; i++;
+    e5glSay(text, next);
+  }
+  next();
+}
+function e5glRunAutoplay(){
+  e5glPlayBeats(function(){
+    document.getElementById('e5glAfterIntro').style.display='block';
+    e5glSay('12분엔 두 버스가 같이 올까?', function(){
+      e5glTryBoth(12, e5glS.pickBtns[12], true, function(){
+        e5glSay('봐봐! 12분이면 A버스 B버스 둘 다 딱 맞지? 그럼 8분은 어떨까?', function(){
+          e5glTryBoth(8, e5glS.pickBtns[8], true, function(){
+            e5glSay('A버스는 오는데 B버스는 안 왔지? 그래서 8분은 공통 배수가 아니야. 이제 너도 직접 눌러서 공통 배수를 찾아볼래?', function(){
+              document.getElementById('e5glWatch').classList.add('gone');
+              document.getElementById('e5glReveal').classList.add('show');
+            });
+          });
+        });
+      });
+    });
+  });
+}
+function e5glBuildPicks(){
+  var row=document.getElementById('e5glPicks');
+  if(!row || row.childElementCount) return;
+  e5glS.pickBtns={};
+  [6,8,9,12,16,18,20,24].forEach(function(n){
+    var b=document.createElement('button');
+    b.className='e5g-pick'; b.textContent=n; b.style.width='40px';
+    b.onclick=function(){ e5glSndClick(); e5glTryBoth(n,b); };
+    row.appendChild(b);
+    e5glS.pickBtns[n]=b;
+  });
+}
+function e5glStart(){
+  e5glUnlock();
+  var startBtn=document.getElementById('e5glStartBtn');
+  if(startBtn) startBtn.style.display='none';
+  document.getElementById('e5glPlayArea').style.display='block';
+  e5glBuildPicks();
+  e5glRenderChecklist();
+  e5glRunAutoplay();
+}
+function e5glRestart(){
+  e5glS.gen++;
+  e5glS.paused=false;
+  var pb=document.getElementById('e5glPauseBtn'); if(pb) pb.textContent='⏸ 정지';
+  e5glS.found={};
+  Object.keys(e5glS.pickBtns).forEach(function(k){ e5glS.pickBtns[k].classList.remove('found','active'); });
+  e5glRenderChecklist();
+  document.getElementById('e5glGridA').innerHTML='';
+  document.getElementById('e5glGridB').innerHTML='';
+  document.getElementById('e5glFb').textContent='';
+  document.getElementById('e5glAfterIntro').style.display='none';
+  document.getElementById('e5glWatch').classList.remove('gone');
+  document.getElementById('e5glReveal').classList.remove('show');
+  var bubble=document.getElementById('e5glBubble');
+  bubble.textContent=''; bubble.style.opacity=0;
+  e5glRunAutoplay();
 }
 
 function gcwGen1(id){
