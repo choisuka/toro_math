@@ -1,46 +1,38 @@
-# 🏰 아르모니아 수학왕국
+# 🦕 토로매쓰
 
-**아르모니아 프로젝트** — 핀란드·싱가포르·유대인 3개국 교육법 융합 수학 앱
+원리를 습득하는 수학 교재 웹앱 — 서비스 시작 전, 개발 중
 
-🌐 **라이브**: https://choisuka.github.io/toro_math/
+🌐 라이브: https://choisuka.github.io/toro_math/ · https://toromath.vercel.app/
 
----
+## 왜 만드나
 
-## 내용
+> "난 최상위권 중등과 고등부 상위권이상의 학생을 가르쳤던 사람. 최근 1년 이상 중하위권 학생을 가르쳐보면서 갖게된 문제의식의 결과물. 잘 하는 학생과 못하는 학생의 차이가 무얼까?"
 
-| 단계 | 이름 | 대상 | 단원 |
-|---|---|---|---|
-| 1단계 | 수의 근원지 | 초5~중1 | 약수·배수, 소인수분해 |
-| 2단계 | 논리의 평원 | 중1~중2 | 방정식, 부등식, 연립방정식 |
-| 3단계 | 변화와 관계의 산맥 | 중2~중3 | 일차함수, 이차방정식 |
-| 4단계 | 질서와 예측의 바다 | 초5~중1 | 도형, 평균·통계 |
-| 5단계 | 고등수학의 설산 | 고1 | 다항식, 복소수, 이차방정식, 이차함수, 여러 가지 방정식·부등식, 평면좌표·직선의 방정식, 원의 방정식, 도형의 이동 |
+## 무엇을 하나
 
-## 학습 방식
+> "문제는 시중교재로 노트에 푸는게 맞아. 이 앱에서는 원리습득이 목표야."
 
-각 단원을 **3단계 융합**으로 학습:
-- 🇫🇮 **핀란드식** — 직관, 현실 연결
-- 🇸🇬 **싱가포르식** — 시각화, 모델
-- ✡️ **유대인식** — 하브루타 논리 토론
+> "모든 풀이는 문제를 읽고 탐정이 사건을 해결하듯이 문제에서 단서를 찾고 그 단서 형태를 보며 우리가 정리해 놓은 수학의 도구의 폴더에서 딱 맞는 것을 찾아내는 관찰력과 논리력을 키우는 풀이 방식."
 
-유대인식(하브루타)은 별도 단계가 아니라 위 1~5단계 전체에 융합되는 학습법입니다. 초1~중3 대상의 독립된 심화 커리큘럼은 아래 "관련 앱"의 **유대인 수학 교육과정** 앱에서 별도로 다룹니다.
+- **교재**: 왜 배우는지 → 개념(이전에 배운 것과 연결) → 기본·심화 문제(단계 풀이) → 깊이 있는 이해
+- **게임**: 원리를 익힌 뒤 익숙해지기·복습용
 
----
+## 구성
 
-## 메인 허브
+홈(`index.html`)은 지하철 노선도처럼 각 과정으로 가는 길을 보여줍니다.
 
-https://choisuka.github.io/
+| 과정 | 주소 |
+|---|---|
+| 초등수학 (초1~초6) | [jewish_math/](https://choisuka.github.io/toro_math/jewish_math/) |
+| 중등 | [middle.html](https://choisuka.github.io/toro_math/middle.html) |
+| 고등 (공통수학1·2) | [gongsu1.html](https://choisuka.github.io/toro_math/gongsu1.html) · [gongsu2.html](https://choisuka.github.io/toro_math/gongsu2.html) |
+| 게임 놀이터 | [games.html](https://choisuka.github.io/toro_math/games.html) |
+| 생각하는 수학 광장 (토론·프로젝트) | [agora_math/](https://choisuka.github.io/toro_math/agora_math/) |
+| 토로의 집중력 정원 (학습 습관, 별도 앱) | https://choisuka.github.io/focus_game/ |
 
-## 관련 앱
-
-| 앱 | 링크 | 설명 |
-|---|---|---|
-| 유대인 수학 교육과정 | https://choisuka.github.io/jewish_math/ | 하브루타·초1~중3 |
-| 고등 수학의 탑 | https://choisuka.github.io/hs_math/ | 고1 수학 카드 |
-| 수학왕국 드릴형 | https://choisuka.github.io/math_game/ | 초등·중등 드릴 |
-| 수학 탐정 수사국 | https://choisuka.github.io/detective_math/ | 방정식 활용 |
-| 마법학교 중등형 | https://choisuka.github.io/algebra_game/ | 중등 대수 |
+지금 집중하는 범위: **중1 대수**를 먼저 완성합니다.
 
 ## 개발 정보
-- 로컬 폴더: `C:/Users/USER/toro_math`
-- GitHub 레포: `choisuka/toro_math`
+
+- 빌드 도구·프레임워크 없이 HTML + CSS + JavaScript
+- 저장소: `choisuka/toro_math`
