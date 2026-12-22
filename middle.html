@@ -295,8 +295,29 @@ body.lm-a .fmd-card,body.lm-b .fmd-card{background:#fbfcfe !important;border-col
 }
 #factmult .topic-card:nth-child(7) .ico{animation-delay:2.1s}
 #factmult .topic-card:nth-child(8) .ico{animation-delay:2.45s}
-#factmult .topic-card:nth-child(9) .ico{animation-delay:2.8s}
-#factmult .topic-card:nth-child(10) .ico{animation-delay:3.15s}
+/* 단원 허브: ①~⑤ 학습 순서(여기부터·완료 표시는 middle_fmunit.js의 fmPathRefresh) */
+#factmult .fp-path{position:relative;margin-top:4px}
+#factmult .fp-path:before{content:'';position:absolute;left:17px;top:20px;bottom:20px;width:2px;background:rgba(251,191,36,.25)}
+#factmult .fp-step{position:relative;display:flex;gap:12px;margin-bottom:12px}
+#factmult .fp-num{flex:none;width:36px;height:36px;border-radius:50%;background:#1a2a3a;border:2px solid rgba(251,191,36,.5);color:#fbbf24;font-family:'Jua',sans-serif;font-size:1.05rem;display:flex;align-items:center;justify-content:center;z-index:1}
+#factmult .fp-body{flex:1;min-width:0;background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:10px 12px}
+#factmult .fp-head{display:flex;align-items:center;gap:8px}
+#factmult .fp-title{font-family:'Jua',sans-serif;font-size:1.02rem;color:#f0f4f8}
+#factmult .fp-tag{font-size:.68rem;font-weight:700;color:#0f1923;background:#fbbf24;border-radius:999px;padding:1px 9px}
+#factmult .fp-desc{font-size:.74rem;color:#8899aa;margin:2px 0 8px}
+#factmult .fp-items{display:flex;flex-direction:column;gap:6px}
+#factmult .fp-item{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:9px 12px;color:#e2e8f0;font-family:'Jua',sans-serif;font-size:.88rem;cursor:pointer}
+#factmult .fp-item{flex-wrap:wrap;row-gap:0}#factmult .fp-item .t{white-space:nowrap}#factmult .fp-item small{font-family:'Nanum Gothic',sans-serif;font-size:.7rem;color:#8899aa}
+#factmult .fp-item:hover{border-color:rgba(251,191,36,.5)}
+#factmult .fp-here .fp-num{background:#fbbf24;color:#0f1923;border-color:#fbbf24}
+#factmult .fp-here .fp-body{border-color:rgba(251,191,36,.55);box-shadow:0 0 0 1px rgba(251,191,36,.15)}
+#factmult .fp-more{margin:6px 0 0 48px}
+#factmult .fp-more-t{font-size:.74rem;color:#8899aa;margin-bottom:6px}
+#factmult .fp-more-row{display:flex;flex-wrap:wrap;gap:6px}
+#factmult .fp-chip{background:transparent;border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:6px 12px;color:#cbd5e1;font-size:.78rem;cursor:pointer}
+#factmult .fp-item small.fp-elem{color:#0f1923;background:#86efac;border-radius:999px;padding:0 8px;font-weight:700}
+#factmult .fp-done .fp-num{background:rgba(134,239,172,.15);border-color:#86efac;color:#86efac}
+#factmult #fm-badge-unit{margin:14px 0 0 48px}
 #fm-concept .fm-card:nth-child(2) .fm-flag{animation-delay:.5s}
 #fm-concept .fm-card:nth-child(3) .fm-flag{animation-delay:1s}
 .fm-ww{display:inline-block;white-space:nowrap}
@@ -581,15 +602,15 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
       <div style="width:60px"></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:6px">
-      <div class="topic-card" onclick="showScreen('factmult')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(212,160,23,.25);background:linear-gradient(155deg,#1a1000,#251800)">
-        <div class="ico" style="font-size:2.2rem">🌲</div>
-        <div class="name" style="color:#fbbf24;font-size:.9rem;margin-top:6px;text-align:center">약수와 배수의 숲</div>
-        <div class="desc" style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:3px">초5에서 처음 배웠어요</div>
-      </div>
       <div class="topic-card" onclick="showScreen('prime-hub')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(99,102,241,.3);background:linear-gradient(155deg,#08082a,#10103a)">
         <div class="ico" style="font-size:2.2rem">🔬</div>
         <div class="name" style="color:#a5b4fc;font-size:.9rem;margin-top:6px;text-align:center">소인수분해의 동굴</div>
         <div class="desc" style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:3px">소수로 쪼개기 · 수학의 원자</div>
+      </div>
+      <div class="topic-card" onclick="showScreen('factmult')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(212,160,23,.25);background:linear-gradient(155deg,#1a1000,#251800)">
+        <div class="ico" style="font-size:2.2rem">🌲</div>
+        <div class="name" style="color:#fbbf24;font-size:.9rem;margin-top:6px;text-align:center">약수와 배수의 숲</div>
+        <div class="desc" style="font-size:.7rem;color:#94a3b8;text-align:center;margin-top:3px">최대공약수와 최소공배수</div>
       </div>
       <div class="topic-card" onclick="showScreen('intrat-hub')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:1px solid rgba(147,197,253,.3);background:linear-gradient(155deg,#071320,#0d1e30)">
         <div class="ico" style="font-size:2.2rem">❄️</div>
@@ -758,63 +779,66 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
   <div style="width:100%;max-width:620px">
     <div class="nav-bar" style="max-width:620px">
       <button class="nav-back" onclick="goBack()">← 수학여행</button>
-      <h2 style="flex:1;font-family:'Jua',sans-serif;font-size:1rem;text-align:center;color:#fbbf24">🔢 약수와 배수</h2>
+      <h2 style="flex:1;font-family:'Jua',sans-serif;font-size:1rem;text-align:center;color:#fbbf24">🔢 최대공약수와 최소공배수</h2>
       <div style="width:60px"></div>
     </div>
-    <div style="background:var(--card2);border-radius:12px;padding:8px 14px;margin-bottom:10px;font-size:.64rem;line-height:1.6;color:#c8d8e8">
-      <span style="font-family:'Jua',sans-serif;font-size:.66rem;color:#fbbf24">단계별로 완전히 내 것으로!</span><br>
-      세 가지 방식을 모두 완료하면 <b style="color:#d4a017">🏆 토로매쓰 마스터 뱃지</b>를 얻어요.
+    <div class="fp-path">
+      <div class="fp-step" data-step="1">
+        <div class="fp-num">1</div>
+        <div class="fp-body">
+          <div class="fp-head"><span class="fp-title">왜 배울까?</span></div>
+          <div class="fp-desc">60년마다 돌아오는 해 · 톱니바퀴 · 매미</div>
+          <div class="fp-items"><button class="fp-item" onclick="startCards('fm-why','factmult')"><span class="t">🌏 왜 배울까?</span><small>5장</small></button></div>
+        </div>
+      </div>
+      <div class="fp-step" data-step="2">
+        <div class="fp-num">2</div>
+        <div class="fp-body">
+          <div class="fp-head"><span class="fp-title">개념 이해하기</span></div>
+          <div class="fp-desc">초등학교에서 배운 것을 다시 보고, 소인수분해로 넓혀요</div>
+          <div class="fp-items"><button class="fp-item" onclick="showScreen('fm-concept')"><span class="t">🌲 약수와 배수 개념</span><small class="fp-elem">초등학교에서 배웠어요</small><small>발견형 · 시각화 · 하브루타</small></button>
+            <button class="fp-item" onclick="startCards('fm-prime-link','factmult')"><span class="t">🔗 소인수분해로 다시 보기</span><small>중1 · 9장</small></button></div>
+        </div>
+      </div>
+      <div class="fp-step" data-step="3">
+        <div class="fp-num">3</div>
+        <div class="fp-body">
+          <div class="fp-head"><span class="fp-title">기본예제</span></div>
+          <div class="fp-desc">위에서부터 차례로</div>
+          <div class="fp-items">
+            <button class="fp-item" onclick="startQuiz('fm','factmult')"><span class="t">📚 기본 퀴즈</span><small>무엇을 구하는 문제일까? 10문항</small></button>
+            <button class="fp-item" onclick="showScreen('fm-drawer')"><span class="t">🗄️ 서랍으로 찾기</span><small>무엇을 찾는 문제일까? 22문제</small></button>
+            <button class="fp-item" onclick="gcClueOpen()"><span class="t">🕵️ 단서 따라 풀기</span><small>목적지부터 차근차근 21문제</small></button>
+          </div>
+        </div>
+      </div>
+      <div class="fp-step" data-step="4">
+        <div class="fp-num">4</div>
+        <div class="fp-body">
+          <div class="fp-head"><span class="fp-title">단원평가</span></div>
+          <div class="fp-desc">종이에 풀고 스스로 채점 · 결과로 다음 할 일 정하기</div>
+          <div class="fp-items"><button class="fp-item" onclick="fmTestOpen()"><span class="t">📋 단원평가</span><small>13문제</small></button></div>
+        </div>
+      </div>
+      <div class="fp-step" data-step="5">
+        <div class="fp-num">5</div>
+        <div class="fp-body">
+          <div class="fp-head"><span class="fp-title">발전문제</span></div>
+          <div class="fp-desc">단원평가를 통과한 뒤에</div>
+          <div class="fp-items">
+            <button class="fp-item" onclick="startCards('fm-hard10','factmult')"><span class="t">🏆 사고력 도전 10선</span></button>
+            <button class="fp-item" onclick="startCards('fm-advanced','factmult')"><span class="t">🧩 한 문제, 세 가지 풀이</span></button>
+          </div>
+        </div>
+      </div>
     </div>
-    <!-- 정사각형 카드 7개: 태블릿·노트북은 4장+3장(2줄)이고 뱃지는 카드 오른쪽에 세로로 둔다. 폰은 3열이고 뱃지는 아래. 7장·뱃지·리포트 버튼이 한 화면에 보이도록 크기를 화면 높이에 맞춘다 -->
-    <div class="fm-hubrow">
-    <div class="fm-hubgrid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px">
-      <div class="topic-card" onclick="startCards('fm-why','factmult')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;overflow:hidden;border:1px solid rgba(125,211,252,.45);background:linear-gradient(155deg,#071a2a,#0d2a40)">
-        <div class="ico" style="font-size:1.5rem">🌏</div>
-        <div class="name" style="color:#7dd3fc;font-size:.8rem;margin-top:3px;text-align:center;line-height:1.3">왜 배울까?</div>
-        <div class="desc" style="font-size:.6rem;color:#a8a29e;text-align:center;margin-top:2px;line-height:1.3">60년 · 톱니바퀴 · 매미 (5장)</div>
-      </div>
-      <div class="topic-card" onclick="showScreen('fm-talkhub')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;overflow:hidden;border:1px solid rgba(52,211,153,.45);background:linear-gradient(155deg,#04231b,#0b3a2c)">
-        <svg viewBox="0 0 96 34" width="84" height="30" aria-hidden="true" style="display:block;overflow:visible"><g class="fm-fc" style="animation-delay:0.0s"><circle cx="16" cy="17" r="13" fill="#86efac" stroke="rgba(0,0,0,.35)" stroke-width=".8"/><circle cx="11.2" cy="15" r="1.7" fill="#1f2937" class="fm-eye" style="animation-delay:0.0s"/><circle cx="20.8" cy="15" r="1.7" fill="#1f2937" class="fm-eye" style="animation-delay:0.0s"/><line x1="9" y1="11" x2="13.2" y2="10.4" stroke="#374151" stroke-width="1.2" stroke-linecap="round" class="fm-brow" style="animation-delay:0.0s"/><line x1="18.8" y1="10.4" x2="23" y2="11" stroke="#374151" stroke-width="1.2" stroke-linecap="round" class="fm-brow" style="animation-delay:0.0s"/><path d="M11.4 21.6 Q16 26 20.6 21.6" fill="none" stroke="#7c2d12" stroke-width="1.5" stroke-linecap="round" class="fm-m1" style="animation-delay:0.0s"/><ellipse cx="16" cy="23.2" rx="2.8" ry="3.4" fill="#7c2d12" class="fm-m2" style="animation-delay:0.0s"/><circle cx="7.5" cy="20" r="2" fill="#fb7185" opacity=".45"/><circle cx="24.5" cy="20" r="2" fill="#fb7185" opacity=".45"/></g><g class="fm-fc" style="animation-delay:0.4s"><circle cx="48" cy="17" r="13" fill="#7dd3fc" stroke="rgba(0,0,0,.35)" stroke-width=".8"/><circle cx="43.2" cy="15" r="1.7" fill="#1f2937" class="fm-eye" style="animation-delay:0.7s"/><circle cx="52.8" cy="15" r="1.7" fill="#1f2937" class="fm-eye" style="animation-delay:0.7s"/><line x1="41" y1="11" x2="45.2" y2="10.4" stroke="#374151" stroke-width="1.2" stroke-linecap="round" class="fm-brow" style="animation-delay:1.0s"/><line x1="50.8" y1="10.4" x2="55" y2="11" stroke="#374151" stroke-width="1.2" stroke-linecap="round" class="fm-brow" style="animation-delay:1.0s"/><path d="M43.4 21.6 Q48 26 52.6 21.6" fill="none" stroke="#7c2d12" stroke-width="1.5" stroke-linecap="round" class="fm-m1" style="animation-delay:1.0s"/><ellipse cx="48" cy="23.2" rx="2.8" ry="3.4" fill="#7c2d12" class="fm-m2" style="animation-delay:1.0s"/><circle cx="39.5" cy="20" r="2" fill="#fb7185" opacity=".45"/><circle cx="56.5" cy="20" r="2" fill="#fb7185" opacity=".45"/></g><g class="fm-fc" style="animation-delay:0.8s"><circle cx="80" cy="17" r="13" fill="#fde68a" stroke="rgba(0,0,0,.35)" stroke-width=".8"/><circle cx="75.2" cy="15" r="1.7" fill="#1f2937" class="fm-eye" style="animation-delay:1.4s"/><circle cx="84.8" cy="15" r="1.7" fill="#1f2937" class="fm-eye" style="animation-delay:1.4s"/><line x1="73" y1="11" x2="77.2" y2="10.4" stroke="#374151" stroke-width="1.2" stroke-linecap="round" class="fm-brow" style="animation-delay:2.0s"/><line x1="82.8" y1="10.4" x2="87" y2="11" stroke="#374151" stroke-width="1.2" stroke-linecap="round" class="fm-brow" style="animation-delay:2.0s"/><path d="M75.4 21.6 Q80 26 84.6 21.6" fill="none" stroke="#7c2d12" stroke-width="1.5" stroke-linecap="round" class="fm-m1" style="animation-delay:2.0s"/><ellipse cx="80" cy="23.2" rx="2.8" ry="3.4" fill="#7c2d12" class="fm-m2" style="animation-delay:2.0s"/><circle cx="71.5" cy="20" r="2" fill="#fb7185" opacity=".45"/><circle cx="88.5" cy="20" r="2" fill="#fb7185" opacity=".45"/></g></svg>
-        <div class="name fm-talk-title" aria-label="친구들의 토론을 보자!"><span class="fm-w"><span class="fm-ch" style="color:#fda4af;animation-delay:0.00s">친</span><span class="fm-ch" style="color:#fde68a;animation-delay:0.09s">구</span><span class="fm-ch" style="color:#86efac;animation-delay:0.18s">들</span><span class="fm-ch" style="color:#7dd3fc;animation-delay:0.27s">의</span></span> <span class="fm-w"><span class="fm-ch" style="color:#c4b5fd;animation-delay:0.36s">토</span><span class="fm-ch" style="color:#fda4af;animation-delay:0.45s">론</span><span class="fm-ch" style="color:#fde68a;animation-delay:0.54s">을</span></span> <span class="fm-w"><span class="fm-ch" style="color:#86efac;animation-delay:0.63s">보</span><span class="fm-ch" style="color:#7dd3fc;animation-delay:0.72s">자</span><span class="fm-ch" style="color:#c4b5fd;animation-delay:0.81s">!</span></span></div>
-      </div>
-      <div class="topic-card" onclick="showScreen('fm-concept')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;overflow:hidden;border:1px solid rgba(212,160,23,.25);background:linear-gradient(155deg,#1a1000,#251800)">
-        <div class="ico" style="font-size:1.5rem">🌲</div>
-        <div class="name" style="color:#fbbf24;font-size:.76rem;margin-top:3px;text-align:center;line-height:1.25">약수와 배수 개념 이해하기</div>
-        <div class="desc" style="font-size:.62rem;color:#94a3b8;text-align:center;margin-top:2px">(초5에서 연결)</div>
-      </div>
-      <div class="topic-card" onclick="startQuiz('fm','factmult')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;overflow:hidden;border:1px solid rgba(217,119,6,.4);background:linear-gradient(155deg,#2a1503,#3b1f05)">
-        <div class="ico" style="font-size:1.5rem">📚</div>
-        <div class="name" style="color:#fde68a;font-size:.8rem;margin-top:3px;text-align:center;line-height:1.3">기본 퀴즈</div>
-        <div class="desc" style="font-size:.58rem;color:#a8a29e;text-align:center;margin-top:2px;line-height:1.3">무엇을 구하는 문제? 계산 없이 고르기 (10문항)</div>
-      </div>
-      <div class="topic-card" onclick="showScreen('fm-problems')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;overflow:hidden;border:1px solid rgba(244,114,182,.35);background:linear-gradient(155deg,#1f0a1e,#2a1238)">
-        <div class="ico" style="font-size:1.5rem">📝</div>
-        <div class="name" style="color:#f9a8d4;font-size:.85rem;margin-top:3px;text-align:center">문제</div>
-        <div class="fm-cheer">이제는 잘 할 수 있어요!</div>
-      </div>
-      <div class="topic-card" onclick="startCards('fm-advanced','factmult')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;overflow:hidden;border:1px solid rgba(248,113,113,.3);background:rgba(248,113,113,.1)">
-        <div class="ico" style="font-size:1.5rem">🧩</div>
-        <div class="name" style="color:#f87171;font-size:.7rem;margin-top:3px;text-align:center;line-height:1.3">하나의 문제를 서로 다른 세 개의 풀이로 해결하다</div>
-      </div>
-      <div class="topic-card" onclick="startCards('fm-prime-link','factmult')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;overflow:hidden;border:1px solid rgba(125,211,252,.25);background:rgba(125,211,252,.07)">
-        <div class="ico" style="font-size:1.5rem">🔗</div>
-        <div class="name" style="color:#7dd3fc;font-size:.76rem;margin-top:3px;text-align:center;line-height:1.3">소인수분해로 다시 보기</div>
-        <div class="desc" style="font-size:.62rem;color:#94a3b8;text-align:center;margin-top:2px">(중1 이후)</div>
-      </div>
-      <div class="topic-card" onclick="showScreen('fm-drawer')" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;overflow:hidden;border:1px solid rgba(251,191,36,.45);background:linear-gradient(155deg,#2a1c03,#3a2706)">
-        <div class="ico" style="font-size:1.5rem">🗄️</div>
-        <div class="name" style="color:#fbbf24;font-size:.8rem;margin-top:3px;text-align:center;line-height:1.3">서랍으로 찾기</div>
-        <div class="desc" style="font-size:.6rem;color:#a8a29e;text-align:center;margin-top:2px;line-height:1.3">무엇을 찾는 문제일까? (22문제)</div>
-      </div>
-      <div class="topic-card" onclick="gcClueOpen()" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;overflow:hidden;border:1px solid rgba(245,158,11,.5);background:linear-gradient(155deg,#2b1a05,#3d2608)">
-        <div class="ico" style="font-size:1.5rem">🕵️</div>
-        <div class="name" style="color:#fcd34d;font-size:.8rem;margin-top:3px;text-align:center;line-height:1.3">단서 따라 풀기</div>
-        <div class="desc" style="font-size:.6rem;color:#a8a29e;text-align:center;margin-top:2px;line-height:1.3">목적지부터 차근차근 (21문제)</div>
-      </div>
-      <div class="topic-card" onclick="fmTestOpen()" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;overflow:hidden;border:1px solid rgba(251,191,36,.45);background:linear-gradient(155deg,#2a1c03,#3a2706)">
-        <div class="ico" style="font-size:1.5rem">📋</div>
-        <div class="name" style="color:#fbbf24;font-size:.8rem;margin-top:3px;text-align:center;line-height:1.3">단원평가</div>
-        <div class="desc" style="font-size:.6rem;color:#a8a29e;text-align:center;margin-top:2px;line-height:1.3">인쇄해서 풀고 스스로 채점 (13문제)</div>
+    <div class="fp-more">
+      <div class="fp-more-t">더 해 보기</div>
+      <div class="fp-more-row">
+        <button class="fp-chip" onclick="showScreen('fm-talkhub')">💬 친구들의 토론</button>
+        <button class="fp-chip" onclick="showScreen('fm-problems')">📝 연습 문제 모아 보기</button>
+        <button class="fp-chip" onclick="gcClueNote()">✍️ 오늘 배운 것 적기</button>
+        <button class="fp-chip" onclick="showScreen('fm-report')">📊 학부모 리포트</button>
       </div>
     </div>
     <div id="fm-badge-unit" style="display:none">
@@ -824,8 +848,6 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
         <div style="font-size:.8rem;color:rgba(212,160,23,.75);margin-top:4px">직관 · 시각 · 논리 세 방식 모두 완료</div>
       </div>
     </div>
-    </div>
-    <button class="fm-parent-btn" onclick="showScreen('fm-report')">📊 학부모 학습 리포트 보기</button>
   </div>
 </div>
 
@@ -19796,7 +19818,7 @@ showScreen=function(name){
   if(name==='fm-scroll') renderFMScroll();
   if(name==='fm-drawer') renderFMDrawer();
   if(name==='factmult' || name==='fm-concept' || name==='fm-talkhub') fmWaveText(document.getElementById(name));
-  if(name==='factmult') fmHubLayout();
+  if(name==='factmult'){ fmHubLayout(); if(window.fmPathRefresh) fmPathRefresh(); }
   if(name==='fm-report') renderFMReport();
   if(name==='notebook') renderNotebook();
   // badge 갱신

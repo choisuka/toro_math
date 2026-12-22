@@ -248,6 +248,7 @@
     document.getElementById('fmt-rv' + i).innerHTML = ok ? '' : mrCardBox('fmtest', 'q-' + (i + 1), '이 문제를 나중에 다시 풀어 볼까요?');
     var done = Object.keys(MARK).length, el = document.getElementById('fmt-judge');
     if(done < Q.length){ el.innerHTML = '<div style="text-align:center;font-size:.8rem;color:#94a3b8;margin:8px 0">' + done + ' / ' + Q.length + '문제 채점</div>'; return; }
+    fmPathMark('test');
     var right = 0, miss = {a: 0, b: 0, c: 0};
     Q.forEach(function(x, k){ if(MARK[k]) right++; else miss[x.area]++; });
     var tips = [];
@@ -268,4 +269,39 @@
     return {spec: {kind: 'self'}, q: mrSnapWrap(W0 + '<b style="color:#fde68a">약수와 배수 단원평가 ' + m[1] + '번</b><br>' + x.q + W1), s: mrSnapWrap(W0 + '정답: <b>' + x.a + '</b><br>' + x.s + W1)};
   }};
 
+  // ── 단원 허브 ①~⑤: 어디까지 했는지 표시하고 "여기부터"를 다음 단계에 붙인다(잠그지는 않는다) ──
+  // ① 왜 배울까 마지막 장을 봄 ② 개념 방 하나 완료(armFM) 또는 소인수분해로 다시 보기 마지막 장 ③ 기본 퀴즈 끝까지 ④ 단원평가 채점 끝
+  var PATH_KEY = 'toro_fm_path_v1';
+  function pathGet(){ try { return JSON.parse(localStorage.getItem(PATH_KEY) || '{}') || {}; } catch(e){ return {}; } }
+  function fmPathMark(k){ var p = pathGet(); if(p[k]) return; p[k] = 1; try { localStorage.setItem(PATH_KEY, JSON.stringify(p)); } catch(e){} }
+  window.fmPathMark = fmPathMark;
+  window.fmPathRefresh = function(){
+    var p = pathGet(), arm = {};
+    try { arm = JSON.parse(localStorage.getItem('armFM') || '{}') || {}; } catch(e){}
+    var done = {1: !!p.why, 2: !!p.concept || Object.keys(arm).some(function(k){ return arm[k]; }), 3: !!p.quiz, 4: !!p.test, 5: false};
+    var here = 0;
+    for(var n = 1; n <= 5; n++) if(!done[n]){ here = n; break; }
+    document.querySelectorAll('#factmult .fp-step').forEach(function(st){
+      var n = +st.dataset.step, num = st.querySelector('.fp-num'), head = st.querySelector('.fp-head');
+      st.classList.toggle('fp-done', done[n]); st.classList.toggle('fp-here', n === here);
+      num.textContent = done[n] ? '✓' : n;
+      var tag = head.querySelector('.fp-tag');
+      if(n === here && !tag) head.insertAdjacentHTML('beforeend', '<span class="fp-tag">여기부터</span>');
+      if(n !== here && tag) tag.remove();
+    });
+  };
+  window.addEventListener('load', function(){
+    var rc = renderCard;
+    renderCard = function(){
+      rc.apply(this, arguments);
+      if(CS.cur !== CS.cards.length - 1) return;
+      if(CS.set === 'fm-why') fmPathMark('why');
+      if(CS.set === 'fm-prime-link') fmPathMark('concept');
+    };
+    var sr = showResult;
+    showResult = function(){
+      if(ST.topic === 'fm' && !ST.hardMode) fmPathMark('quiz');
+      return sr.apply(this, arguments);
+    };
+  });
 })();
