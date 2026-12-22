@@ -15764,12 +15764,18 @@ const irTIPS = {
 };
 
 // ── 정수 문제 생성 ──────────────────────────────────────
+// 보통·어려움: 음수가 하나도 없는 문제(초등 계산)는 다시 뽑는다. 쉬움은 irGenIntRaw 안에서 거른다
 function irGenInt(diff){
+  let q; do{ q=irGenIntRaw(diff); }while(diff!=='easy'&&!/−\d/.test(q.question));
+  return q;
+}
+function irGenIntRaw(diff){
   let question, answer, steps=[];
 
   if(diff==='easy'){
-    const a=irRi(-20,20), b=irRi(-20,20), op=Math.random()<.5?'+':'-';
-    answer = op==='+'?a+b:a-b;
+    // 초등 계산(양수+양수, 답이 양수인 양수−양수)과 답이 0인 문제는 내지 않는다
+    let a,b,op;
+    do{ a=irRi(-20,20); b=irRi(-20,20); op=Math.random()<.5?'+':'-'; answer=op==='+'?a+b:a-b; }while(answer===0||(a>=0&&b>=0&&(op==='+'||answer>0)));
     question = `${irWrapNum(a)} ${op} ${irWrapNum(b)} = ?`;
     if(op==='+'){
       if(a>=0&&b>=0){
