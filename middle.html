@@ -15684,6 +15684,8 @@ const irGcd = (a,b)   => { a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}r
 const irSimp= (n,d)   => { if(d<0){n=-n;d=-d;}const g=irGcd(Math.abs(n),d);return{n:n/g,d:d/g}; };
 const irFs  = f       => f.d===1?String(f.n):`${f.n}/${f.d}`;
 const irWrapNum = v   => v<0?`(${v})`:String(v);
+// 화면용: 하이픈(-)으로 쓴 음수 부호와 빼기를 −로 통일한다(class 이름의 하이픈은 숫자 앞이 아니라서 바뀌지 않음)
+const irMinus = s => String(s).replace(/(^|[^\w-])-(?=\d)/g,'$1−').replace(/ - /g,' − ');
 function irFh(n,d){
   if(d===1) return `<strong>${n}</strong>`;
   return `<span class="ir-frac"><span class="ir-ft">${n}</span><span class="ir-fb">${d}</span></span>`;
@@ -15729,7 +15731,7 @@ const irCONCEPTS = {
       '결과는 항상 약분(기약분수)으로',
       '음수 분자 가능 → 부호 주의'
     ],
-    ex:'2/5 + 1/5 = 3/5  /  3/4 − 1/4 = 2/4 = 1/2'
+    ex:irFh(2,5)+' + '+irFh(1,5)+' = '+irFh(3,5)+',  '+irFh(3,4)+' − '+irFh(1,4)+' = '+irFh(2,4)+' = '+irFh(1,2)
   },
   rat_medium:{
     title:'유리수의 연산 (다른 분모 · 곱셈)',
@@ -15738,17 +15740,17 @@ const irCONCEPTS = {
       '곱셈: 분자×분자, 분모×분모',
       '결과는 항상 약분'
     ],
-    ex:'1/3 + 1/4: LCM=12 → 4/12+3/12=7/12'
+    ex:irFh(1,3)+' + '+irFh(1,4)+': LCM=12 → '+irFh(4,12)+' + '+irFh(3,12)+' = '+irFh(7,12)
   },
   rat_hard:{
     title:'유리수 복합 연산 (괄호·혼합·4분수)',
     rules:[
-      '괄호 먼저: (a/b ± c/d) × e/f → 괄호 안 통분 후 곱셈',
+      '괄호 먼저: ('+irFh('a','b')+' ± '+irFh('c','d')+') × '+irFh('e','f')+' → 괄호 안 통분 후 곱셈',
       '연속 × ÷: 왼→오 순서로 차례 계산',
       '4분수 혼합: ÷와 × 각각 먼저, 결과를 통분하여 ± 계산',
       '최종 결과 반드시 약분!'
     ],
-    ex:'(1/2+1/3)×3/5 = 5/6×3/5 = 1/2'
+    ex:'('+irFh(1,2)+' + '+irFh(1,3)+') × '+irFh(3,5)+' = '+irFh(5,6)+' × '+irFh(3,5)+' = '+irFh(1,2)
   }
 };
 
@@ -15774,7 +15776,7 @@ function irGenInt(diff){
         steps=['두 양수(+)의 합',`${a} + ${b} = <strong>${answer}</strong>`];
       }else if(a<0&&b<0){
         steps=[
-          '두 음수(−)의 합: 절댓값을 더하고 음수(-) 부호',
+          '두 음수(−)의 합: 절댓값을 더하고 음수(−) 부호',
           `|${a}| + |${b}| = ${Math.abs(a)} + ${Math.abs(b)} = ${Math.abs(a)+Math.abs(b)}`,
           `두 음수이므로 → <strong>${answer}</strong>`
         ];
@@ -15856,7 +15858,7 @@ function irGenInt(diff){
       const x=irRi(-4,4),b=irRi(-6,6),a=irRi(-6,6),c=irRnz(-3,3);
       const inner=b-x, mid=a+inner;
       answer=c*mid;
-      question=`${irWrapNum(c)} × [${a} + {${b} − (${irWrapNum(x)})}] = ?`;
+      question=`${irWrapNum(c)} × [${a} + {${b} − (${x})}] = ?`;
       steps=[
         '순서: 소괄호() → 중괄호{} → 대괄호[] → 곱셈',
         `① 소괄호(): ${irWrapNum(x)} = ${x}`,
@@ -15894,6 +15896,7 @@ function irGenInt(diff){
   steps.push(`✅ 정답: <strong>${answer}</strong>`);
   const ws=new Set();
   while(ws.size<3){const d=irRnz(-Math.max(8,Math.abs(answer||8)),Math.max(8,Math.abs(answer||8)));if(answer+d!==answer)ws.add(answer+d);}
+  question=irMinus(question); steps=steps.map(irMinus);
   return{type:'int',question,answer:String(answer),choices:[String(answer),...[...ws].map(String)].sort(()=>Math.random()-.5),steps};
 }
 
@@ -15903,8 +15906,8 @@ function irGenRat(diff){
   let question,ansF,steps=[];
 
   if(diff==='easy'){
-    const d=irDENS[irRi(0,3)],n1=irRi(1,d),n2=irRi(1,d),op=Math.random()<.5?'+':'-';
-    const rn=op==='+'?n1+n2:n1-n2;
+    let d,n1,n2,op,rn;
+    do{ d=irDENS[irRi(0,3)];n1=irRi(1,d-1);n2=irRi(1,d-1);op=Math.random()<.5?'+':'-';rn=op==='+'?n1+n2:n1-n2; }while(rn%d===0);
     ansF=irSimp(rn,d);
     question=`${irFh(n1,d)} ${op} ${irFh(n2,d)} = ?`;
     steps=[
@@ -15918,7 +15921,7 @@ function irGenRat(diff){
   }else if(diff==='medium'){
     if(Math.random()<.5){
       let d1=irDENS[irRi(0,4)],d2=irDENS[irRi(0,4)]; while(d2===d1)d2=irDENS[irRi(0,4)];
-      const n1=irRi(1,d1),n2=irRi(1,d2),op=Math.random()<.5?'+':'-';
+      const n1=irRi(1,d1-1),n2=irRi(1,d2-1),op=Math.random()<.5?'+':'-';
       const L=irLcm(d1,d2),m1=L/d1,m2=L/d2;
       const rn=op==='+'?n1*m1+n2*m2:n1*m1-n2*m2;
       ansF=irSimp(rn,L);
@@ -15933,7 +15936,7 @@ function irGenRat(diff){
       if(ansF.d!==L) steps.push(`약분 (÷${irGcd(Math.abs(rn),L)}): <strong>${irFh(ansF.n,ansF.d)}</strong>`);
       else steps.push(`기약분수: <strong>${irFh(ansF.n,ansF.d)}</strong>`);
     }else{
-      const d1=irDENS[irRi(0,4)],d2=irDENS[irRi(0,4)],n1=irRi(1,d1),n2=irRi(1,d2);
+      const d1=irDENS[irRi(0,4)],d2=irDENS[irRi(0,4)],n1=irRi(1,d1-1),n2=irRi(1,d2-1);
       ansF=irSimp(n1*n2,d1*d2);
       question=`${irFh(n1,d1)} × ${irFh(n2,d2)} = ?`;
       steps=[
@@ -15948,9 +15951,9 @@ function irGenRat(diff){
   }else{
     const rt=Math.floor(Math.random()*5);
     if(rt===0){
-      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1);
-      const d2=irDENS[irRi(0,3)],n2=irRi(1,d2);
-      const d3=irDENS[irRi(0,3)],n3=irRi(1,d3);
+      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1-1);
+      const d2=irDENS[irRi(0,3)],n2=irRi(1,d2-1);
+      const d3=irDENS[irRi(0,3)],n3=irRi(1,d3-1);
       const L=irLcm(d1,d2);
       const sN=n1*(L/d1)+n2*(L/d2);
       const sF=irSimp(sN,L);
@@ -15964,9 +15967,9 @@ function irGenRat(diff){
         `③ 약분: <strong>${irFh(ansF.n,ansF.d)}</strong>`
       ];
     }else if(rt===1){
-      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1);
-      const d2=irDENS[irRi(0,3)],n2=irRi(1,d2);
-      const d3=irDENS[irRi(0,3)],n3=irRi(1,d3);
+      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1-1);
+      const d2=irDENS[irRi(0,3)],n2=irRi(1,d2-1);
+      const d3=irDENS[irRi(0,3)],n3=irRi(1,d3-1);
       const m1N=n1*n2, m1D=d1*d2;
       const m1F=irSimp(m1N,m1D);
       const rN=m1F.n*d3, rD=m1F.d*n3;
@@ -15979,9 +15982,9 @@ function irGenRat(diff){
         `③ 약분: <strong>${irFh(ansF.n,ansF.d)}</strong>`
       ];
     }else if(rt===2){
-      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1);
-      const d2=irDENS[irRi(0,3)],n2=irRi(1,d2);
-      const d3=irDENS[irRi(0,3)],n3=irRi(1,d3);
+      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1-1);
+      const d2=irDENS[irRi(0,3)],n2=irRi(1,d2-1);
+      const d3=irDENS[irRi(0,3)],n3=irRi(1,d3-1);
       const mN=n2*n3, mD=d2*d3;
       const mF=irSimp(mN,mD);
       const L=irLcm(d1,mF.d);
@@ -15995,14 +15998,11 @@ function irGenRat(diff){
         `③ 약분: <strong>${irFh(ansF.n,ansF.d)}</strong>`
       ];
     }else if(rt===3){
-      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1);
-      let d2=irDENS[irRi(1,4)],n2=irRi(1,d2);
-      let d3=irDENS[irRi(1,4)],n3=irRi(1,d3);
-      let L2=irLcm(d2,d3);
-      let sN=n2*(L2/d2)-n3*(L2/d3);
-      if(sN<=0){n2=n2+1;sN=n2*(L2/d2)-n3*(L2/d3);}
-      if(sN<=0){n3=Math.max(1,n3-1);sN=n2*(L2/d2)-n3*(L2/d3);}
-      const sF=irSimp(Math.max(sN,1),L2);
+      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1-1);
+      let d2,n2,d3,n3,L2,sN;
+      do{ d2=irDENS[irRi(1,4)];n2=irRi(1,d2-1);d3=irDENS[irRi(1,4)];n3=irRi(1,d3-1);
+          L2=irLcm(d2,d3);sN=n2*(L2/d2)-n3*(L2/d3); }while(sN<=0);
+      const sF=irSimp(sN,L2);
       const rN=n1*sF.n, rD=d1*sF.d;
       ansF=irSimp(rN,rD);
       question=`${irFh(n1,d1)} × (${irFh(n2,d2)} − ${irFh(n3,d3)}) = ?`;
@@ -16013,10 +16013,10 @@ function irGenRat(diff){
         `③ 약분: <strong>${irFh(ansF.n,ansF.d)}</strong>`
       ];
     }else{
-      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1);
-      const d2=irDENS[irRi(0,3)],n2=irRi(1,d2);
-      const d3=irDENS[irRi(0,3)],n3=irRi(1,d3);
-      const d4=irDENS[irRi(0,3)],n4=irRi(1,d4);
+      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1-1);
+      const d2=irDENS[irRi(0,3)],n2=irRi(1,d2-1);
+      const d3=irDENS[irRi(0,3)],n3=irRi(1,d3-1);
+      const d4=irDENS[irRi(0,3)],n4=irRi(1,d4-1);
       const p1N=n1*d2, p1D=d1*n2;
       const p1F=irSimp(p1N,p1D);
       const p2N=n3*n4, p2D=d3*d4;
@@ -16040,6 +16040,7 @@ function irGenRat(diff){
   const cands=[irSimp(ansF.n+1,ansF.d),irSimp(ansF.n-1,ansF.d),irSimp(ansF.n,ansF.d+1),irSimp(ansF.d,ansF.n||1),irSimp(ansF.n+2,ansF.d)];
   for(const w of cands){const s=irFs(w);if(w.d>0&&!used.has(s)&&wrongs.length<3){used.add(s);wrongs.push(w);}}
   while(wrongs.length<3){const w=irSimp(ansF.n+irRnz(-3,3),ansF.d+irRi(0,2));const s=irFs(w);if(w.d>0&&!used.has(s)){used.add(s);wrongs.push(w);}}
+  question=irMinus(question); steps=steps.map(irMinus);
   return{type:'rat',question,answer:ca,choices:[ca,...wrongs.map(irFs)].sort(()=>Math.random()-.5),steps};
 }
 
@@ -16064,7 +16065,7 @@ function irUpdateConceptPreview(){
   const key=irS.mode+'_'+irS.diff;
   const c=irCONCEPTS[key];
   if(!c){cp.classList.remove('show');return;}
-  cb.innerHTML=`<h4>📐 ${c.title}</h4><div class="rule">${c.rules.map(r=>`• ${r}`).join('<br>')}</div><div class="example">💡 예시: ${c.ex}</div>`;
+  cb.innerHTML=`<h4>📐 ${c.title}</h4><div class="rule">${c.rules.map(r=>`• ${irMinus(r)}`).join('<br>')}</div><div class="example">💡 예시: ${irMinus(c.ex)}</div>`;
   cp.classList.add('show');
 }
 
@@ -16097,7 +16098,7 @@ function irLoadQ(){
   const grid=document.getElementById('ir-ans-grid');
   grid.innerHTML=q.choices.map((c,i)=>`
     <button class="ir-ans-btn" id="ir-ab${i}" onclick="irCheckAns(${i})">
-      ${irS.mode==='rat'?irFhFromStr(c):c}
+      ${irS.mode==='rat'?irFhFromStr(c):irMinus(c)}
     </button>`).join('');
 
   clearInterval(irS.timerID);
@@ -16109,6 +16110,7 @@ function irLoadQ(){
 }
 
 function irFhFromStr(s){
+  s=irMinus(s);
   if(!s.includes('/')) return `<strong>${s}</strong>`;
   const [n,d]=s.split('/');
   return `<span class="ir-frac"><span class="ir-ft">${n}</span><span class="ir-fb">${d}</span></span>`;
@@ -16143,7 +16145,7 @@ function irCheckAns(idx){
   }else{
     document.getElementById('ir-ab'+idx).classList.add('wrong');
     irS.wrong++; irS.streak=0;
-    irS.mistakes.push({q:q.question.replace(/<[^>]+>/g,''),a:q.answer});
+    irS.mistakes.push({q:q.question,a:irFhFromStr(q.answer)});
     const cbtn=q.choices.findIndex(c=>c===q.answer);
     if(cbtn>=0) document.getElementById('ir-ab'+cbtn).classList.add('correct');
     const fb=document.getElementById('ir-feedback');
@@ -16157,7 +16159,7 @@ function irTimeUp(){
   irS.answered=true;
   irS.wrong++; irS.streak=0;
   const q=irS.qs[irS.cur];
-  irS.mistakes.push({q:q.question.replace(/<[^>]+>/g,''),a:q.answer});
+  irS.mistakes.push({q:q.question,a:irFhFromStr(q.answer)});
   irDisableAnswers();
   const cbtn=q.choices.findIndex(c=>c===q.answer);
   if(cbtn>=0) document.getElementById('ir-ab'+cbtn).classList.add('correct');
