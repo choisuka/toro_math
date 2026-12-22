@@ -453,6 +453,25 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 .ir-prob-label{font-size:.78rem;font-weight:800;color:#a78bfa;letter-spacing:.14em;text-transform:uppercase}
 .ir-prob-expr{font-size:3rem;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.3rem;line-height:2.2;text-shadow:0 0 24px rgba(167,139,250,.55)}
 .ir-hint-btn{border:2px solid rgba(251,191,36,.55);border-radius:24px;background:rgba(251,191,36,.1);color:#fbbf24;padding:.45rem 1.1rem;font-family:inherit;font-size:.9rem;font-weight:800;cursor:pointer;transition:all .2s;letter-spacing:.03em}
+.ir-calc-btn{margin-left:6px;border-color:rgba(125,211,252,.55);background:rgba(125,211,252,.1);color:#7dd3fc}
+.ir-calc{display:none;position:fixed;right:12px;bottom:12px;z-index:340;width:232px;background:#0f1923;border:2px solid rgba(125,211,252,.45);border-radius:16px;padding:10px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.ir-calc.show{display:block}
+.ir-calc-step{color:#cbd5e1;font-size:.74rem;font-weight:700;margin:2px 0 4px}
+.ir-calc-row{display:flex;gap:6px}
+.ir-calc-row input{flex:1;min-width:0;background:#1e2d3d;border:2px solid #334155;border-radius:10px;color:#f0f4f8;font-size:1.05rem;font-weight:800;padding:6px 8px;text-align:center;font-family:inherit}
+.ir-calc-row button{border:none;border-radius:10px;background:#0e7ecb;color:#fff;font-weight:800;padding:0 12px;cursor:pointer;font-family:inherit}
+.ir-calc-msg{font-size:.72rem;line-height:1.4;min-height:1em;margin:4px 0 6px}
+.ir-calc-den.ok .ir-calc-row{display:none}
+.ir-calc.locked .ir-calc-keys,.ir-calc.locked #ir-calc-step2,.ir-calc.locked .ir-calc-exp,.ir-calc.locked .ir-calc-disp{opacity:.3;pointer-events:none}
+.ir-calc-disp .ir-frac{font-size:1rem}
+.ir-calc-head{display:flex;justify-content:space-between;align-items:center;color:#7dd3fc;font-size:.8rem;font-weight:800;margin-bottom:6px}
+.ir-calc-head button{background:none;border:none;color:#94a3b8;font-size:1rem;cursor:pointer}
+.ir-calc-exp{min-height:1.1em;text-align:right;color:#64748b;font-size:.75rem;word-break:break-all}
+.ir-calc-disp{text-align:right;color:#f0f4f8;font-size:1.5rem;font-weight:800;padding:2px 4px 8px;word-break:break-all}
+.ir-calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ir-calc-keys button{padding:10px 0;border:none;border-radius:10px;background:#1e2d3d;color:#f0f4f8;font-size:1.05rem;font-weight:800;cursor:pointer;font-family:inherit}
+.ir-calc-keys button.op{background:#243447;color:#7dd3fc}
+.ir-calc-keys button.eq{background:#0e7ecb;color:#fff}
 .ir-hint-btn:hover{background:rgba(251,191,36,.22);transform:scale(1.06)}
 .ir-hint-overlay{display:none;position:fixed;inset:0;z-index:350;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:1rem}
 .ir-hint-overlay.show{display:flex;animation:irOverlayIn .2s ease}
@@ -1349,6 +1368,25 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
       <div class="ir-prob-label">문제</div>
       <div class="ir-prob-expr" id="ir-prob-expr"></div>
       <button class="ir-hint-btn" id="ir-hint-btn" onclick="irShowHint()">💡 힌트 보기</button>
+      <button class="ir-hint-btn ir-calc-btn" id="ir-calc-btn" onclick="irCalcToggle()" style="display:none">🧮 계산기</button>
+    </div>
+    <div class="ir-calc" id="ir-calc">
+      <div class="ir-calc-head"><span>🧮 통분 계산기</span><button onclick="irCalcToggle(false)">✕</button></div>
+      <div class="ir-calc-den" id="ir-calc-den">
+        <div class="ir-calc-step">① 공통분모는 직접 적어요</div>
+        <div class="ir-calc-row"><input id="ir-calc-den-in" inputmode="numeric" maxlength="4" autocomplete="off" onkeydown="if(event.key==='Enter')irCalcDenCheck()"><button onclick="irCalcDenCheck()">확인</button></div>
+        <div class="ir-calc-msg" id="ir-calc-den-msg"></div>
+      </div>
+      <div class="ir-calc-step" id="ir-calc-step2">② 분자 계산은 계산기로</div>
+      <div class="ir-calc-exp" id="ir-calc-exp"></div>
+      <div class="ir-calc-disp" id="ir-calc-disp">0</div>
+      <div class="ir-calc-keys">
+        <button onclick="irCalcKey('C')" class="op">C</button><button onclick="irCalcKey('⌫')" class="op">⌫</button><button onclick="irCalcKey('÷')" class="op">÷</button><button onclick="irCalcKey('×')" class="op">×</button>
+        <button onclick="irCalcKey('7')">7</button><button onclick="irCalcKey('8')">8</button><button onclick="irCalcKey('9')">9</button><button onclick="irCalcKey('−')" class="op">−</button>
+        <button onclick="irCalcKey('4')">4</button><button onclick="irCalcKey('5')">5</button><button onclick="irCalcKey('6')">6</button><button onclick="irCalcKey('+')" class="op">+</button>
+        <button onclick="irCalcKey('1')">1</button><button onclick="irCalcKey('2')">2</button><button onclick="irCalcKey('3')">3</button><button onclick="irCalcKey('=')" class="eq" style="grid-row:span 2">=</button>
+        <button onclick="irCalcKey('0')" style="grid-column:span 3">0</button>
+      </div>
     </div>
     <div class="ir-ans-grid" id="ir-ans-grid"></div>
     <div class="ir-feedback" id="ir-feedback"></div>
@@ -15909,7 +15947,7 @@ function irGenIntRaw(diff){
 // ── 유리수 문제 생성 ───────────────────────────────────
 const irDENS=[2,3,4,5,6,8];
 function irGenRat(diff){
-  let question,ansF,steps=[];
+  let question,ansF,steps=[],lcmD=null; // lcmD: 통분할 두 분모 → 계산기 버튼(공통분모 확인용, 화면에는 안 보임)
 
   if(diff==='easy'){
     let d,n1,n2,op,rn;
@@ -15928,7 +15966,7 @@ function irGenRat(diff){
     if(Math.random()<.5){
       let d1=irDENS[irRi(0,4)],d2=irDENS[irRi(0,4)]; while(d2===d1)d2=irDENS[irRi(0,4)];
       const n1=irRi(1,d1-1),n2=irRi(1,d2-1),op=Math.random()<.5?'+':'-';
-      const L=irLcm(d1,d2),m1=L/d1,m2=L/d2;
+      const L=irLcm(d1,d2),m1=L/d1,m2=L/d2; lcmD=[d1,d2];
       const rn=op==='+'?n1*m1+n2*m2:n1*m1-n2*m2;
       ansF=irSimp(rn,L);
       question=`${irFh(n1,d1)} ${op} ${irFh(n2,d2)} = ?`;
@@ -15960,7 +15998,7 @@ function irGenRat(diff){
       const d1=irDENS[irRi(0,3)],n1=irRi(1,d1-1);
       const d2=irDENS[irRi(0,3)],n2=irRi(1,d2-1);
       const d3=irDENS[irRi(0,3)],n3=irRi(1,d3-1);
-      const L=irLcm(d1,d2);
+      const L=irLcm(d1,d2); lcmD=[d1,d2];
       const sN=n1*(L/d1)+n2*(L/d2);
       const sF=irSimp(sN,L);
       const rN=sF.n*n3, rD=sF.d*d3;
@@ -15993,7 +16031,7 @@ function irGenRat(diff){
       const d3=irDENS[irRi(0,3)],n3=irRi(1,d3-1);
       const mN=n2*n3, mD=d2*d3;
       const mF=irSimp(mN,mD);
-      const L=irLcm(d1,mF.d);
+      const L=irLcm(d1,mF.d); lcmD=[d1,mF.d];
       const rN=n1*(L/d1)+mF.n*(L/mF.d);
       ansF=irSimp(rN,L);
       question=`${irFh(n1,d1)} + ${irFh(n2,d2)} × ${irFh(n3,d3)} = ?`;
@@ -16008,7 +16046,7 @@ function irGenRat(diff){
       let d2,n2,d3,n3,L2,sN;
       do{ d2=irDENS[irRi(1,4)];n2=irRi(1,d2-1);d3=irDENS[irRi(1,4)];n3=irRi(1,d3-1);
           L2=irLcm(d2,d3);sN=n2*(L2/d2)-n3*(L2/d3); }while(sN<=0);
-      const sF=irSimp(sN,L2);
+      const sF=irSimp(sN,L2); lcmD=[d2,d3];
       const rN=n1*sF.n, rD=d1*sF.d;
       ansF=irSimp(rN,rD);
       question=`${irFh(n1,d1)} × (${irFh(n2,d2)} − ${irFh(n3,d3)}) = ?`;
@@ -16027,7 +16065,7 @@ function irGenRat(diff){
       const p1F=irSimp(p1N,p1D);
       const p2N=n3*n4, p2D=d3*d4;
       const p2F=irSimp(p2N,p2D);
-      const L=irLcm(p1F.d,p2F.d);
+      const L=irLcm(p1F.d,p2F.d); lcmD=[p1F.d,p2F.d];
       const rN=p1F.n*(L/p1F.d)+p2F.n*(L/p2F.d);
       ansF=irSimp(rN,L);
       question=`${irFh(n1,d1)} ÷ ${irFh(n2,d2)} + ${irFh(n3,d3)} × ${irFh(n4,d4)} = ?`;
@@ -16047,7 +16085,7 @@ function irGenRat(diff){
   for(const w of cands){const s=irFs(w);if(w.d>0&&!used.has(s)&&wrongs.length<3){used.add(s);wrongs.push(w);}}
   while(wrongs.length<3){const w=irSimp(ansF.n+irRnz(-3,3),ansF.d+irRi(0,2));const s=irFs(w);if(w.d>0&&!used.has(s)){used.add(s);wrongs.push(w);}}
   question=irMinus(question); steps=steps.map(irMinus);
-  return{type:'rat',question,answer:ca,choices:[ca,...wrongs.map(irFs)].sort(()=>Math.random()-.5),steps};
+  return{type:'rat',calc:!!lcmD,lcmD,question,answer:ca,choices:[ca,...wrongs.map(irFs)].sort(()=>Math.random()-.5),steps};
 }
 
 // ── 메뉴 ──────────────────────────────────────────────
@@ -16078,7 +16116,7 @@ function irUpdateConceptPreview(){
 // ── 게임 시작 ──────────────────────────────────────────
 function irStartGame(){
   irS.qs=Array.from({length:10},()=>irS.mode==='int'?irGenInt(irS.diff):irGenRat(irS.diff));
-  irS.cur=0;irS.score=0;irS.correct=0;irS.wrong=0;irS.streak=0;irS.mistakes=[];
+  irS.cur=0;irS.score=0;irS.correct=0;irS.wrong=0;irS.streak=0;irS.mistakes=[];irCalcToggle(false);
   showScreen('ir-game');
   document.getElementById('ir-tip-card').innerHTML=irTIPS[irS.mode+'_'+irS.diff]||'';
   irLoadQ();
@@ -16093,6 +16131,8 @@ function irLoadQ(){
   document.getElementById('ir-prog-fill').style.width=`${irS.cur/10*100}%`;
   document.getElementById('ir-score-badge').textContent=`⭐ ${irS.score}`;
   document.getElementById('ir-prob-expr').innerHTML=q.question;
+  document.getElementById('ir-calc-btn').style.display=q.calc?'':'none';
+  irCalcToggle(false); // 문제가 바뀌면 공통분모부터 다시
   document.getElementById('ir-feedback').textContent='';
   document.getElementById('ir-feedback').className='ir-feedback';
   document.getElementById('ir-hint-overlay').classList.remove('show');
@@ -16113,6 +16153,59 @@ function irLoadQ(){
     irS.tLeft--; irUpdTimer();
     if(irS.tLeft<=0){clearInterval(irS.timerID);irTimeUp();}
   },1000);
+}
+
+// 통분 계산기: 정수 사칙연산(× ÷ 먼저). 시간은 그대로 흐른다
+let irCalcS={toks:[],cur:'',done:false};
+function irCalcToggle(on){
+  const el=document.getElementById('ir-calc');
+  if(on===undefined) on=!el.classList.contains('show');
+  el.classList.toggle('show',on);
+  if(on){
+    irCalcS={toks:[],cur:'',done:false,den:0}; irCalcDraw();
+    el.classList.add('locked'); document.getElementById('ir-calc-den').classList.remove('ok');
+    const inp=document.getElementById('ir-calc-den-in'); inp.value=''; document.getElementById('ir-calc-den-msg').textContent='';
+    setTimeout(()=>inp.focus(),0);
+  }
+}
+// 공통분모: 두 분모의 공배수면 통과(최소공배수가 아니면 알려 줌). 어떤 분모끼리인지는 보여 주지 않는다
+function irCalcDenCheck(){
+  const q=irS.qs[irS.cur]; if(!q||!q.lcmD) return;
+  const v=parseInt(document.getElementById('ir-calc-den-in').value,10), msg=document.getElementById('ir-calc-den-msg');
+  const [x,y]=q.lcmD, L=irLcm(x,y);
+  if(!(v>0)){ msg.style.color='#fca5a5'; msg.textContent='공통분모를 숫자로 적어 주세요.'; return; }
+  if(v%x||v%y){ msg.style.color='#fca5a5'; msg.textContent='통분할 두 분모의 공배수가 아니에요. 다시 생각해 봐요.'; return; }
+  irCalcS.den=v;
+  msg.style.color='#86efac';
+  msg.innerHTML='공통분모 <b>'+v+'</b> ✓'+(v===L?'':' (더 작은 공통분모 '+L+'도 있어요)');
+  document.getElementById('ir-calc-den').classList.add('ok');
+  document.getElementById('ir-calc').classList.remove('locked');
+}
+function irCalcEval(t){
+  const a=[t[0]];
+  for(let i=1;i<t.length;i+=2){const op=t[i],v=t[i+1];
+    if(op==='×') a[a.length-1]*=v; else if(op==='÷') a[a.length-1]/=v; else a.push(op,v);}
+  let v=a[0]; for(let i=1;i<a.length;i+=2) v=a[i]==='+'?v+a[i+1]:v-a[i+1];
+  return v;
+}
+function irCalcFmt(v){ if(!isFinite(v)) return '나눌 수 없어요'; return irMinus(String(Math.round(v*1e6)/1e6)); }
+function irCalcKey(k){
+  const S=irCalcS;
+  if(k==='C'){ irCalcS={toks:[],cur:'',done:false,den:S.den}; return irCalcDraw(); }
+  if(k==='⌫'){ if(S.done){S.done=false;} if(S.cur) S.cur=S.cur.slice(0,-1); else if(S.toks.length){ S.toks.pop(); S.cur=String(S.toks.pop()??''); } return irCalcDraw(); }
+  if(/\d/.test(k)){ if(S.done){S.toks=[];S.cur='';S.done=false;} if(S.cur.length<9) S.cur=(S.cur==='0'?'':S.cur)+k; return irCalcDraw(); }
+  if(k==='='){ if(S.cur==='') return; const t=[...S.toks,+S.cur]; S.exp=t.map(x=>typeof x==='number'?irMinus(String(x)):x).join(' ')+' ='; const v=irCalcEval(t);
+    S.toks=[]; S.cur=isFinite(v)?String(Math.round(v*1e6)/1e6):''; S.done=true; S.err=!isFinite(v); return irCalcDraw(); }
+  // 연산 기호
+  if(S.cur===''){ if(S.toks.length) S.toks[S.toks.length-1]=k; return irCalcDraw(); }
+  S.toks.push(+S.cur,k); S.cur=''; S.done=false; S.exp=''; irCalcDraw();
+}
+function irCalcDraw(){
+  const S=irCalcS;
+  document.getElementById('ir-calc-exp').textContent=S.done?(S.exp||''):S.toks.map(x=>typeof x==='number'?irMinus(String(x)):x).join(' ');
+  const disp=document.getElementById('ir-calc-disp');
+  if(S.done&&!S.err&&S.den&&/^-?\d+$/.test(S.cur)) disp.innerHTML='분자 '+irMinus(S.cur)+' → '+irFh(irMinus(S.cur),S.den);
+  else disp.textContent=S.err&&S.done?'나눌 수 없어요':(S.cur===''?(S.toks.length?'':'0'):irMinus(S.cur));
 }
 
 function irFhFromStr(s){
