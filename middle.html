@@ -1070,10 +1070,17 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
         <button class="ir-sel-btn" id="ir-btn-medium" onclick="irPickDiff('medium')"><span class="ir-icon">🤔</span>보통</button>
         <button class="ir-sel-btn" id="ir-btn-hard" onclick="irPickDiff('hard')"><span class="ir-icon">🔥</span>어려움</button>
       </div>
+      <div class="ir-sec-label">🎯 연산별로</div>
+      <div class="ir-grid2" style="margin-bottom:.85rem">
+        <button class="ir-sel-btn" id="ir-btn-addsub" onclick="irPickDiff('addsub')"><span class="ir-icon">➕</span>덧셈과 뺄셈</button>
+        <button class="ir-sel-btn" id="ir-btn-muldiv" onclick="irPickDiff('muldiv')"><span class="ir-icon">✖️</span>곱셈과 나눗셈</button>
+        <button class="ir-sel-btn" id="ir-btn-mix" onclick="irPickDiff('mix')"><span class="ir-icon">🔀</span>혼합연산</button>
+        <button class="ir-sel-btn" id="ir-btn-mixhard" onclick="irPickDiff('mixhard')"><span class="ir-icon">🧗</span>어려운 혼합연산</button>
+      </div>
       <div class="ir-concept-preview" id="ir-concept-preview">
         <div class="ir-concept-box" id="ir-concept-box"></div>
       </div>
-      <button class="ir-start-btn" id="ir-start-btn" onclick="irStartGame()" disabled>학습 유형과 난이도를 골라 주세요</button>
+      <button class="ir-start-btn" id="ir-start-btn" onclick="irStartGame()" disabled>학습 유형과 난이도(또는 연산)를 골라 주세요</button>
     </div>
   </div>
 </div>
@@ -16081,6 +16088,246 @@ function irGenRat1(diff){
   return{type:'rat',question,answer:ca,choices:[ca,...wrongs.map(irFs)].sort(()=>Math.random()-.5),steps};
 }
 
+// 연산별 개념 상자·팁
+Object.assign(irCONCEPTS,{
+  int_addsub:{
+    title:'정수의 덧셈과 뺄셈',
+    rules:['부호가 같으면 → 절댓값의 합에 공통인 부호','부호가 다르면 → 절댓값의 차에 절댓값이 큰 쪽 부호','뺄셈은 빼는 수의 부호를 바꿔 덧셈으로: a − (−b) = a + b','세 수 이상은 왼쪽부터 차례로'],
+    ex:'(−7) + 12 − (−5) = 5 − (−5) = 5 + 5 = 10'
+  },
+  int_muldiv:{
+    title:'정수의 곱셈과 나눗셈',
+    rules:['같은 부호끼리 곱하거나 나누면 +, 다른 부호면 −','여러 수를 곱할 때: 음수가 짝수 개면 +, 홀수 개면 −','절댓값끼리 곱하거나 나누기','× ÷ 가 섞이면 왼쪽부터 차례로'],
+    ex:'(−4) × 6 ÷ (−3) = (−24) ÷ (−3) = 8'
+  },
+  int_mix:{
+    title:'정수의 혼합 계산',
+    rules:['괄호가 있으면 괄호 안 먼저','× ÷ 를 먼저, + − 는 나중','같은 단계끼리는 왼쪽부터'],
+    ex:'7 − (−3) × 4 = 7 − (−12) = 7 + 12 = 19'
+  },
+  int_mixhard:{
+    title:'정수의 어려운 혼합 계산',
+    rules:['순서: ① 거듭제곱 ② 괄호 안 ( ) → { } → [ ] ③ × ÷ ④ + −','(−3)² = (−3)×(−3) = 9 이지만 −3² = −(3×3) = −9','음수를 홀수 번 곱하면 음수: (−2)³ = −8'],
+    ex:'(−2)² × 3 − 12 ÷ (−4) = 4 × 3 − (−3) = 12 + 3 = 15'
+  },
+  rat_addsub:{
+    title:'유리수의 덧셈과 뺄셈',
+    rules:['분모가 다르면 최소공배수로 통분한 뒤 분자끼리 계산','부호 규칙은 정수와 같아요','빼기는 부호를 바꿔 더하기로','답은 기약분수로'],
+    ex:'('+irFh(-1,2)+') − ('+irFh(-1,3)+') = ('+irFh(-3,6)+') + '+irFh(2,6)+' = '+irFh(-1,6)
+  },
+  rat_muldiv:{
+    title:'유리수의 곱셈과 나눗셈',
+    rules:['곱셈: 분자는 분자끼리, 분모는 분모끼리','나눗셈: 나누는 수의 역수를 곱하기','부호: 음수가 짝수 개면 +, 홀수 개면 −','약분할 수 있으면 먼저 약분'],
+    ex:'('+irFh(-3,4)+') ÷ '+irFh(3,8)+' = ('+irFh(-3,4)+') × '+irFh(8,3)+' = −2'
+  },
+  rat_mix:{
+    title:'유리수의 혼합 계산',
+    rules:['괄호가 있으면 괄호 안 먼저','× ÷ 를 먼저, + − 는 나중','덧셈·뺄셈은 통분해서','답은 기약분수로'],
+    ex:irFh(1,3)+' + ('+irFh(-2,3)+') × '+irFh(3,4)+' = '+irFh(1,3)+' + ('+irFh(-1,2)+') = '+irFh(2,6)+' − '+irFh(3,6)+' = '+irFh(-1,6)
+  },
+  rat_mixhard:{
+    title:'유리수의 어려운 혼합 계산',
+    rules:['순서: ① 거듭제곱 ② 괄호 안 ( ) → { } ③ × ÷ ④ + −','('+irFh(-1,2)+')² = '+irFh(1,4)+',  ('+irFh(-1,2)+')³ = '+irFh(-1,8),'−2² = −(2×2) = −4','÷ 는 역수의 곱으로 바꾸기'],
+    ex:'('+irFh(-1,2)+')² × 8 − '+irFh(1,3)+' ÷ ('+irFh(-1,6)+') = 2 − (−2) = 4'
+  }
+});
+Object.assign(irTIPS,{
+  int_addsub:'💡 부호가 같으면 절댓값 합, 다르면 절댓값 차  /  빼기는 부호를 바꿔 더하기로',
+  int_muldiv:'💡 음수가 짝수 개면 +, 홀수 개면 −  /  × ÷ 는 왼쪽부터',
+  int_mix:'💡 괄호 → × ÷ → + −  /  같은 단계는 왼쪽부터',
+  int_mixhard:'💡 거듭제곱 → 괄호 ( ) { } [ ] → × ÷ → + −  /  −3² = −9, (−3)² = 9',
+  rat_addsub:'💡 분모가 다르면 통분  /  빼기는 부호를 바꿔 더하기로  /  답은 기약분수',
+  rat_muldiv:'💡 ÷ 는 역수의 곱으로  /  음수가 짝수 개면 +, 홀수 개면 −',
+  rat_mix:'💡 괄호 → × ÷ → + −  /  ± 는 통분해서',
+  rat_mixhard:'💡 거듭제곱 → 괄호 → × ÷ → + −  /  ('+irFh(-1,2)+')² = '+irFh(1,4)+',  −2² = −4'
+});
+
+// ── 연산별 문제(덧셈과 뺄셈·곱셈과 나눗셈·혼합연산·어려운 혼합연산) ─────────
+// 식을 나무로 만들어 값·화면 식·풀이·오답 보기를 한 번에 얻는다. 정수는 분모가 1인 분수로 다룬다
+const IR_OPK=['addsub','muldiv','mix','mixhard'];
+const irN=v=>({t:'n',v}), irO=(op,a,b)=>({t:'op',op,a,b}), irP=(k,e)=>({t:'par',k,e});
+const irPw=(base,e)=>({t:'pw',base,e}), irNpw=(b,e)=>({t:'npw',b,e});
+function irFpow(f,e){ let r={n:1,d:1}; for(let i=0;i<e;i++) r=irFmul(r,f); return r; }
+// mut: 흔한 실수 하나를 넣어 계산 — 'sub'(빼기를 더하기로 = a−(−b)를 a−b로), 'div'(÷를 ×로), 'pw'(거듭제곱 부호 실수)
+function irOpVal(nd,mut){
+  if(nd.t==='n') return nd.v;
+  if(nd.t==='par') return irOpVal(nd.e,mut);
+  if(nd.t==='pw'){ const r=irFpow(nd.base,nd.e); return mut==='pw'&&nd.base.n<0&&nd.e%2===0?irFneg(r):r; }
+  if(nd.t==='npw'){ const r=irFpow(nd.b,nd.e); return mut==='pw'?r:irFneg(r); }
+  const a=irOpVal(nd.a,mut), b=irOpVal(nd.b,mut);
+  if(!a||!b) return null;
+  switch(nd.op){
+    case '+': return irFadd(a,b);
+    case '−': return mut==='sub'&&irOpRightNeg(nd.b)?irFadd(a,b):irFsub(a,b);
+    case '×': return irFmul(a,b);
+    case '÷': if(b.n===0) return null; return mut==='div'?irFmul(a,b):irFdiv(a,b);
+  }
+}
+const irOpRightNeg=nd=>nd.t==='n'&&nd.v.n<0;
+// 계산 순서를 무시하고 왼쪽부터 차례로 계산(괄호 안은 바르게) — 가장 흔한 순서 실수
+function irOpLeft(nd){
+  if(nd.t!=='op') return irOpVal(nd);
+  const ts=[]; (function fl(x){ if(x.t==='op'){ fl(x.a); ts.push(x.op); fl(x.b); } else ts.push(irOpVal(x)); })(nd);
+  let v=ts[0];
+  for(let i=1;i<ts.length;i+=2){ const b=ts[i+1]; if(!v||!b) return null;
+    v=ts[i]==='+'?irFadd(v,b):ts[i]==='−'?irFsub(v,b):ts[i]==='×'?irFmul(v,b):b.n===0?null:irFdiv(v,b); }
+  return v;
+}
+const IR_BR=[['(',')'],['{','}'],['[',']']];
+// 괄호 모양은 안에 든 괄호 수에 맞춰 ( ) → { } → [ ] (음수를 감싼 괄호도 한 겹으로 센다)
+function irOpDepth(nd){
+  if(nd.t==='n') return nd.v.n<0?1:0;
+  if(nd.t==='pw') return nd.base.d===1&&nd.base.n>0?0:1;
+  if(nd.t==='npw') return 0;
+  if(nd.t==='par') return 1+irOpDepth(nd.e);
+  return Math.max(irOpDepth(nd.a),irOpDepth(nd.b));
+}
+function irOpShowN(f,mode){ // 식 안의 수: 음수는 괄호
+  if(mode==='int'||f.d===1) return f.n<0?`<span class="ir-nw">(−${-f.n})</span>`:String(f.n);
+  return irFO(f);
+}
+function irOpShowR(f,mode){ return mode==='int'?`<strong>${f.n<0?'−'+(-f.n):f.n}</strong>`:`<strong>${irFF(f)}</strong>`; }
+function irOpExpr(nd,mode){
+  if(nd.t==='n') return irOpShowN(nd.v,mode);
+  if(nd.t==='par'){ const k=Math.min(irOpDepth(nd.e),2); return IR_BR[k][0]+irOpExpr(nd.e,mode)+IR_BR[k][1]; }
+  if(nd.t==='pw'){ const b=nd.base; const inner=b.d===1&&b.n>0?String(b.n):`(${mode==='int'?'−'+(-b.n):irFh(b.n,b.d)})`; return `<span class="ir-nw">${inner}<sup>${nd.e}</sup></span>`; }
+  if(nd.t==='npw') return `<span class="ir-nw">−${nd.b.n}<sup>${nd.e}</sup></span>`;
+  return `${irOpExpr(nd.a,mode)} ${nd.op} ${irOpExpr(nd.b,mode)}`;
+}
+// 풀이: 계산하는 순서대로 한 줄씩(왼쪽 먼저, 안쪽 먼저)
+function irOpSteps(nd,mode,out){
+  if(nd.t==='n') return nd.v;
+  if(nd.t==='par') return irOpSteps(nd.e,mode,out);
+  if(nd.t==='pw'){
+    const r=irFpow(nd.base,nd.e), bs=irOpShowN(nd.base,mode);
+    out.push(`거듭제곱: ${irOpExpr(nd,mode)} = ${Array(nd.e).fill(bs).join(' × ')} = ${irOpShowR(r,mode)}`);
+    return r;
+  }
+  if(nd.t==='npw'){
+    const r=irFneg(irFpow(nd.b,nd.e));
+    out.push(`거듭제곱 먼저, 부호는 나중: ${irOpExpr(nd,mode)} = −(${Array(nd.e).fill(nd.b.n).join(' × ')}) = ${irOpShowR(r,mode)}`);
+    return r;
+  }
+  const a=irOpSteps(nd.a,mode,out), b=irOpSteps(nd.b,mode,out);
+  const L=irOpShowN(a,mode), R=irOpShowN(b,mode);
+  let r;
+  if(nd.op==='+'||nd.op==='−'){
+    r=nd.op==='+'?irFadd(a,b):irFsub(a,b);
+    out.push(mode==='rat'?irStepAS(a,b,nd.op,r):`${L} ${nd.op} ${R} = ${irOpShowR(r,mode)}`);
+  }else if(nd.op==='×'){
+    r=irFmul(a,b); out.push(`${L} × ${R} = ${irOpShowR(r,mode)}`);
+  }else{
+    r=irFdiv(a,b);
+    out.push(mode==='rat'?`${L} ÷ ${R} = ${L} × ${irOpShowN(irF(b.d,b.n),mode)} = ${irOpShowR(r,mode)}`:`${L} ÷ ${R} = ${irOpShowR(r,mode)}`);
+  }
+  return r;
+}
+// 정수 모드는 중간 계산까지 모두 정수여야 한다(나눗셈이 나누어떨어짐)
+function irOpAllInt(nd){
+  if(nd.t==='n') return nd.v.d===1;
+  if(nd.t==='par') return irOpAllInt(nd.e);
+  if(nd.t==='pw'||nd.t==='npw') return true;
+  return irOpAllInt(nd.a)&&irOpAllInt(nd.b)&&irOpVal(nd).d===1;
+}
+function irOpParZero(nd){ // 괄호 안이 0이 되는 문제는 내지 않는다
+  if(nd.t==='par') return irOpVal(nd.e).n===0||irOpParZero(nd.e);
+  if(nd.t==='op') return irOpParZero(nd.a)||irOpParZero(nd.b);
+  return false;
+}
+function irOpHasNeg(nd){
+  if(nd.t==='n') return nd.v.n<0;
+  if(nd.t==='par') return irOpHasNeg(nd.e);
+  if(nd.t==='pw') return nd.base.n<0;
+  if(nd.t==='npw') return true;
+  return irOpHasNeg(nd.a)||irOpHasNeg(nd.b);
+}
+function irOpBig(nd,lim){ // 중간값이 너무 커지면 버림
+  if(nd.t==='n'||nd.t==='pw'||nd.t==='npw') return false;
+  if(nd.t==='par') return irOpBig(nd.e,lim);
+  const v=irOpVal(nd); return !v||Math.abs(v.n)>lim.n||v.d>lim.d||irOpBig(nd.a,lim)||irOpBig(nd.b,lim);
+}
+// 수 고르기: 정수는 0이 아닌 수(절반쯤 음수), 유리수는 기약 진분수(절반쯤 음수)
+const irSg=v=>Math.random()<.5?-v:v;
+const irI=(lo,hi)=>irN({n:irSg(irRi(lo,hi)),d:1});
+const irQ=(dens=irDENS)=>irN(Math.random()<.5?irFneg(irPickF(dens)):irPickF(dens));
+const irAS=()=>Math.random()<.5?'+':'−', irMD=()=>Math.random()<.5?'×':'÷';
+// 문제 틀: [안내 한 줄, 나무 만드는 함수]. 어려운 혼합연산의 마지막 두 틀은 거듭제곱(10문제 중 4문제 정도)
+const IR_OPT={
+  int_addsub:[
+    ['부호를 보고 왼쪽부터 차례로! 빼기는 부호를 바꿔 더하기로',()=>irO(irAS(),irI(1,30),irI(1,30))],
+    ['왼쪽부터 차례로! 빼기는 부호를 바꿔 더하기로',()=>irO(irAS(),irO(irAS(),irI(1,20),irI(1,20)),irI(1,20))],
+    ['왼쪽부터 차례로! 빼기는 부호를 바꿔 더하기로',()=>irO(irAS(),irO(irAS(),irO(irAS(),irI(1,15),irI(1,15)),irI(1,15)),irI(1,15))]
+  ],
+  int_muldiv:[
+    ['곱셈 부호: 음수가 짝수 개면 +, 홀수 개면 −',()=>irO('×',irI(2,12),irI(2,12))],
+    ['나눗셈 부호도 곱셈과 같아요',()=>{const b=irI(2,9),k=irRi(2,12);return irO('÷',irN({n:b.v.n*k*(Math.random()<.5?-1:1),d:1}),b);}],
+    ['곱셈 부호: 음수의 개수부터 세기',()=>irO('×',irO('×',irI(2,6),irI(2,6)),irI(2,6))],
+    ['× ÷ 는 왼쪽부터 차례로!',()=>irO('÷',irO('×',irI(2,9),irI(2,9)),irI(2,9))],
+    ['× ÷ 는 왼쪽부터 차례로!',()=>{const b=irI(2,6),k=irRi(2,9);return irO('×',irO('÷',irN({n:b.v.n*k*(Math.random()<.5?-1:1),d:1}),b),irI(2,6));}]
+  ],
+  int_mix:[
+    ['곱셈(×) 먼저, 덧셈·뺄셈은 나중!',()=>irO(irAS(),irI(1,20),irO('×',irI(2,9),irI(2,9)))],
+    ['곱셈(×) 먼저, 덧셈·뺄셈은 나중!',()=>irO(irAS(),irO('×',irI(2,9),irI(2,9)),irI(1,20))],
+    ['괄호 먼저!',()=>irO('×',irP(0,irO(irAS(),irI(1,12),irI(1,12))),irI(2,6))],
+    ['나눗셈(÷) 먼저, 덧셈·뺄셈은 나중!',()=>{const b=irI(2,9),k=irRi(2,9);return irO(irAS(),irI(1,20),irO('÷',irN({n:b.v.n*k*(Math.random()<.5?-1:1),d:1}),b));}],
+    ['괄호 먼저!',()=>irO('×',irI(2,6),irP(0,irO(irAS(),irI(1,12),irI(1,12))))]
+  ],
+  int_mixhard:[
+    ['괄호는 안쪽부터: ( ) → { } → [ ]',()=>irO('×',irI(2,4),irP(2,irO(irAS(),irI(1,9),irP(1,irO(irAS(),irI(1,9),irP(0,irO(irAS(),irN({n:irRi(1,9),d:1}),irN({n:irRi(1,9),d:1})))))))) ],
+    ['× ÷ 먼저 계산하고, + − 는 왼쪽부터',()=>irO(irAS(),irO(irAS(),irO('×',irI(2,9),irI(2,9)),irO('÷',irI(10,40),irI(2,9))),irI(1,20))],
+    ['괄호 먼저, 그다음 × ÷ 는 왼쪽부터',()=>irO('×',irO('÷',irP(0,irO(irAS(),irI(1,20),irI(1,20))),irI(2,6)),irI(2,6))],
+    ['거듭제곱 → × ÷ → + − 순서',()=>irO(irAS(),irO('×',irPw({n:-irRi(2,3),d:1},2),irI(2,5)),irO('÷',irI(4,30),irI(2,6)))],
+    ['−3² 은 −(3×3), (−2)³ 은 (−2)×(−2)×(−2)',()=>irO(irAS(),irNpw({n:irRi(2,4),d:1},2),irO('÷',irPw({n:-irRi(2,3),d:1},irRi(2,3)),irI(2,4)))]
+  ],
+  rat_addsub:[
+    ['분모가 다르면 통분! 빼기는 부호를 바꿔 더하기로',()=>irO(irAS(),irQ(),irQ())],
+    ['왼쪽부터 차례로, 통분해서 계산',()=>irO(irAS(),irO(irAS(),irQ([2,3,4,6]),irQ([2,3,4,6])),irQ([2,3,4,6]))]
+  ],
+  rat_muldiv:[
+    ['곱셈: 분자×분자, 분모×분모 — 부호 먼저 정하기',()=>irO('×',irQ(),irQ())],
+    ['나눗셈은 역수를 곱하기로',()=>irO('÷',irQ(),irQ())],
+    ['정수 × 분수: 정수를 분자에 곱하기',()=>irO('×',irI(2,9),irQ())],
+    ['× ÷ 는 왼쪽부터, ÷ 는 역수의 곱으로',()=>irO(irMD(),irO(irMD(),irQ(),irQ()),irQ())]
+  ],
+  rat_mix:[
+    ['곱셈(×) 먼저, 덧셈·뺄셈은 나중!',()=>irO(irAS(),irQ(),irO('×',irQ(),irQ()))],
+    ['괄호 먼저! 통분한 다음 곱셈',()=>irO('×',irP(0,irO(irAS(),irQ([2,3,4,6]),irQ([2,3,4,6]))),irQ())],
+    ['괄호 먼저! 통분한 다음 곱셈',()=>irO('×',irQ(),irP(0,irO(irAS(),irQ([2,3,4,6]),irQ([2,3,4,6]))))],
+    ['나눗셈(÷) 먼저, 뺄셈은 나중!',()=>irO(irAS(),irO('÷',irQ(),irQ()),irQ())]
+  ],
+  rat_mixhard:[
+    ['괄호는 안쪽부터: ( ) → { }',()=>irO('×',irQ(),irP(1,irO(irAS(),irQ([2,3,4]),irP(0,irO(irAS(),irN(irPickF([2,3,4])),irN(irPickF([2,3,4])))))))],
+    ['÷ 와 × 를 각각 먼저, + − 는 나중',()=>irO(irAS(),irO('÷',irQ(),irQ()),irO('×',irQ(),irQ()))],
+    ['괄호 먼저, 그다음 × ÷ 는 왼쪽부터',()=>irO('×',irO('÷',irP(0,irO(irAS(),irQ([2,3,4]),irQ([2,3,4]))),irQ()),irQ())],
+    ['거듭제곱 → × ÷ → + − 순서',()=>irO(irAS(),irO('×',irPw(irFneg(irPickF([2,3])),2),irQ()),irO('÷',irQ(),irQ()))],
+    ['−2² 은 −(2×2), ('+irFh(-1,2)+')³ 은 세 번 곱하기',()=>irO(irAS(),irO('×',irNpw({n:2,d:1},2),irQ()),irO('÷',irPw({n:-1,d:2},irRi(2,3)),irQ()))]
+  ]
+};
+function irGenOp(mode,kind){ let q; do{ q=irGenOp1(mode,kind); }while(!q); return q; }
+function irGenOp1(mode,kind){
+  const ts=IR_OPT[mode+'_'+kind];
+  // 어려운 혼합연산: 거듭제곱 틀(마지막 둘)이 10문제 중 4문제 정도
+  const ti=kind==='mixhard'?(Math.random()<.4?irRi(3,4):irRi(0,2)):irRi(0,ts.length-1);
+  const [guide,mk]=ts[ti];
+  const tree=mk();
+  const ansF=irOpVal(tree);
+  if(!ansF||ansF.n===0||!irOpHasNeg(tree)||irOpDepth(tree)>3||irOpParZero(tree)) return null;
+  if(mode==='int'){ if(!irOpAllInt(tree)||Math.abs(ansF.n)>300||irOpBig(tree,{n:300,d:1})) return null; }
+  else{ if(ansF.d===1&&Math.random()<.7) return null; if(irOpBig(tree,{n:60,d:72})||Math.abs(ansF.n)>60||ansF.d>72) return null; }
+  const steps=[guide]; irOpSteps(tree,mode,steps);
+  if(steps.length>2) steps.splice(1,steps.length-1,...steps.slice(1).map((s,i)=>`${'①②③④⑤⑥⑦⑧'[i]} ${s}`));
+  steps.push(`✅ 정답: ${irOpShowR(ansF,mode)}`);
+  // 보기: 정답·부호 바꾼 정답 + 흔한 실수 하나·그 부호 바꾼 것(부호만 보고 찍을 수 없게)
+  const ca=irFs(ansF), bad=new Set([ca,irFs(irFneg(ansF))]);
+  const ok=x=>x&&x.d>0&&x.n!==0&&isFinite(x.n)&&(mode!=='int'||x.d===1)&&!bad.has(irFs(x));
+  const muts=[irOpLeft(tree),irOpVal(tree,'sub'),irOpVal(tree,'div'),irOpVal(tree,'pw')].filter(ok).sort(()=>Math.random()-.5);
+  const fall=mode==='int'?[1,2,-1,-2,3,10,-10].map(k=>irF(ansF.n+k,1)):[irF(ansF.n+1,ansF.d),irF(ansF.n-1,ansF.d),irF(ansF.d,ansF.n),irF(ansF.n,ansF.d+1)];
+  const w=[...muts,...fall.filter(ok)][0];
+  if(!w) return null;
+  const choices=[ca,irFs(irFneg(ansF)),irFs(w),irFs(irFneg(w))].sort(()=>Math.random()-.5);
+  return{type:mode,question:irOpExpr(tree,mode)+' = ?',answer:ca,choices,steps};
+}
+
 // ── 메뉴 ──────────────────────────────────────────────
 function irPickMode(m){
   irS.mode=m;
@@ -16089,13 +16336,13 @@ function irPickMode(m){
 }
 function irPickDiff(d){
   irS.diff=d;
-  ['easy','medium','hard'].forEach(k=>document.getElementById('ir-btn-'+k).classList.toggle('active',k===d));
+  ['easy','medium','hard',...IR_OPK].forEach(k=>document.getElementById('ir-btn-'+k).classList.toggle('active',k===d));
   irUpdateConceptPreview(); irUpdateStartBtn();
 }
 function irUpdateStartBtn(){
   const b=document.getElementById('ir-start-btn');
   b.disabled=!(irS.mode&&irS.diff);
-  b.textContent=irS.mode&&irS.diff?'🚀 게임 시작!':!irS.mode&&!irS.diff?'학습 유형과 난이도를 골라 주세요':!irS.mode?'학습 유형을 골라 주세요':'난이도를 골라 주세요';
+  b.textContent=irS.mode&&irS.diff?'🚀 게임 시작!':!irS.mode&&!irS.diff?'학습 유형과 난이도(또는 연산)를 골라 주세요':!irS.mode?'학습 유형을 골라 주세요':'난이도나 연산을 골라 주세요';
 }
 function irUpdateConceptPreview(){
   const cp=document.getElementById('ir-concept-preview');
@@ -16110,7 +16357,7 @@ function irUpdateConceptPreview(){
 
 // ── 게임 시작 ──────────────────────────────────────────
 function irStartGame(){
-  irS.qs=Array.from({length:10},()=>irS.mode==='int'?irGenInt(irS.diff):irGenRat(irS.diff));
+  irS.qs=Array.from({length:10},()=>IR_OPK.includes(irS.diff)?irGenOp(irS.mode,irS.diff):irS.mode==='int'?irGenInt(irS.diff):irGenRat(irS.diff));
   clearTimeout(irS.nextTO);irS.cur=0;irS.score=0;irS.correct=0;irS.wrong=0;irS.streak=0;irS.mistakes=[];irPadReset();
   showScreen('ir-game');
   document.getElementById('ir-tip-card').innerHTML=irTIPS[irS.mode+'_'+irS.diff]||'';
