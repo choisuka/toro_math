@@ -1072,7 +1072,7 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
       <div class="ir-concept-preview" id="ir-concept-preview">
         <div class="ir-concept-box" id="ir-concept-box"></div>
       </div>
-      <button class="ir-start-btn" id="ir-start-btn" onclick="irStartGame()" disabled>🚀 게임 시작!</button>
+      <button class="ir-start-btn" id="ir-start-btn" onclick="irStartGame()" disabled>학습 유형과 난이도를 골라 주세요</button>
     </div>
   </div>
 </div>
@@ -1398,7 +1398,7 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
     <div class="ir-title" style="padding-top:.5rem"><h1 id="ir-res-emoji" style="font-size:3rem"></h1></div>
     <div class="ir-result-score">
       <div class="ir-num" id="ir-res-score">0</div>
-      <div class="ir-lbl">점 / 100점</div>
+      <div class="ir-lbl">점 / 200점</div>
     </div>
     <div class="ir-result-msg" id="ir-res-msg"></div>
     <div class="ir-result-stats">
@@ -16100,7 +16100,9 @@ function irPickDiff(d){
   irUpdateConceptPreview(); irUpdateStartBtn();
 }
 function irUpdateStartBtn(){
-  document.getElementById('ir-start-btn').disabled=!(irS.mode&&irS.diff);
+  const b=document.getElementById('ir-start-btn');
+  b.disabled=!(irS.mode&&irS.diff);
+  b.textContent=irS.mode&&irS.diff?'🚀 게임 시작!':!irS.mode&&!irS.diff?'학습 유형과 난이도를 골라 주세요':!irS.mode?'학습 유형을 골라 주세요':'난이도를 골라 주세요';
 }
 function irUpdateConceptPreview(){
   const cp=document.getElementById('ir-concept-preview');
