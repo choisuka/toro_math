@@ -15725,6 +15725,7 @@ const irWrapNum = v   => v<0?`(${v})`:String(v);
 // 화면용: 하이픈(-)으로 쓴 음수 부호와 빼기를 −로 통일한다(class 이름의 하이픈은 숫자 앞이 아니라서 바뀌지 않음)
 const irMinus = s => String(s).replace(/(^|[^\w-])-(?=\d)/g,'$1−').replace(/ - /g,' − ');
 function irFh(n,d){
+  if(typeof n==='number'&&n<0) return '−'+irFh(-n,d);
   if(d===1) return `<strong>${n}</strong>`;
   return `<span class="ir-frac"><span class="ir-ft">${n}</span><span class="ir-fb">${d}</span></span>`;
 }
@@ -15946,144 +15947,136 @@ function irGenIntRaw(diff){
 
 // ── 유리수 문제 생성 ───────────────────────────────────
 const irDENS=[2,3,4,5,6,8];
+// ── 유리수 문제: 문제마다 음수가 적어도 하나, 문제 속 분수는 모두 기약분수, 오답 보기는 흔한 실수 ──
+const irF=(n,d)=>irSimp(n,d);
+const irFadd=(a,b)=>irF(a.n*b.d+b.n*a.d,a.d*b.d), irFsub=(a,b)=>irF(a.n*b.d-b.n*a.d,a.d*b.d);
+const irFmul=(a,b)=>irF(a.n*b.n,a.d*b.d), irFdiv=(a,b)=>irF(a.n*b.d,a.d*b.n);
+const irFneg=a=>({n:-a.n,d:a.d});
+function irPickF(dens){ const d=dens[irRi(0,dens.length-1)]; let n; do{n=irRi(1,d-1);}while(irGcd(n,d)!==1); return {n,d}; }
+function irNegSome(fs){ fs=fs.map(f=>Math.random()<.5?irFneg(f):f); if(!fs.some(f=>f.n<0)){const i=irRi(0,fs.length-1);fs[i]=irFneg(fs[i]);} return fs; }
+const irFF=f=>irFh(f.n,f.d);                       // 결과로 쓸 때
+const irFO=f=>f.n<0?`(${irFh(f.n,f.d)})`:irFh(f.n,f.d); // 식 안의 수(음수는 괄호)
+// 덧셈·뺄셈 한 줄 풀이: 분모가 다르면 통분(LCM)한 분자를 보여 준다
+function irStepAS(a,b,op,res){
+  if(a.d===b.d) return `${irFO(a)} ${op} ${irFO(b)} = <strong>${irFF(res)}</strong>`;
+  const L=irLcm(a.d,b.d),x=a.n*L/a.d,y=b.n*L/b.d,z=op==='+'?x+y:x-y;
+  const zF=irSimp(z,L);
+  return `통분(LCM=${L}): ${irFO({n:x,d:L})} ${op} ${irFO({n:y,d:L})} = ${irFh(z,L)}${zF.d!==L?` = <strong>${irFF(res)}</strong>`:''}`;
+}
 function irGenRat(diff){
-  let question,ansF,steps=[],lcmD=null; // lcmD: 통분할 두 분모 → 계산기 버튼(공통분모 확인용, 화면에는 안 보임)
-
+  let q; do{ q=irGenRat1(diff); }while(!q);
+  return q;
+}
+function irGenRat1(diff){
+  let question,ansF,steps=[],lcmD=null,mist=[];
   if(diff==='easy'){
-    let d,n1,n2,op,rn;
-    do{ d=irDENS[irRi(0,3)];n1=irRi(1,d-1);n2=irRi(1,d-1);op=Math.random()<.5?'+':'-';rn=op==='+'?n1+n2:n1-n2; }while(rn%d===0);
-    ansF=irSimp(rn,d);
-    question=`${irFh(n1,d)} ${op} ${irFh(n2,d)} = ?`;
+    const dens=[3,4,5];
+    const a0=irPickF(dens); let b0; do{ b0=irRi(1,a0.d-1); }while(irGcd(b0,a0.d)!==1);
+    const [a,b]=irNegSome([a0,{n:b0,d:a0.d}]);
+    const d=a.d, op=Math.random()<.5?'+':'−', rn=op==='+'?a.n+b.n:a.n-b.n;
+    if(rn%d===0) return null;
+    ansF=irF(rn,d);
+    question=`${irFO(a)} ${op} ${irFO(b)} = ?`;
     steps=[
       `분모가 같아요(${d}) → 분자끼리만 계산, 분모는 그대로!`,
-      `분자 계산: ${n1} ${op} ${n2} = <strong>${rn}</strong>`,
+      `분자 계산: ${irWrapNum(a.n)} ${op} ${irWrapNum(b.n)} = <strong>${rn}</strong>`,
       `결과: ${irFh(rn,d)}`
     ];
-    if(ansF.d!==d) steps.push(`약분 (÷${irGcd(Math.abs(rn),d)}): ${irFh(rn,d)} = <strong>${irFh(ansF.n,ansF.d)}</strong>`);
-    else steps.push(`이미 기약분수: <strong>${irFh(ansF.n,ansF.d)}</strong>`);
-
+    if(ansF.d!==d) steps.push(`약분 (÷${irGcd(Math.abs(rn),d)}): ${irFh(rn,d)} = <strong>${irFF(ansF)}</strong>`);
+    else steps.push(`이미 기약분수: <strong>${irFF(ansF)}</strong>`);
+    mist=[irF(op==='+'?a.n-b.n:a.n+b.n,d), irF(rn,2*d), irFneg(ansF)];
   }else if(diff==='medium'){
     if(Math.random()<.5){
-      let d1=irDENS[irRi(0,4)],d2=irDENS[irRi(0,4)]; while(d2===d1)d2=irDENS[irRi(0,4)];
-      const n1=irRi(1,d1-1),n2=irRi(1,d2-1),op=Math.random()<.5?'+':'-';
-      const L=irLcm(d1,d2),m1=L/d1,m2=L/d2; lcmD=[d1,d2];
-      const rn=op==='+'?n1*m1+n2*m2:n1*m1-n2*m2;
-      ansF=irSimp(rn,L);
-      question=`${irFh(n1,d1)} ${op} ${irFh(n2,d2)} = ?`;
+      const dens=[2,3,4,5,6];
+      let [a,b]=irNegSome([irPickF(dens),irPickF(dens)]);
+      if(a.d===b.d) return null;
+      const op=Math.random()<.5?'+':'−', L=irLcm(a.d,b.d), m1=L/a.d, m2=L/b.d; lcmD=[a.d,b.d];
+      const rn=op==='+'?a.n*m1+b.n*m2:a.n*m1-b.n*m2;
+      if(rn===0) return null;
+      ansF=irF(rn,L);
+      question=`${irFO(a)} ${op} ${irFO(b)} = ?`;
       steps=[
-        `분모가 달라요(${d1}과 ${d2}) → 통분 필요!`,
+        `분모가 달라요(${a.d}과 ${b.d}) → 통분 필요!`,
         `최소공배수(LCM) = <strong>${L}</strong>`,
-        `${irFh(n1,d1)} = ${irFh(n1*m1,L)} (분자·분모에 ${m1} 곱함)`,
-        `${irFh(n2,d2)} = ${irFh(n2*m2,L)} (분자·분모에 ${m2} 곱함)`,
-        `${irFh(n1*m1,L)} ${op} ${irFh(n2*m2,L)} = ${irFh(rn,L)}`
+        `${irFO(a)} = ${irFO({n:a.n*m1,d:L})} (분자·분모에 ${m1} 곱함)`,
+        `${irFO(b)} = ${irFO({n:b.n*m2,d:L})} (분자·분모에 ${m2} 곱함)`,
+        `분자 계산: ${irWrapNum(a.n*m1)} ${op} ${irWrapNum(b.n*m2)} = ${rn} → ${irFh(rn,L)}`
       ];
-      if(ansF.d!==L) steps.push(`약분 (÷${irGcd(Math.abs(rn),L)}): <strong>${irFh(ansF.n,ansF.d)}</strong>`);
-      else steps.push(`기약분수: <strong>${irFh(ansF.n,ansF.d)}</strong>`);
+      if(ansF.d!==L) steps.push(`약분 (÷${irGcd(Math.abs(rn),L)}): <strong>${irFF(ansF)}</strong>`);
+      else steps.push(`기약분수: <strong>${irFF(ansF)}</strong>`);
+      const nn=op==='+'?a.n+b.n:a.n-b.n;
+      mist=[irF(nn,a.d+b.d), irF(nn,L), irFneg(ansF), irF(op==='+'?a.n*m1-b.n*m2:a.n*m1+b.n*m2,L)];
     }else{
-      const d1=irDENS[irRi(0,4)],d2=irDENS[irRi(0,4)],n1=irRi(1,d1-1),n2=irRi(1,d2-1);
-      ansF=irSimp(n1*n2,d1*d2);
-      question=`${irFh(n1,d1)} × ${irFh(n2,d2)} = ?`;
+      const dens=[2,3,4,5,6];
+      const [a,b]=irNegSome([irPickF(dens),irPickF(dens)]);
+      ansF=irFmul(a,b);
+      const neg=(a.n<0)!==(b.n<0);
+      question=`${irFO(a)} × ${irFO(b)} = ?`;
       steps=[
-        '분수 곱셈: 분자×분자, 분모×분모',
-        `분자: ${n1} × ${n2} = <strong>${n1*n2}</strong>`,
-        `분모: ${d1} × ${d2} = <strong>${d1*d2}</strong>`,
-        `결과: ${irFh(n1*n2,d1*d2)}`
+        `부호 먼저: ${neg?'음수가 1개 → 결과는 음수(−)':'음수가 2개 → 결과는 양수(+)'}`,
+        `분자: ${Math.abs(a.n)} × ${Math.abs(b.n)} = <strong>${Math.abs(a.n*b.n)}</strong>`,
+        `분모: ${a.d} × ${b.d} = <strong>${a.d*b.d}</strong>`,
+        `결과: ${irFh((neg?-1:1)*Math.abs(a.n*b.n),a.d*b.d)}`
       ];
-      if(ansF.d!==d1*d2) steps.push(`약분 (÷${irGcd(n1*n2,d1*d2)}): <strong>${irFh(ansF.n,ansF.d)}</strong>`);
-      else steps.push(`기약분수: <strong>${irFh(ansF.n,ansF.d)}</strong>`);
+      if(ansF.d!==a.d*b.d) steps.push(`약분 (÷${irGcd(a.n*b.n,a.d*b.d)}): <strong>${irFF(ansF)}</strong>`);
+      else steps.push(`기약분수: <strong>${irFF(ansF)}</strong>`);
+      mist=[irFneg(ansF), irFdiv(a,b), irF(a.n*b.n,a.d+b.d)];
     }
   }else{
-    const rt=Math.floor(Math.random()*5);
+    const dens=[2,3,4,5], rt=Math.floor(Math.random()*5);
     if(rt===0){
-      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1-1);
-      const d2=irDENS[irRi(0,3)],n2=irRi(1,d2-1);
-      const d3=irDENS[irRi(0,3)],n3=irRi(1,d3-1);
-      const L=irLcm(d1,d2); lcmD=[d1,d2];
-      const sN=n1*(L/d1)+n2*(L/d2);
-      const sF=irSimp(sN,L);
-      const rN=sF.n*n3, rD=sF.d*d3;
-      ansF=irSimp(rN,rD);
-      question=`(${irFh(n1,d1)} + ${irFh(n2,d2)}) × ${irFh(n3,d3)} = ?`;
-      steps=[
-        '괄호 먼저! 안쪽 통분 후 곱셈',
-        `① 통분(LCM=${L}): ${irFh(n1*(L/d1),L)} + ${irFh(n2*(L/d2),L)} = ${irFh(sN,L)} = <strong>${irFh(sF.n,sF.d)}</strong>`,
-        `② 곱셈: ${irFh(sF.n,sF.d)} × ${irFh(n3,d3)} = ${irFh(rN,rD)}`,
-        `③ 약분: <strong>${irFh(ansF.n,ansF.d)}</strong>`
-      ];
+      const [p,q,r]=irNegSome([irPickF(dens),irPickF(dens),irPickF(dens)]);
+      const s=irFadd(p,q); if(s.n===0) return null;
+      ansF=irFmul(s,r); if(p.d!==q.d) lcmD=[p.d,q.d];
+      question=`(${irFF(p)} + ${irFO(q)}) × ${irFO(r)} = ?`;
+      steps=['괄호 먼저! 안쪽 통분 후 곱셈',
+        `① 괄호: ${irStepAS(p,q,'+',s)}`,
+        `② 곱셈: ${irFO(s)} × ${irFO(r)} = <strong>${irFF(ansF)}</strong>`];
+      mist=[irFadd(p,irFmul(q,r)), irFneg(ansF)];
     }else if(rt===1){
-      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1-1);
-      const d2=irDENS[irRi(0,3)],n2=irRi(1,d2-1);
-      const d3=irDENS[irRi(0,3)],n3=irRi(1,d3-1);
-      const m1N=n1*n2, m1D=d1*d2;
-      const m1F=irSimp(m1N,m1D);
-      const rN=m1F.n*d3, rD=m1F.d*n3;
-      ansF=irSimp(rN,rD);
-      question=`${irFh(n1,d1)} × ${irFh(n2,d2)} ÷ ${irFh(n3,d3)} = ?`;
-      steps=[
-        '× ÷ 왼쪽부터 차례로 계산!',
-        `① ${irFh(n1,d1)} × ${irFh(n2,d2)} = ${irFh(m1N,m1D)} = <strong>${irFh(m1F.n,m1F.d)}</strong>`,
-        `② ${irFh(m1F.n,m1F.d)} ÷ ${irFh(n3,d3)} = ${irFh(m1F.n,m1F.d)} × ${irFh(d3,n3)} = ${irFh(rN,rD)}`,
-        `③ 약분: <strong>${irFh(ansF.n,ansF.d)}</strong>`
-      ];
+      const [p,q,r]=irNegSome([irPickF(dens),irPickF(dens),irPickF(dens)]);
+      const m=irFmul(p,q); ansF=irFdiv(m,r);
+      question=`${irFO(p)} × ${irFO(q)} ÷ ${irFO(r)} = ?`;
+      steps=['× ÷ 왼쪽부터 차례로 계산!',
+        `① ${irFO(p)} × ${irFO(q)} = <strong>${irFF(m)}</strong>`,
+        `② ${irFO(m)} ÷ ${irFO(r)} = ${irFO(m)} × ${irFO({n:r.d*Math.sign(r.n),d:Math.abs(r.n)})} = <strong>${irFF(ansF)}</strong>`];
+      mist=[irFmul(m,r), irFneg(ansF)];
     }else if(rt===2){
-      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1-1);
-      const d2=irDENS[irRi(0,3)],n2=irRi(1,d2-1);
-      const d3=irDENS[irRi(0,3)],n3=irRi(1,d3-1);
-      const mN=n2*n3, mD=d2*d3;
-      const mF=irSimp(mN,mD);
-      const L=irLcm(d1,mF.d); lcmD=[d1,mF.d];
-      const rN=n1*(L/d1)+mF.n*(L/mF.d);
-      ansF=irSimp(rN,L);
-      question=`${irFh(n1,d1)} + ${irFh(n2,d2)} × ${irFh(n3,d3)} = ?`;
-      steps=[
-        '곱셈(×) 먼저!',
-        `① ${irFh(n2,d2)} × ${irFh(n3,d3)} = ${irFh(mN,mD)} = <strong>${irFh(mF.n,mF.d)}</strong>`,
-        `② 통분(LCM=${L}): ${irFh(n1*(L/d1),L)} + ${irFh(mF.n*(L/mF.d),L)} = ${irFh(rN,L)}`,
-        `③ 약분: <strong>${irFh(ansF.n,ansF.d)}</strong>`
-      ];
+      const [p,q,r]=irNegSome([irPickF(dens),irPickF(dens),irPickF(dens)]);
+      const m=irFmul(q,r); ansF=irFadd(p,m); if(p.d!==m.d) lcmD=[p.d,m.d];
+      question=`${irFO(p)} + ${irFO(q)} × ${irFO(r)} = ?`;
+      steps=['곱셈(×) 먼저!',
+        `① ${irFO(q)} × ${irFO(r)} = <strong>${irFF(m)}</strong>`,
+        `② ${irStepAS(p,m,'+',ansF)}`];
+      mist=[irFmul(irFadd(p,q),r), irFneg(ansF)];
     }else if(rt===3){
-      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1-1);
-      let d2,n2,d3,n3,L2,sN;
-      do{ d2=irDENS[irRi(1,4)];n2=irRi(1,d2-1);d3=irDENS[irRi(1,4)];n3=irRi(1,d3-1);
-          L2=irLcm(d2,d3);sN=n2*(L2/d2)-n3*(L2/d3); }while(sN<=0);
-      const sF=irSimp(sN,L2); lcmD=[d2,d3];
-      const rN=n1*sF.n, rD=d1*sF.d;
-      ansF=irSimp(rN,rD);
-      question=`${irFh(n1,d1)} × (${irFh(n2,d2)} − ${irFh(n3,d3)}) = ?`;
-      steps=[
-        '괄호 먼저! 뺄셈 통분 후 곱셈',
-        `① 통분(LCM=${L2}): ${irFh(n2*(L2/d2),L2)} − ${irFh(n3*(L2/d3),L2)} = ${irFh(sN,L2)} = <strong>${irFh(sF.n,sF.d)}</strong>`,
-        `② 곱셈: ${irFh(n1,d1)} × ${irFh(sF.n,sF.d)} = ${irFh(rN,rD)}`,
-        `③ 약분: <strong>${irFh(ansF.n,ansF.d)}</strong>`
-      ];
+      const [p,q,r]=irNegSome([irPickF(dens),irPickF(dens),irPickF(dens)]);
+      const s=irFsub(q,r); if(s.n===0) return null;
+      ansF=irFmul(p,s); if(q.d!==r.d) lcmD=[q.d,r.d];
+      question=`${irFO(p)} × (${irFF(q)} − ${irFO(r)}) = ?`;
+      steps=['괄호 먼저! 뺄셈 통분 후 곱셈',
+        `① 괄호: ${irStepAS(q,r,'−',s)}`,
+        `② 곱셈: ${irFO(p)} × ${irFO(s)} = <strong>${irFF(ansF)}</strong>`];
+      mist=[irFsub(irFmul(p,q),r), irFneg(ansF)];
     }else{
-      const d1=irDENS[irRi(0,3)],n1=irRi(1,d1-1);
-      const d2=irDENS[irRi(0,3)],n2=irRi(1,d2-1);
-      const d3=irDENS[irRi(0,3)],n3=irRi(1,d3-1);
-      const d4=irDENS[irRi(0,3)],n4=irRi(1,d4-1);
-      const p1N=n1*d2, p1D=d1*n2;
-      const p1F=irSimp(p1N,p1D);
-      const p2N=n3*n4, p2D=d3*d4;
-      const p2F=irSimp(p2N,p2D);
-      const L=irLcm(p1F.d,p2F.d); lcmD=[p1F.d,p2F.d];
-      const rN=p1F.n*(L/p1F.d)+p2F.n*(L/p2F.d);
-      ansF=irSimp(rN,L);
-      question=`${irFh(n1,d1)} ÷ ${irFh(n2,d2)} + ${irFh(n3,d3)} × ${irFh(n4,d4)} = ?`;
-      steps=[
-        '÷ 와 × 각각 먼저 계산 후 + !',
-        `① ${irFh(n1,d1)} ÷ ${irFh(n2,d2)} = ${irFh(p1N,p1D)} = <strong>${irFh(p1F.n,p1F.d)}</strong>`,
-        `② ${irFh(n3,d3)} × ${irFh(n4,d4)} = ${irFh(p2N,p2D)} = <strong>${irFh(p2F.n,p2F.d)}</strong>`,
-        `③ 통분(LCM=${L}): ${irFh(p1F.n*(L/p1F.d),L)} + ${irFh(p2F.n*(L/p2F.d),L)} = ${irFh(rN,L)}`,
-        `④ 약분: <strong>${irFh(ansF.n,ansF.d)}</strong>`
-      ];
+      const [p,q,r,s]=irNegSome([irPickF(dens),irPickF(dens),irPickF(dens),irPickF(dens)]);
+      const x=irFdiv(p,q), y=irFmul(r,s); ansF=irFadd(x,y); if(x.d!==y.d) lcmD=[x.d,y.d];
+      question=`${irFO(p)} ÷ ${irFO(q)} + ${irFO(r)} × ${irFO(s)} = ?`;
+      steps=['÷ 와 × 각각 먼저 계산 후 + !',
+        `① ${irFO(p)} ÷ ${irFO(q)} = <strong>${irFF(x)}</strong>`,
+        `② ${irFO(r)} × ${irFO(s)} = <strong>${irFF(y)}</strong>`,
+        `③ ${irStepAS(x,y,'+',ansF)}`];
+      mist=[irFadd(irFmul(p,q),y), irFneg(ansF)];
     }
   }
-
-  steps.push(`✅ 정답: <strong>${irFh(ansF.n,ansF.d)}</strong>`);
-  const ca=irFs(ansF),used=new Set([ca]),wrongs=[];
-  const cands=[irSimp(ansF.n+1,ansF.d),irSimp(ansF.n-1,ansF.d),irSimp(ansF.n,ansF.d+1),irSimp(ansF.d,ansF.n||1),irSimp(ansF.n+2,ansF.d)];
-  for(const w of cands){const s=irFs(w);if(w.d>0&&!used.has(s)&&wrongs.length<3){used.add(s);wrongs.push(w);}}
-  while(wrongs.length<3){const w=irSimp(ansF.n+irRnz(-3,3),ansF.d+irRi(0,2));const s=irFs(w);if(w.d>0&&!used.has(s)){used.add(s);wrongs.push(w);}}
+  if(ansF.n===0) return null;
+  steps.push(`✅ 정답: <strong>${irFF(ansF)}</strong>`);
+  // 보기: 정답·부호 바꾼 정답 + 흔한 실수 하나·그 부호 바꾼 것. 늘 '부호만 다른 두 쌍'이라 부호로 찍을 수 없다
+  const ca=irFs(ansF),bad=new Set([ca,irFs(irFneg(ansF))]);
+  const cands=[...mist,irF(ansF.n+1,ansF.d),irF(ansF.n-1,ansF.d),irF(ansF.n,ansF.d+1),irF(ansF.d,ansF.n),irF(ansF.n+2,ansF.d)];
+  const w=cands.map(x=>x&&x.d>0&&isFinite(x.n)&&x.n!==0?irSimp(x.n,x.d):null).find(x=>x&&!bad.has(irFs(x)));
+  if(!w) return null;
+  const wrongs=[irFneg(ansF),w,irFneg(w)];
   question=irMinus(question); steps=steps.map(irMinus);
   return{type:'rat',calc:!!lcmD,lcmD,question,answer:ca,choices:[ca,...wrongs.map(irFs)].sort(()=>Math.random()-.5),steps};
 }
@@ -16214,6 +16207,7 @@ function irFhFromStr(s){
   s=irMinus(s);
   if(!s.includes('/')) return `<strong>${s}</strong>`;
   const [n,d]=s.split('/');
+  if(n.startsWith('−')) return '−'+`<span class="ir-frac"><span class="ir-ft">${n.slice(1)}</span><span class="ir-fb">${d}</span></span>`;
   return `<span class="ir-frac"><span class="ir-ft">${n}</span><span class="ir-fb">${d}</span></span>`;
 }
 
