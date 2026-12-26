@@ -511,6 +511,19 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 .ir-score-badge{background:linear-gradient(135deg,#f59e0b,#fcd34d);color:#78350f;padding:.3rem .8rem;border-radius:20px;font-weight:800;font-size:.9rem;white-space:nowrap;min-width:80px;text-align:center}
 .ir-streak-badge{background:rgba(251,146,60,.2);border:1px solid rgba(251,146,60,.4);color:#fb923c;padding:.3rem .65rem;border-radius:20px;font-weight:700;font-size:.85rem;white-space:nowrap;display:none}
 .ir-streak-badge.show{display:block}
+.ir-hub2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.25rem}
+.ir-hub-card{cursor:pointer;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:1.5rem .75rem;text-align:center;transition:transform .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.ir-hub-card:hover{transform:translateY(-2px);background:rgba(255,255,255,.1)}
+.ir-hub-ico{font-size:2.3rem}
+.ir-hub-name{font-family:'Jua',sans-serif;font-size:1.1rem;color:#e2e8f0;margin-top:.45rem}
+.ir-hub-desc{font-size:.78rem;color:#94a3b8;margin-top:.3rem;line-height:1.45;word-break:keep-all}
+.ir-study-item{display:flex;align-items:center;gap:.8rem;cursor:pointer;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:1rem;margin-bottom:.65rem}
+.ir-study-item:hover{background:rgba(255,255,255,.1)}
+.ir-study-item .ir-hub-ico{font-size:1.8rem}
+.ir-study-item .ir-hub-name{margin-top:0;font-size:1rem}
+.ir-study-item .ir-hub-desc{margin-top:.15rem}
+.ir-study-sec{margin-bottom:.85rem}
+.ir-study-sec .ir-tip-card{margin-top:.5rem;margin-bottom:0}
 .ir-tip-card{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);border-radius:14px;padding:.75rem 1rem;margin-bottom:.75rem;font-size:.82rem;color:#93c5fd;line-height:1.7}
 .ir-tip-card strong{color:#60a5fa}
 .ir-timer-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.85rem}
@@ -1112,7 +1125,61 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
       <h2 style="flex:1;font-family:'Jua',sans-serif;font-size:.95rem;text-align:center;color:#93c5fd">❄️ 정수와 유리수의 얼음 협곡</h2>
       <div style="width:60px"></div>
     </div>
-    <button class="ir-abs-entry-btn" onclick="irAbsOpen()">📖 먼저, 절댓값이 뭔지 보기</button>
+    <div class="ir-hub2">
+      <div class="ir-hub-card" onclick="showScreen('ir-study')">
+        <div class="ir-hub-ico">📖</div>
+        <div class="ir-hub-name">개념 공부</div>
+        <div class="ir-hub-desc">절댓값 · 정수와 유리수의 계산</div>
+      </div>
+      <div class="ir-hub-card" onclick="showScreen('ir-menu')">
+        <div class="ir-hub-ico">🎮</div>
+        <div class="ir-hub-name">연산 게임</div>
+        <div class="ir-hub-desc">정수 · 유리수 · 절댓값</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ir-study" class="screen">
+  <div style="width:100%;max-width:620px">
+    <div class="nav-bar" style="max-width:620px">
+      <button class="nav-back" onclick="goBack()">← 뒤로</button>
+      <h2 style="flex:1;font-family:'Jua',sans-serif;font-size:.95rem;text-align:center;color:#93c5fd">📖 개념 공부</h2>
+      <div style="width:60px"></div>
+    </div>
+    <div class="ir-study-item" onclick="irAbsOpen()">
+      <div class="ir-hub-ico">📏</div>
+      <div><div class="ir-hub-name">절댓값이 뭘까?</div><div class="ir-hub-desc">0으로부터의 거리 · 수직선</div></div>
+    </div>
+    <div class="ir-study-item" onclick="irStudyOpen('int')">
+      <div class="ir-hub-ico">🔢</div>
+      <div><div class="ir-hub-name">정수의 계산</div><div class="ir-hub-desc">덧셈·뺄셈 · 곱셈·나눗셈 · 계산 순서</div></div>
+    </div>
+    <div class="ir-study-item" onclick="irStudyOpen('rat')">
+      <div class="ir-hub-ico">🔣</div>
+      <div><div class="ir-hub-name">유리수의 계산</div><div class="ir-hub-desc">통분 · 곱셈·나눗셈 · 계산 순서</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="ir-study-view" class="screen">
+  <div style="width:100%;max-width:620px">
+    <div class="nav-bar" style="max-width:620px">
+      <button class="nav-back" onclick="goBack()">← 뒤로</button>
+      <h2 id="ir-study-title" style="flex:1;font-family:'Jua',sans-serif;font-size:.95rem;text-align:center;color:#93c5fd"></h2>
+      <div style="width:60px"></div>
+    </div>
+    <div id="ir-study-body"></div>
+  </div>
+</div>
+
+<div id="ir-menu" class="screen">
+  <div style="width:100%;max-width:620px">
+    <div class="nav-bar" style="max-width:620px">
+      <button class="nav-back" onclick="goBack()">← 뒤로</button>
+      <h2 style="flex:1;font-family:'Jua',sans-serif;font-size:.95rem;text-align:center;color:#93c5fd">🎮 연산 게임</h2>
+      <div style="width:60px"></div>
+    </div>
     <div class="ir-card">
       <div class="ir-sec-label">📚 학습 유형</div>
       <div class="ir-grid2" style="margin-bottom:.85rem">
@@ -1142,9 +1209,6 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
         <button class="ir-sel-btn" id="ir-btn-t60" onclick="irPickTime(60)">60초</button>
         <button class="ir-sel-btn" id="ir-btn-t90" onclick="irPickTime(90)">90초</button>
         <button class="ir-sel-btn" id="ir-btn-t0" onclick="irPickTime(0)">제한 없음</button>
-      </div>
-      <div class="ir-concept-preview" id="ir-concept-preview">
-        <div class="ir-concept-box" id="ir-concept-box"></div>
       </div>
       <button class="ir-start-btn" id="ir-start-btn" onclick="irStartGame()" disabled>학습 유형과 난이도(또는 연산)를 골라 주세요</button>
     </div>
@@ -1434,7 +1498,7 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
       <div class="ir-streak-badge" id="ir-streak-badge">🔥 0</div>
       <button class="ir-quit-btn" onclick="irQuit()">⏹ 그만하기</button>
     </div>
-    <div class="ir-tip-card" id="ir-tip-card"></div>
+    <div class="ir-tip-card" id="ir-tip-card" style="display:none"></div>
     <div class="ir-timer-row">
       <div class="ir-timer-bar"><div class="ir-timer-fill" id="ir-timer-fill" style="width:100%"></div></div>
       <div class="ir-timer-num" id="ir-timer-num">30</div>
@@ -16430,6 +16494,7 @@ function irUpdateStartBtn(){
 }
 function irUpdateConceptPreview(){
   const cp=document.getElementById('ir-concept-preview');
+  if(!cp) return; // 개념 설명은 '개념 공부' 카드로 옮김
   const cb=document.getElementById('ir-concept-box');
   if(!irS.mode||!irS.diff){cp.classList.remove('show');return;}
   const key=irS.mode+'_'+irS.diff;
@@ -16705,7 +16770,18 @@ function irCloseHint(){
   document.getElementById('ir-hint-overlay').classList.remove('show');
 }
 
-function irGoMenu(){ showScreen('intrat-hub'); }
+function irGoMenu(){ showScreen('ir-menu'); }
+// 개념 공부: 게임 화면 아래에 있던 개념 상자·팁 문장을 그대로 모아 보여 준다
+function irStudyOpen(m){
+  const order=['easy','medium','hard','addsub','muldiv','mix','mixhard'];
+  document.getElementById('ir-study-title').textContent=m==='int'?'🔢 정수의 계산':'🔣 유리수의 계산';
+  document.getElementById('ir-study-body').innerHTML=order.map(k=>{
+    const c=irCONCEPTS[m+'_'+k]; if(!c) return '';
+    const tip=irTIPS[m+'_'+k];
+    return `<div class="ir-study-sec"><div class="ir-concept-box"><h4>📐 ${c.title}</h4><div class="rule">${c.rules.map(r=>`• ${irMinus(r)}`).join('<br>')}</div><div class="example">💡 예시: ${irMinus(c.ex)}</div></div>${tip?`<div class="ir-tip-card">${irMinus(tip)}</div>`:''}</div>`;
+  }).join('');
+  showScreen('ir-study-view'); window.scrollTo(0,0);
+}
 // 중간에 그만: 푼 문제가 있으면 그때까지로 결과, 없으면 메뉴로
 function irQuit(){
   clearInterval(irS.timerID); clearTimeout(irS.nextTO); irS.answered=true; // 정답 뒤 1.4초 대기 중이면 다음 문제로 넘어가지 않게
