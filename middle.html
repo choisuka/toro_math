@@ -484,6 +484,9 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 .ir-sec-label{font-size:.72rem;font-weight:700;color:#7c8db0;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
 .ir-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .ir-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem}
+.ir-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.ir-grid4 .ir-sel-btn{padding:.6rem .2rem;font-size:.82rem;white-space:nowrap;letter-spacing:-.02em}
+@media(max-width:400px){.ir-grid4 .ir-sel-btn{font-size:.76rem}}
 .ir-sel-btn{border:2px solid rgba(255,255,255,.15);border-radius:13px;background:rgba(255,255,255,.05);color:#ccc;padding:.75rem .5rem;font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;text-align:center;transition:all .18s;line-height:1.5}
 .ir-sel-btn:hover{border-color:#a78bfa;background:rgba(167,139,250,.15);color:#fff}
 .ir-sel-btn.active{border-color:#a78bfa;background:rgba(167,139,250,.25);color:#fff;box-shadow:0 0 16px rgba(167,139,250,.3)}
@@ -1133,6 +1136,13 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
         <button class="ir-sel-btn" id="ir-btn-mix" onclick="irPickDiff('mix')"><span class="ir-icon">🔀</span>혼합연산</button>
         <button class="ir-sel-btn" id="ir-btn-mixhard" onclick="irPickDiff('mixhard')"><span class="ir-icon">🧗</span>어려운 혼합연산</button>
       </div>
+      <div class="ir-sec-label">⏱️ 한 문제 제한 시간</div>
+      <div class="ir-grid4" style="margin-bottom:.85rem">
+        <button class="ir-sel-btn" id="ir-btn-t30" onclick="irPickTime(30)">30초</button>
+        <button class="ir-sel-btn" id="ir-btn-t60" onclick="irPickTime(60)">60초</button>
+        <button class="ir-sel-btn" id="ir-btn-t90" onclick="irPickTime(90)">90초</button>
+        <button class="ir-sel-btn" id="ir-btn-t0" onclick="irPickTime(0)">제한 없음</button>
+      </div>
       <div class="ir-concept-preview" id="ir-concept-preview">
         <div class="ir-concept-box" id="ir-concept-box"></div>
       </div>
@@ -1456,7 +1466,7 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
     <div class="ir-title" style="padding-top:.5rem"><h1 id="ir-res-emoji" style="font-size:3rem"></h1></div>
     <div class="ir-result-score">
       <div class="ir-num" id="ir-res-score">0</div>
-      <div class="ir-lbl">점 / 200점</div>
+      <div class="ir-lbl" id="ir-res-max">점 / 200점</div>
     </div>
     <div class="ir-result-msg" id="ir-res-msg"></div>
     <div class="ir-result-stats">
@@ -15776,7 +15786,7 @@ function goBack(){
 // 정수와 유리수 게임 (math_game/phaser_game.html 포팅, ir- 접두사로 격리)
 // ══════════════════════════════════════════════════════
 const irS = { mode:null, diff:null, qs:[], cur:0, score:0,
-            correct:0, wrong:0, streak:0, tLeft:30,
+            correct:0, wrong:0, streak:0, tLeft:60, tMax:60,
             timerID:null, answered:false, mistakes:[] };
 
 const irRi  = (lo,hi) => Math.floor(Math.random()*(hi-lo+1))+lo;
@@ -16400,6 +16410,19 @@ function irPickDiff(d){
   ['easy','medium','hard',...IR_OPK].forEach(k=>document.getElementById('ir-btn-'+k).classList.toggle('active',k===d));
   irUpdateConceptPreview(); irUpdateStartBtn();
 }
+// 제한 시간: 이 기기에 기억(기본 60초). 0 = 제한 없음(시간 보너스 없음)
+const IR_TIME_KEY='toro_ir_time_v1';
+function irPickTime(t){
+  irS.tMax=t;
+  try{localStorage.setItem(IR_TIME_KEY,String(t));}catch(e){}
+  [30,60,90,0].forEach(k=>document.getElementById('ir-btn-t'+k).classList.toggle('active',k===t));
+}
+function irInitTime(){
+  let t=60;
+  try{const v=parseInt(localStorage.getItem(IR_TIME_KEY),10);if([30,60,90,0].includes(v))t=v;}catch(e){}
+  irPickTime(t);
+}
+irInitTime();
 function irUpdateStartBtn(){
   const b=document.getElementById('ir-start-btn');
   b.disabled=!(irS.mode&&irS.diff);
@@ -16450,7 +16473,9 @@ function irLoadQ(){
     </button>`).join('');
 
   clearInterval(irS.timerID);
-  irS.tLeft=30; irUpdTimer();
+  document.querySelector('#ir-game .ir-timer-row').style.display=irS.tMax?'':'none';
+  if(!irS.tMax){irS.tLeft=0;return;}
+  irS.tLeft=irS.tMax; irUpdTimer();
   irS.timerID=setInterval(()=>{
     irS.tLeft--; irUpdTimer();
     if(irS.tLeft<=0){clearInterval(irS.timerID);irTimeUp();}
@@ -16524,10 +16549,10 @@ function irFhFromStr(s){
 }
 
 function irUpdTimer(){
-  const pct=irS.tLeft/30*100;
+  const pct=irS.tLeft/irS.tMax*100;
   const f=document.getElementById('ir-timer-fill');
   f.style.width=pct+'%';
-  f.className='ir-timer-fill'+(irS.tLeft<=5?' danger':irS.tLeft<=10?' warn':'');
+  f.className='ir-timer-fill'+(irS.tLeft<=irS.tMax/6?' danger':irS.tLeft<=irS.tMax/3?' warn':'');
   document.getElementById('ir-timer-num').textContent=irS.tLeft;
 }
 
@@ -16542,7 +16567,7 @@ function irCheckAns(idx){
   irDisableAnswers();
   if(ok){
     document.getElementById('ir-ab'+idx).classList.add('correct');
-    const bonus=Math.floor(irS.tLeft/30*10);
+    const bonus=irS.tMax?Math.floor(irS.tLeft/irS.tMax*10):0;
     irS.score+=10+bonus; irS.correct++; irS.streak++;
     const fb=document.getElementById('ir-feedback');
     fb.className='ir-feedback ok';
@@ -16640,6 +16665,7 @@ function irShowResult(){
   else{emoji='💪';msg='괜찮아! 개념을 다시 읽고 도전해봐!';}
   document.getElementById('ir-res-emoji').textContent=emoji;
   document.getElementById('ir-res-score').textContent=irS.score;
+  document.getElementById('ir-res-max').textContent='점 / '+(irS.tMax?200:100)+'점';
   document.getElementById('ir-res-msg').textContent=msg;
   document.getElementById('ir-res-correct').textContent=irS.correct;
   document.getElementById('ir-res-wrong').textContent=irS.wrong;
