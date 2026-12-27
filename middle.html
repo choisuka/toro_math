@@ -541,8 +541,7 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 .irc-m{font-family:'Cambria Math','Times New Roman',serif;font-size:1.06em;white-space:nowrap}
 .irc-t td.irc-why{min-width:5.5em}
 .irc-t td.irc-pw{white-space:normal}
-.irc-t tr.irc-s2 td{font-size:.8rem;color:#444;background:#f3f5fa;border-top:0}
-.irc-t tr.irc-main td{border-bottom:0}
+@media(max-width:480px){.irc-t{font-size:.76rem}.irc-t th,.irc-t td{padding:.4rem .35rem}}
 .irc-key{background:#fff7d6;border-left:5px solid #e0a800;border-radius:6px;padding:.7rem .9rem;font-size:.87rem;color:#3d3200;line-height:1.75;margin:.8rem 0}
 .irc-warn{background:#fdecec;border-left:5px solid #d33;border-radius:6px;padding:.7rem .9rem;font-size:.87rem;color:#3b0d0d;line-height:1.75;margin:.8rem 0}
 .irc-warn p{margin:.25rem 0}
@@ -16854,6 +16853,8 @@ function ircStep2(x,y){
   if((x<0)===(y<0)) return `같은 부호는 덧셈 → ${ax}+${ay}, 부호는 두 수의 부호 ${x<0?'−':'+'}`;
   return `다른 부호는 뺄셈 → ${Math.max(ax,ay)}−${Math.min(ax,ay)}, 부호는 절댓값이 큰 수의 부호 ${(x+y)<0?'−':'+'}`;
 }
+// 표 칸에 넣는 2단계: 계산과 부호를 두 줄로
+function ircStep2T(x,y){ return ircStep2(x,y).replace(/ → (\S+), 부호는/,' <span style="white-space:nowrap">→ $1</span><br>부호는'); }
 // 카드 ①의 한 줄: s1 첫 수 부호, op 괄호 앞 기호, s2 괄호 안 부호
 function ircRow1(s1,op,s2,a,b){
   const x=s1==='+'?a:-a, y=(op==='+'?1:-1)*(s2==='+'?1:-1)*b;
@@ -16882,25 +16883,25 @@ function ircPractice(note){
 function ircCard(i){
   if(i===0){
     const rows=IRC_F1.map((f,j)=>{ const r=ircRow1(f[0],f[1],f[2],3,5);
-      return `<tr class="irc-main"><td class="irc-m">${r.q}</td><td class="irc-m">${j>=6?`<b>${r.e}</b>`:r.e}</td><td class="irc-m">${ircN(r.ans)}</td></tr><tr class="irc-s2"><td colspan="3">2단계: ${ircStep2(r.x,r.y)}</td></tr>`; });
+      return `<tr><td class="irc-m">${r.q}</td><td class="irc-m">${j>=6?`<b>${r.e}</b>`:r.e}</td><td>${ircStep2T(r.x,r.y)}</td><td class="irc-m">${ircN(r.ans)}</td></tr>`; });
     return `<div class="irc-title">① 괄호가 있는 덧셈과 뺄셈</div><div class="irc-sub">(+3)+(−5) 같은 괄호 있는 식 8가지</div>
 <div id="irc-rest">
-<div class="irc-h">💡 왜 그럴까? — "−"는 "반대로"</div>
+<div class="irc-h">💡 왜 그럴까?</div><p class="irc-p"><b>괄호 앞의 "+"는 "그대로", 괄호 앞의 "−"는 "반대로"라는 뜻입니다.</b></p>
 ${ircT(['식','뜻','결과'],[
  '<tr><td class="irc-m">+(+5)</td><td>+5 그대로</td><td class="irc-m">+5</td></tr>',
  '<tr><td class="irc-m">+(−5)</td><td>−5 그대로</td><td class="irc-m">−5</td></tr>',
  '<tr><td class="irc-m">−(+5)</td><td>+5의 <b>반대</b></td><td class="irc-m">−5</td></tr>',
- '<tr><td class="irc-m">−(−5)</td><td>−5의 <b>반대의 반대</b></td><td class="irc-m">+5</td></tr>'])}
-<p class="irc-p">수직선에서 보면, +5의 반대는 0을 사이에 두고 맞은편에 있는 −5입니다. 반대로 한 번 더 가면 다시 +5로 돌아옵니다.</p>
+ '<tr><td class="irc-m">−(−5)</td><td>−5의 <b>반대</b></td><td class="irc-m">+5</td></tr>'])}
+<p class="irc-p">수직선에서 보면, +5의 반대는 0을 사이에 두고 맞은편에 있는 −5이고, −5의 반대는 맞은편에 있는 +5입니다.</p>
 <p class="irc-p">괄호를 풀고 나면 남는 +, −는 <span class="irc-hl">모두 수의 부호</span>입니다. 이제 수직선에서 <b>+는 오른쪽, −는 왼쪽</b>으로 갑니다.</p>
 <ul class="irc-ul"><li><span class="irc-m">3 + 5</span>: 오른쪽 3, 또 오른쪽 5 → 오른쪽 8 → <b>8</b></li><li><span class="irc-m">3 − 5</span>: 오른쪽 3, 왼쪽 5 → 왼쪽으로 2 더 감 → <b>−2</b></li></ul>
 <p class="irc-p">같은 쪽으로 가면 거리를 <b>더하고</b>, 반대쪽으로 가면 거리를 <b>빼고</b> 더 멀리 간 쪽의 부호가 남습니다.</p>
 <div class="irc-h">📏 규칙</div>
 ${ircT(['단계','규칙'],[
- '<tr><td><b>1단계</b><br>괄호 풀기</td><td>괄호 앞의 +, −와 괄호 안 수의 부호가 <b>같으면 +, 다르면 −</b></td></tr>',
+ '<tr><td><b>1단계</b><br>괄호 풀기</td><td>괄호 앞의 부호와 괄호 안의 부호가 <b>같으면 +</b><br>예) <span class="irc-m">+(+3) = 3, &nbsp;−(−3) = 3</span><br>서로 부호가 <b>다르면 −</b><br>예) <span class="irc-m">−(+3) = −3, &nbsp;+(−3) = −3</span></td></tr>',
  '<tr><td><b>2단계</b><br>계산</td><td>같은 부호는 덧셈: 절댓값을 더하고, 부호는 두 수의 부호<br>다른 부호는 뺄셈: 큰 절댓값에서 작은 절댓값을 빼고, 부호는 절댓값이 큰 수의 부호</td></tr>'])}
 <div class="irc-h">✏️ 예시 8개</div>
-${ircT(['식','1단계','답'],rows)}
+${ircT(['식','1단계','2단계','답'],rows)}
 <div class="irc-key">🔍 <b>발견:</b> 1단계 칸을 보세요. 뺄셈 네 줄이 덧셈 네 줄과 <b>똑같은 모양</b>이 됩니다.<br>(+3)−(−5)와 (+3)+(+5)는 둘 다 <b>3+5</b>입니다. 괄호를 풀면 <b>뺄셈도 덧셈과 같은 방법</b>으로 계산할 수 있습니다.<br>→ 그래서 (+3)+(−5)와 (+3)−(+5)는 둘 다 3−5가 되어 <b>답이 같습니다</b>(−2).</div>
 ${ircPractice('위 8가지 모양 중 하나를 골라 다른 수(1~9)로 한 문제를 냅니다. 머릿속으로 풀어 본 뒤 [풀이 보기]로 확인하세요.')}
 <div class="irc-note">📘 교과서에서는 반대 방향으로 씁니다. (+3)−(−5) = (+3)+(+5) = 8 처럼 "빼는 수의 부호를 바꾸어 더한다". 방법은 달라도 답은 같습니다.</div>
@@ -16908,7 +16909,7 @@ ${ircPractice('위 8가지 모양 중 하나를 골라 다른 수(1~9)로 한 �
   }
   if(i===1){
     const ex=[[0],[1],[2],[3],[4],[5]].map(([k])=>{ const r=ircRow2(IRC_F2[k],3,5);
-      return `<tr class="irc-main"><td class="irc-m">${r.q}${r.f.warn?' ⚠️':''}</td><td class="irc-m">${r.readT}</td><td class="irc-m">${ircN(r.ans)}</td></tr><tr class="irc-s2"><td colspan="3">2단계: ${ircStep2(r.x,r.y)}</td></tr>`; });
+      return `<tr><td class="irc-m">${r.q}${r.f.warn?' ⚠️':''}</td><td class="irc-m">${r.readT}</td><td>${ircStep2T(r.x,r.y)}</td><td class="irc-m">${ircN(r.ans)}</td></tr>`; });
     return `<div class="irc-title">② 괄호가 없는 덧셈과 뺄셈</div><div class="irc-sub">교과서 이름: 부호가 생략된 수의 덧셈과 뺄셈</div>
 <div id="irc-rest">
 <div class="irc-h">💡 왜 그럴까?</div>
@@ -16920,16 +16921,16 @@ ${ircT(['식','하는 일'],[
  '<tr><td>괄호가 없으면</td><td>2단계만 합니다 (남은 +, −는 수의 부호)</td></tr>',
  '<tr><td>괄호가 남아 있으면</td><td>그 괄호부터 1단계로 풀고, 그다음 2단계</td></tr>'])}
 <div class="irc-h">✏️ 예시 6개</div>
-${ircT(['식','읽기 / 1단계','답'],ex)}
+${ircT(['식','읽기 / 1단계','2단계','답'],ex)}
 <div class="irc-warn">⚠️ <b>가장 헷갈리는 식: 3 − (−5)</b>
 <p>🧒 <b>민준:</b> "3 − (−5)는 3 빼기 5니까 −2요!"</p>
 <p>👧 <b>서연:</b> "괄호 안의 −를 버렸잖아. 괄호 앞의 −와 괄호 안 수의 부호 −가 <b>같으니까</b> +5야. 3 + 5 = 8."</p>
-<p>🧒 <b>민준:</b> "아, −5의 반대의 반대라서 +5구나."</p>
+<p>🧒 <b>민준:</b> "아, −5의 반대라서 +5구나."</p>
 <p style="font-size:.8rem;opacity:.85">괄호가 남아 있으면 <b>그 괄호부터</b> 풉니다.</p></div>
 ${ircPractice('괄호 없는 식과 괄호가 하나 남은 식을 섞어 냅니다. 3 − (−5) 모양이 더 자주 나옵니다.')}
 </div>`;
   }
-  return `<div class="irc-title">🔑 원리 — 왜 (−)×(−) = + 일까?</div><div class="irc-sub">분배법칙을 지키면 답이 하나로 정해진다</div>
+  return `<div class="irc-title">🔑 원리: 왜 (−)×(−) = + 일까?</div><div class="irc-sub">분배법칙을 지키면 답이 하나로 정해진다</div>
 <div id="irc-rest">
 <div class="irc-h">💡 수학자들도 오래 고민한 문제</div>
 <p class="irc-p">음수는 오랫동안 "진짜 수"로 인정받지 못했습니다. 데카르트(1637)도 방정식의 음수 해를 "거짓 근"이라고 불렀습니다. (−)×(−)=+는 눈으로 직접 보여 주기 어려운 규칙입니다. 그래서 수학자들은 다른 방법으로 이 규칙을 정했습니다.</p>
@@ -16963,11 +16964,11 @@ function ircNewQ(){
   let q;
   if(ircIdx===0){
     const f=IRC_F1[ircRand(0,7)], [a,b]=ircPair(1,9), r=ircRow1(f[0],f[1],f[2],a,b);
-    q={q:`${r.q} = ?`, sol:[`1단계 괄호 풀기: 괄호 앞의 ${r.op}와 괄호 안 수의 부호 ${r.s2}가 ${r.same?'같으므로 +':'다르므로 −'}. 괄호를 풀면 <span class="irc-m">${r.e}</span>`,
+    q={q:`${r.q} = ?`, sol:[`1단계 괄호 풀기: 괄호 앞의 부호 ${r.op}와 괄호 안의 부호 ${r.s2}가 ${r.same?'같으므로 +':'다르므로 −'}. 괄호를 풀면 <span class="irc-m">${r.e}</span>`,
       `2단계: ${ircStep2(r.x,r.y)}`, `답: <b class="irc-m">${ircN(r.ans)}</b>`]};
   } else if(ircIdx===1){
     const k=[0,1,2,3,3,4,5][ircRand(0,6)], [a,b]=ircPair(1,9), r=ircRow2(IRC_F2[k],a,b);
-    q={q:`${r.q} = ?`, sol:[r.f.p?`1단계 괄호 풀기: <span class="irc-m">${r.read}</span> (괄호 앞의 기호와 괄호 안 수의 부호가 ${r.f.k.includes('−(−')?'같으므로 +':'다르므로 −'})`:`괄호 없음 → 남은 +, −는 수의 부호. <span class="irc-m">${r.read}</span>`,
+    q={q:`${r.q} = ?`, sol:[r.f.p?`1단계 괄호 풀기: <span class="irc-m">${r.read}</span> (괄호 앞의 부호와 괄호 안의 부호가 ${r.f.k.includes('−(−')?'같으므로 +':'다르므로 −'})`:`괄호 없음 → 남은 +, −는 수의 부호. <span class="irc-m">${r.read}</span>`,
       `2단계: ${ircStep2(r.x,r.y)}`, `답: <b class="irc-m">${ircN(r.ans)}</b>`]};
   } else {
     const a=ircRand(2,9), b=ircRand(2,9);
