@@ -682,6 +682,12 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 .ir-abs-table th,.ir-abs-table td{border:1px solid rgba(255,255,255,.15);padding:.55rem .5rem;text-align:center;color:#e2e8f0}
 .ir-abs-table th{background:rgba(94,234,212,.1);color:#5eead4;font-weight:700}
 .ir-abs-table td.ir-abs-hi{color:#fbbf24;font-weight:700}
+.ir-abs-2tbl{display:flex;gap:.8rem;flex-wrap:wrap}
+.ir-abs-2tbl>div{flex:1;min-width:250px}
+.ir-abs-2tbl .ir-abs-table{margin-top:.3rem;font-size:.8rem}
+.ir-abs-2tbl .ir-abs-table th,.ir-abs-2tbl .ir-abs-table td{padding:.5rem .3rem;white-space:nowrap}
+.ir-abs-cap{font-size:.8rem;color:#94a3b8;margin-top:.7rem;font-weight:700}
+.ir-abs-table small{font-size:.72em;color:#94a3b8}
 .ir-abs-qrow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.7rem 0;font-size:.9rem;color:#e2e8f0}
 .ir-abs-input{width:64px;padding:.45rem .5rem;border-radius:9px;border:2px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff;font-family:inherit;font-size:.9rem;text-align:center}
 .ir-abs-input.ir-abs-input-ok{border-color:#34d399}
@@ -1389,12 +1395,24 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
       <div class="ir-abs-step" data-n="12">
         <div class="ir-abs-title">가장 중요한 함정 정리</div>
         <div class="ir-abs-body">− 기호를 보고 판단하지 마. <b>a에 실제로 어떤 수가 들어있는지</b>를 봐야 해.</div>
+        <div class="ir-abs-2tbl">
+        <div><div class="ir-abs-cap">숫자로 보기</div>
         <table class="ir-abs-table">
           <tr><th>a의 값</th><th>a</th><th>−a</th><th>|a|</th><th>|−a|</th></tr>
           <tr><td>a &gt; 0 (예: 3)</td><td>3</td><td>−3</td><td class="ir-abs-hi">3</td><td class="ir-abs-hi">3</td></tr>
           <tr><td>a = 0</td><td>0</td><td>0</td><td class="ir-abs-hi">0</td><td class="ir-abs-hi">0</td></tr>
           <tr><td>a &lt; 0 (예: −3)</td><td>−3</td><td>3</td><td class="ir-abs-hi">3</td><td class="ir-abs-hi">3</td></tr>
         </table>
+        </div>
+        <div><div class="ir-abs-cap">문자로 보기</div>
+        <table class="ir-abs-table">
+          <tr><th>a의 값</th><th>a</th><th>−a</th><th>|a|</th><th>|−a|</th></tr>
+          <tr><td>a &gt; 0</td><td>a<br><small>(양수)</small></td><td>−a<br><small>(음수)</small></td><td class="ir-abs-hi">a</td><td class="ir-abs-hi">a</td></tr>
+          <tr><td>a = 0</td><td>0</td><td>0</td><td class="ir-abs-hi">0</td><td class="ir-abs-hi">0</td></tr>
+          <tr><td>a &lt; 0</td><td>a<br><small>(음수)</small></td><td>−a<br><small>(양수)</small></td><td class="ir-abs-hi">−a</td><td class="ir-abs-hi">−a</td></tr>
+        </table>
+        </div>
+        </div>
         <div class="ir-abs-body">겉모습(기호)이 아니라 <b>실제 부호</b>로 판단해야 해.</div>
       </div>
 
@@ -1438,6 +1456,13 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 
         <div id="ir-abs-done" style="display:none;margin-top:1rem">
           <div class="ir-abs-body">🎉 끝! 핵심만 다시: <b>겉모습(− 기호)이 아니라 a의 실제 부호를 봐야 해.</b></div>
+          <div class="ir-abs-cap">📋 내 답이 맞았는지 문자로 정리한 표로 확인해 봐</div>
+          <table class="ir-abs-table">
+            <tr><th>a의 값</th><th>a</th><th>−a</th><th>|a|</th><th>|−a|</th></tr>
+            <tr><td>a &gt; 0</td><td>a<br><small>(양수)</small></td><td>−a<br><small>(음수)</small></td><td class="ir-abs-hi">a</td><td class="ir-abs-hi">a</td></tr>
+            <tr><td>a = 0</td><td>0</td><td>0</td><td class="ir-abs-hi">0</td><td class="ir-abs-hi">0</td></tr>
+            <tr><td>a &lt; 0</td><td>a<br><small>(음수)</small></td><td>−a<br><small>(양수)</small></td><td class="ir-abs-hi">−a</td><td class="ir-abs-hi">−a</td></tr>
+          </table>
           <button class="ir-abs-choice" onclick="irAbsNext()">다음: 범위로 식 간단히 연습 →</button>
         </div>
       </div>
