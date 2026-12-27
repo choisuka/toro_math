@@ -553,6 +553,11 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 .irc-prob{font-size:1.35em;text-align:center;margin:.6em 0;color:#111}
 .irc-sol{display:none;font-size:.95em;color:#222;line-height:1.8;background:#eef3fc;border-radius:8px;padding:.65em .9em;margin-top:.5em}
 .irc-old{margin-top:1.4rem}
+.ir-concept-box .irc-t{background:rgba(0,0,0,.18);color:#e2e8f0;font-size:.8rem;font-family:'Nanum Gothic',sans-serif;margin:.4rem 0 .8rem}
+.ir-concept-box .irc-t th,.ir-concept-box .irc-t td{border-color:rgba(255,255,255,.15)}
+.ir-concept-box .irc-t th{background:rgba(167,139,250,.18);color:#ddd6fe}
+.ir-concept-box .irc-exwrap{font-family:inherit}
+@media(max-width:480px){.ir-concept-box .irc-exwrap{padding:.6rem .35rem;margin:0 -.6rem}.ir-concept-box .irc-exwrap .irc-t{font-size:.74rem}}
 .irc-old summary{cursor:pointer;color:#93c5fd;font-size:.85rem;font-weight:700;margin-bottom:.6rem}
 .ir-tip-card{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);border-radius:14px;padding:.75rem 1rem;margin-bottom:.75rem;font-size:.82rem;color:#93c5fd;line-height:1.7}
 .ir-tip-card strong{color:#60a5fa}
@@ -16833,7 +16838,7 @@ function irStudyOpen(m){
   const old=order.map(k=>{
     const c=irCONCEPTS[m+'_'+k]; if(!c) return '';
     const tip=irTIPS[m+'_'+k];
-    return `<div class="ir-study-sec"><div class="ir-concept-box"><h4>📐 ${c.title}</h4><div class="rule">${c.rules.map(r=>`• ${irMinus(r)}`).join('<br>')}</div><div class="example">💡 예시: ${irMinus(c.ex)}</div></div>${tip?`<div class="ir-tip-card">${irMinus(tip)}</div>`:''}</div>`;
+    return `<div class="ir-study-sec"><div class="ir-concept-box"><h4>📐 ${c.title}</h4><div class="rule">${c.rules.map(r=>`• ${irMinus(r)}`).join('<br>')}</div>${m==='int'&&k==='easy'?ircExTables():`<div class="example">💡 예시: ${irMinus(c.ex)}</div>`}</div>${tip?`<div class="ir-tip-card">${irMinus(tip)}</div>`:''}</div>`;
   }).join('');
   // 정수: 새 개념 카드 세 장을 위에, 기존 게임 유형별 정리는 접어서 아래에 둔다
   document.getElementById('ir-study-body').innerHTML = m==='int'
@@ -16884,10 +16889,17 @@ function ircPractice(note){
 <div style="text-align:center"><button class="irc-btn" id="irc-sol-btn" onclick="ircShowSol()">풀이 보기</button><button class="irc-btn" onclick="ircNewQ()">🔄 유사문제</button></div>
 <div class="irc-sol" id="irc-sol"></div><div class="irc-note">${note}</div>`;
 }
+function ircExRows1(){ return IRC_F1.map((f,j)=>{ const r=ircRow1(f[0],f[1],f[2],3,5);
+  return `<tr><td class="irc-m">${r.q}</td><td class="irc-m">${j>=6?`<b>${r.e}</b>`:r.e}</td><td>${ircStep2T(r.x,r.y)}</td><td class="irc-m">${ircN(r.ans)}</td></tr>`; }); }
+function ircExRows2(){ return IRC_F2.map(f=>{ const r=ircRow2(f,3,5);
+  return `<tr><td class="irc-m">${r.q}${r.f.warn?' ⚠️':''}</td><td class="irc-m">${r.readT}</td><td>${ircStep2T(r.x,r.y)}</td><td class="irc-m">${ircN(r.ans)}</td></tr>`; }); }
+// 이전 내용의 「정수의 덧셈·뺄셈」 예시 한 줄 대신 보여 줄 예시 표 두 개
+function ircExTables(){
+  return `<div class="example irc-exwrap">💡 예시: 괄호가 있는 식 8가지${ircT(['식','1단계','2단계','답'],ircExRows1())}💡 예시: 괄호가 없는 식 6가지${ircT(['식','읽기 / 1단계','2단계','답'],ircExRows2())}</div>`;
+}
 function ircCard(i){
   if(i===0){
-    const rows=IRC_F1.map((f,j)=>{ const r=ircRow1(f[0],f[1],f[2],3,5);
-      return `<tr><td class="irc-m">${r.q}</td><td class="irc-m">${j>=6?`<b>${r.e}</b>`:r.e}</td><td>${ircStep2T(r.x,r.y)}</td><td class="irc-m">${ircN(r.ans)}</td></tr>`; });
+    const rows=ircExRows1();
     return `<div class="irc-title">① 괄호가 있는 덧셈과 뺄셈</div><div class="irc-sub">(+3)+(−5) 같은 괄호 있는 식 8가지</div>
 <div id="irc-rest">
 <div class="irc-h">💡 왜 그럴까?</div><p class="irc-p"><b>괄호 앞의 "+"는 "그대로", 괄호 앞의 "−"는 "반대로"라는 뜻입니다.</b></p>
@@ -16912,8 +16924,7 @@ ${ircPractice('위 8가지 모양 중 하나를 골라 다른 수(1~9)로 한 �
 </div>`;
   }
   if(i===1){
-    const ex=[[0],[1],[2],[3],[4],[5]].map(([k])=>{ const r=ircRow2(IRC_F2[k],3,5);
-      return `<tr><td class="irc-m">${r.q}${r.f.warn?' ⚠️':''}</td><td class="irc-m">${r.readT}</td><td>${ircStep2T(r.x,r.y)}</td><td class="irc-m">${ircN(r.ans)}</td></tr>`; });
+    const ex=ircExRows2();
     return `<div class="irc-title">② 괄호가 없는 덧셈과 뺄셈</div><div class="irc-sub">교과서 이름: 부호가 생략된 수의 덧셈과 뺄셈</div>
 <div id="irc-rest">
 <div class="irc-h">💡 왜 그럴까?</div>
