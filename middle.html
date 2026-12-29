@@ -528,6 +528,7 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 .irc-tabs{display:flex;gap:.4rem;margin-bottom:.8rem}
 .irc-tab{flex:1;padding:.6rem .25rem;border-radius:12px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#cbd5e1;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap}
 .irc-tab.on{border-color:#60a5fa;background:rgba(96,165,250,.2);color:#fff}
+@media(max-width:480px){.irc-tabs{flex-wrap:wrap}.irc-tab{flex:1 1 40%}}
 .irc-card{background:#fafaf7;color:#222;border-radius:16px;padding:1.4em 1.2em 1.6em;font-size:1rem;line-height:1.75;font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif}
 .irc-card .irc-btn{font-family:inherit}
 @media(min-width:768px){.irc-card{font-size:.85rem;padding:28px 34px 34px}}
@@ -16849,7 +16850,7 @@ function irStudyOpen(m){
 }
 
 // ── 개념 공부 · 정수의 계산 카드 (2026-12-27 원장님 승인 초안) ──
-const IRC_TABS=['① 괄호가 있는 식','② 괄호가 없는 식','🔑 원리'];
+const IRC_TABS=['① 괄호가 있는 식','② 괄호가 없는 식','③ 곱셈과 나눗셈','🔑 원리'];
 function ircN(n){ return n<0?'−'+(-n):String(n); }
 function ircRand(lo,hi){ return lo+Math.floor(Math.random()*(hi-lo+1)); }
 function ircPair(lo,hi){ const a=ircRand(lo,hi); let b; do{ b=ircRand(lo,hi); }while(b===a); return [a,b]; }
@@ -16940,6 +16941,70 @@ ${ircT(['식','읽기 / 1단계','2단계','답'],ex)}
 ${ircPractice('괄호 없는 식과 괄호가 하나 남은 식을 섞어 냅니다. 3 − (−5) 모양이 더 자주 나옵니다.')}
 </div>`;
   }
+  if(i===2) return `<div class="irc-title">③ 곱셈과 나눗셈의 부호</div><div class="irc-sub">(+3)×(−5), (−15)÷(−3) 같은 식: 부호 먼저, 그다음 절댓값</div>
+<div id="irc-rest">
+
+<div class="irc-h">💡 왜 그럴까? (곱셈)</div>
+<p class="irc-p">곱하는 수를 1씩 줄여 보면 규칙이 보입니다.</p>
+<div class="irc-tw"><table class="irc-t">
+<tr><th>곱하는 수</th><th>(+3) × □</th><th>(−3) × □</th></tr>
+<tr><td class="irc-m">2</td><td class="irc-m">6</td><td class="irc-m">−6</td></tr>
+<tr><td class="irc-m">1</td><td class="irc-m">3</td><td class="irc-m">−3</td></tr>
+<tr><td class="irc-m">0</td><td class="irc-m">0</td><td class="irc-m">0</td></tr>
+<tr><td class="irc-m">−1</td><td class="irc-m"><b>−3</b></td><td class="irc-m"><b>+3</b></td></tr>
+<tr><td class="irc-m">−2</td><td class="irc-m"><b>−6</b></td><td class="irc-m"><b>+6</b></td></tr>
+<tr><td></td><td>3씩 작아짐</td><td>3씩 커짐</td></tr>
+</table></div>
+<p class="irc-p">음수를 곱하면 부호가 <b>반대로</b> 바뀝니다. 카드 ①에서 괄호 앞의 "−"를 "반대로"라고 읽은 것과 같습니다. <span class="irc-m">−(−5) = (−1)×(−5) = +5</span></p>
+<p class="irc-p">그래서 음수를 한 번 곱하면 −, 두 번 곱하면 반대의 반대라서 +가 됩니다.</p>
+<p class="irc-p">(−)×(−)가 왜 꼭 +여야 하는지는 <b>🔑 원리</b> 카드에서 분배법칙으로 확인합니다.</p>
+
+<div class="irc-h">💡 왜 그럴까? (나눗셈)</div>
+<p class="irc-p">나눗셈은 곱셈을 거꾸로 한 것입니다.</p>
+<div class="irc-tw"><table class="irc-t">
+<tr><th>나눗셈</th><th>곱셈으로 바꾸면</th><th>□</th></tr>
+<tr><td class="irc-m">(−15) ÷ (−3) = □</td><td class="irc-m">(−3) × □ = −15</td><td class="irc-m">+5</td></tr>
+<tr><td class="irc-m">(−15) ÷ (+3) = □</td><td class="irc-m">(+3) × □ = −15</td><td class="irc-m">−5</td></tr>
+</table></div>
+<p class="irc-p">그래서 나눗셈의 부호도 <b>곱셈과 똑같이</b> 정해집니다.</p>
+
+<div class="irc-h">📏 규칙</div>
+<div class="irc-tw"><table class="irc-t">
+<tr><th>단계</th><th>규칙</th></tr>
+<tr><td style="word-break:keep-all;white-space:nowrap"><b>1단계</b><br>부호 정하기</td><td>두 수의 부호가 <b>같으면 +</b><br>예) <span class="irc-m">(+3)×(+5), &nbsp;(−3)×(−5)</span> → +<br>두 수의 부호가 <b>다르면 −</b><br>예) <span class="irc-m">(+3)×(−5), &nbsp;(−3)×(+5)</span> → −</td></tr>
+<tr><td style="word-break:keep-all;white-space:nowrap"><b>2단계</b><br>계산</td><td>절댓값끼리 곱하거나 나눕니다.</td></tr>
+<tr><td style="word-break:keep-all;white-space:nowrap"><b>세 수 이상</b></td><td>음수가 <b>짝수 개면 +</b>, <b>홀수 개면 −</b></td></tr>
+<tr><td style="word-break:keep-all;white-space:nowrap"><b>0</b></td><td>어떤 수에 0을 곱하면 0<br>0을 0이 아닌 어떤 수로 나눈 값은 0<br>어떤 수를 0으로 나누는 것은 생각하지 않습니다.</td></tr>
+</table></div>
+
+<div class="irc-warn"><b>⚠️ 덧셈과 헷갈리지 마세요</b> (학생들이 가장 많이 틀리는 곳)
+<div class="irc-tw"><table class="irc-t">
+<tr><th>식</th><th>부호 정하는 법</th><th>답</th></tr>
+<tr><td class="irc-m">(−3) + (−5)</td><td>같은 부호 덧셈: <b>두 수의 부호</b></td><td class="irc-m">−8</td></tr>
+<tr><td class="irc-m">(−3) × (−5)</td><td>같은 부호 곱셈: <b>항상 +</b></td><td class="irc-m">+15</td></tr>
+<tr><td class="irc-m">(−3) + (+5)</td><td>다른 부호 덧셈: <b>절댓값이 큰 수의 부호</b></td><td class="irc-m">+2</td></tr>
+<tr><td class="irc-m">(−3) × (+5)</td><td>다른 부호 곱셈: <b>항상 −</b></td><td class="irc-m">−15</td></tr>
+</table></div>
+같은 "같은 부호"라도 덧셈은 두 수의 부호를 따르고, 곱셈·나눗셈은 무조건 +입니다.</div>
+
+<div class="irc-h">✏️ 예시 10개</div>
+<div class="irc-tw"><table class="irc-t">
+<tr><th>식</th><th>1단계 부호</th><th>2단계 계산</th><th>답</th></tr>
+<tr><td class="irc-m">(+3) × (+5)</td><td>같은 부호 → +</td><td class="irc-m irc-pw">3 × 5 = 15</td><td class="irc-m">15</td></tr>
+<tr><td class="irc-m">(+3) × (−5)</td><td>다른 부호 → −</td><td class="irc-m irc-pw">3 × 5 = 15</td><td class="irc-m">−15</td></tr>
+<tr><td class="irc-m">(−3) × (+5)</td><td>다른 부호 → −</td><td class="irc-m irc-pw">3 × 5 = 15</td><td class="irc-m">−15</td></tr>
+<tr><td class="irc-m">(−3) × (−5)</td><td>같은 부호 → +</td><td class="irc-m irc-pw">3 × 5 = 15</td><td class="irc-m">15</td></tr>
+<tr><td class="irc-m">(+15) ÷ (+3)</td><td>같은 부호 → +</td><td class="irc-m irc-pw">15 ÷ 3 = 5</td><td class="irc-m">5</td></tr>
+<tr><td class="irc-m">(+15) ÷ (−3)</td><td>다른 부호 → −</td><td class="irc-m irc-pw">15 ÷ 3 = 5</td><td class="irc-m">−5</td></tr>
+<tr><td class="irc-m">(−15) ÷ (+3)</td><td>다른 부호 → −</td><td class="irc-m irc-pw">15 ÷ 3 = 5</td><td class="irc-m">−5</td></tr>
+<tr><td class="irc-m">(−15) ÷ (−3)</td><td>같은 부호 → +</td><td class="irc-m irc-pw">15 ÷ 3 = 5</td><td class="irc-m">5</td></tr>
+<tr><td class="irc-m irc-pw">(−2) × (+3) × (−4)</td><td>음수 2개(짝수) → +</td><td class="irc-m irc-pw">2 × 3 × 4 = 24</td><td class="irc-m">24</td></tr>
+<tr><td class="irc-m irc-pw">(−2) × (−3) × (−4)</td><td>음수 3개(홀수) → −</td><td class="irc-m irc-pw">2 × 3 × 4 = 24</td><td class="irc-m">−24</td></tr>
+</table></div>
+<div class="irc-key">🔍 <b>발견:</b> 1단계 칸을 보세요. 곱셈 네 줄과 나눗셈 네 줄의 부호가 <b>똑같은 순서</b>입니다. 그리고 2단계 칸에는 <b>부호가 없습니다</b>. 부호는 1단계에서 먼저 정하고, 2단계에서는 절댓값만 계산합니다.</div>
+${ircPractice('곱셈 4가지, 나눗셈 4가지, 세 수의 곱셈 중 하나를 골라 다른 수로 한 문제를 냅니다. 머릿속으로 풀어 본 뒤 [풀이 보기]로 확인하세요.')}
+<div class="irc-note">📘 교과서에서는 이 내용을 「유리수의 곱셈과 나눗셈」에서 배웁니다. 분수와 소수도 부호를 정하는 방법은 똑같습니다.</div>
+</div>`;
   return `<div class="irc-title">🔑 원리: 왜 (−)×(−) = + 일까?</div><div class="irc-sub">분배법칙을 지키면 답이 하나로 정해진다</div>
 <div id="irc-rest">
 <div class="irc-h">💡 음수는 눈에 보이는 수가 아니다</div>
@@ -16994,11 +17059,29 @@ function ircNewQ(){
     const k=[0,1,2,3,3,4,5][ircRand(0,6)], [a,b]=ircPair(1,9), r=ircRow2(IRC_F2[k],a,b);
     q={q:`${r.q} = ?`, sol:[r.f.p?`1단계 괄호 풀기: <span class="irc-m">${r.read}</span> (괄호 앞의 부호와 괄호 안의 부호가 ${r.f.k.includes('−(−')?'같으므로 +':'다르므로 −'})`:`괄호 없음 → 남은 +, −는 수의 부호. <span class="irc-m">${r.read}</span>`,
       `2단계: ${ircStep2(r.x,r.y)}`, `답: <b class="irc-m">${ircN(r.ans)}</b>`]};
+  } else if(ircIdx===2){
+    q=ircMulQ();
   } else return; // 원리 카드는 이해에 집중: 확인 질문 없음
   ircQ=q;
   document.getElementById('irc-prob').textContent=q.q;
   const s=document.getElementById('irc-sol'); s.style.display='none'; s.innerHTML=q.sol.join('<br>');
   document.getElementById('irc-sol-btn').style.display='';
+}
+// 카드 ③ 확인 질문: 곱셈·나눗셈·세 수의 곱셈 중 하나
+function ircSgnN(n){ return `(${n<0?'−':'+'}${Math.abs(n)})`; }
+function ircMulQ(){
+  const sg=()=>Math.random()<.5?-1:1, t=[0,0,1,1,2][ircRand(0,4)];
+  if(t===2){
+    let v; do{ v=[ircRand(2,5),ircRand(2,5),ircRand(2,5)].map(a=>a*sg()); }while(!v.some(a=>a<0));
+    const neg=v.filter(a=>a<0).length, ab=v.map(Math.abs), ans=v[0]*v[1]*v[2];
+    return {q:`${v.map(ircSgnN).join(' × ')} = ?`, sol:[`1단계 부호: 음수가 ${neg}개(${neg%2?'홀수':'짝수'})이므로 ${neg%2?'−':'+'}`,
+      `2단계 계산: ${ab.join(' × ')} = ${Math.abs(ans)}`, `답: <b class="irc-m">${ircN(ans)}</b>`]};
+  }
+  const a=ircRand(2,9)*sg(), b=ircRand(2,9)*sg();
+  const x=t===0?a:a*b, ans=t===0?a*b:a, same=(x<0)===(b<0);
+  const step=t===0?`${Math.abs(a)} × ${Math.abs(b)} = ${Math.abs(ans)}`:`${Math.abs(x)} ÷ ${Math.abs(b)} = ${Math.abs(ans)}`;
+  return {q:`${ircSgnN(x)} ${t===0?'×':'÷'} ${ircSgnN(b)} = ?`, sol:[`1단계 부호: 두 수 ${x<0?'−':'+'}${Math.abs(x)}, ${b<0?'−':'+'}${Math.abs(b)}의 부호가 ${same?'같으므로 +':'다르므로 −'}`,
+    `2단계 계산: ${step}`, `답: <b class="irc-m">${ircN(ans)}</b>`]};
 }
 function ircShowSol(){ if(ircQ) document.getElementById('irc-sol').style.display='block'; }
 // 중간에 그만: 푼 문제가 있으면 그때까지로 결과, 없으면 메뉴로
