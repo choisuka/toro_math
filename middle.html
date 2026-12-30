@@ -759,6 +759,14 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 #ir-hint-overlay .ir-hint-tip{background:#fff7d6;border-color:#f1d78a;color:#4a3700}
 #ir-hint-overlay .ir-hint-rules li{background:#fffbeb;color:#3d3200;border-left-color:#e0a800}
 #ir-hint-overlay .ir-hint-close{background:#3b6fd8;color:#fff}
+/* 정수와 유리수 첫 화면도 밝게 */
+#intrat-hub.screen{background:#f4f4f0;color:#222;font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+#intrat-hub .nav-back{background:#fff;color:#1d4fa8;border:1.5px solid #c9d3e6}
+#intrat-hub .nav-bar h2{color:#1d4fa8 !important}
+#intrat-hub .ir-hub-card{background:#fff;border:1.5px solid #d6dbe6;box-shadow:0 2px 10px rgba(30,60,120,.06)}
+#intrat-hub .ir-hub-card:hover{background:#eef3fc;border-color:#3b6fd8}
+#intrat-hub .ir-hub-name{color:#1d4fa8}
+#intrat-hub .ir-hub-desc{color:#5b6b8a}
 .ir-abs-entry-btn{width:100%;padding:.85rem;margin-bottom:.85rem;border:2px solid rgba(45,212,191,.4);border-radius:14px;background:rgba(45,212,191,.08);color:#5eead4;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s}
 .ir-abs-entry-btn:hover{background:rgba(45,212,191,.16);transform:translateY(-2px)}
 .ir-abs-wrap{width:100%;max-width:620px;margin:0 auto}
@@ -1341,7 +1349,7 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
       <div style="width:60px"></div>
     </div>
     <div class="ir-card">
-      <button class="ir-pt-entry" onclick="irPtOpen()">🧩 원리 훈련<span>게임 전에 규칙 익히기 · 5단계</span></button>
+      <button class="ir-pt-entry" onclick="irPtOpen()">🧩 원리 훈련<span>게임 전에 규칙 익히기 · 5단계 × 10문제</span></button>
       <div class="ir-sec-label">📚 학습 유형</div>
       <div class="ir-grid2" style="margin-bottom:.85rem">
         <button class="ir-sel-btn" id="ir-btn-int" onclick="irPickMode('int')">
@@ -16952,7 +16960,7 @@ function irCloseHint(){
 }
 
 function irGoMenu(){ showScreen('ir-menu'); }
-// ── 원리 훈련: 계산 게임 전에 규칙 하나씩 고르기 (5단계 × 5문제, 계산 없음) ──
+// ── 원리 훈련: 계산 게임 전에 규칙 하나씩 고르기 (5단계 × 10문제, 계산 없음) ──
 const irPtR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const irPtS=()=>Math.random()<.5?1:-1;
 const irPtN=v=>v<0?'−'+(-v):String(v);
@@ -16960,40 +16968,47 @@ const irPtP=v=>`(${v<0?'−':'+'}${Math.abs(v)})`;           // 괄호 있는 �
 const irPtW=v=>v<0?`(−${-v})`:String(v);                    // 음수만 괄호
 const irPtShuf=a=>a.sort(()=>Math.random()-.5);
 const irPtOps=(x,y)=>`${irPtN(x)} ${y<0?'−':'+'} ${Math.abs(y)}`; // 괄호를 푼 식
+const IR_PT_N=10;
+// 한 번의 10문제 안에 그 단계의 모양이 고루 나오도록 모양 번호를 섞어 나눠 준다
+function irPtDeck(n){ const d=[]; while(d.length<IR_PT_N) d.push(...irPtShuf([...Array(n).keys()])); return d.slice(0,IR_PT_N); }
 function irPtPair(){ const a=irPtR(1,9); let b; do{b=irPtR(1,9);}while(b===a); return [a,b]; }
 const IR_PT=[
  {name:'1단계 · 괄호 풀기', tab:'괄호<br>풀기', q:'괄호를 풀면?',
   rule:'괄호 앞의 부호와 괄호 안의 부호가 <b>같으면 +</b>, <b>다르면 −</b>',
-  gen(){ const [a,b]=irPtPair(), x=irPtS()*a, op=Math.random()<.5?'+':'−', y=irPtS()*b, yy=(op==='+'?1:-1)*y;
+  types:8, gen(k){ const [a,b]=irPtPair(), x=(k&1?-1:1)*a, op=k&2?'−':'+', y=(k&4?-1:1)*b, yy=(op==='+'?1:-1)*y;
     return {e:`${irPtP(x)} ${op} ${irPtP(y)}`, ans:irPtOps(x,yy), ch:irPtShuf([irPtOps(x,yy),irPtOps(x,-yy)])}; }},
  {name:'2단계 · 괄호 없는 식의 부호', tab:'괄호<br>없는 식', q:'답의 부호는?',
   rule:'같은 부호는 덧셈 → <b>두 수의 부호</b> / 다른 부호는 뺄셈 → <b>절댓값이 큰 수의 부호</b>',
-  gen(){ const [a,b]=irPtPair(), k=irPtR(0,5), x=[a,-a,-a,a,-a,-a][k];
+  types:6, gen(k){ const [a,b]=irPtPair(), x=[a,-a,-a,a,-a,-a][k];
     const e=[`${a} − ${b}`,`−${a} − ${b}`,`−${a} + ${b}`,`${a} − (−${b})`,`−${a} − (−${b})`,`−${a} + (−${b})`][k];
     const v=[a-b,-a-b,-a+b,a+b,-a+b,-a-b][k];
     return {e, ans:v<0?'−':'+', ch:['+','−']}; }},
  {name:'3단계 · 곱셈·나눗셈의 부호', tab:'곱셈<br>나눗셈', q:'답의 부호는?',
   rule:'음수가 <b>짝수 개면 +</b>, <b>홀수 개면 −</b> (나눗셈도 같음)',
-  gen(){ const n=Math.random()<.5?2:3, v=Array.from({length:n},()=>irPtS()*irPtR(1,9)), o=v.slice(1).map(()=>Math.random()<.6?'×':'÷');
+  types:4, gen(k){ const n=k<2?2:3, v=Array.from({length:n},()=>irPtS()*irPtR(1,9)), o=k===0||k===2?v.slice(1).map(()=>'×'):k===1?['÷']:irPtShuf(['×','÷']);
     const neg=v.filter(t=>t<0).length; return {e:v.map((t,i)=>(i?` ${o[i-1]} `:'')+irPtW(t)).join(''), ans:neg%2?'−':'+', ch:['+','−']}; }},
  {name:'4단계 · 계산 순서', tab:'계산<br>순서', q:'먼저 계산할 곳은?',
   rule:'<b>괄호</b> → <b>× ÷</b> → <b>+ −</b> 순서',
-  gen(){ const a=irPtR(1,9),b=irPtS()*irPtR(2,9),c=irPtS()*irPtR(2,9),pm=Math.random()<.5?'+':'−',md=Math.random()<.5?'×':'÷', k=irPtR(0,2);
+  types:3, gen(k){ const a=irPtR(1,9),b=irPtS()*irPtR(2,9),c=irPtS()*irPtR(2,9),pm=Math.random()<.5?'+':'−',md=Math.random()<.5?'×':'÷';
     if(k===0) return {e:`${a} ${pm} ${irPtW(b)} ${md} ${irPtW(c)}`, ans:`${irPtW(b)} ${md} ${irPtW(c)}`, ch:irPtShuf([`${a} ${pm} ${irPtW(b)}`,`${irPtW(b)} ${md} ${irPtW(c)}`])};
     if(k===1) return {e:`${irPtW(b)} ${md} ${irPtW(c)} ${pm} ${a}`, ans:`${irPtW(b)} ${md} ${irPtW(c)}`, ch:irPtShuf([`${irPtW(b)} ${md} ${irPtW(c)}`,`${irPtW(c)} ${pm} ${a}`])};
     const L=c<0?'{':'(', Rr=c<0?'}':')'; return {e:`${irPtW(b)} ${md} ${L}${a} ${pm} ${irPtW(c)}${Rr}`, ans:`${a} ${pm} ${irPtW(c)}`, ch:irPtShuf([`${irPtW(b)} ${md} ${a}`,`${a} ${pm} ${irPtW(c)}`])}; }},
- {name:'5단계 · 거듭제곱의 부호', tab:'거듭<br>제곱', q:'값은?',
-  rule:'<b>(−3)²</b> = (−3)×(−3) = 9 &nbsp;/&nbsp; <b>−3²</b> = −(3×3) = −9',
-  gen(){ const a=irPtR(2,4), e=a===4?2:irPtR(2,3), br=Math.random()<.5, v=br?Math.pow(-a,e):-Math.pow(a,e);
-    return {e:br?`(−${a})<sup>${e}</sup>`:`−${a}<sup>${e}</sup>`, ans:irPtN(v), ch:irPtShuf([irPtN(v),irPtN(-v)])}; }}
+ {name:'5단계 · 거듭제곱의 부호', tab:'거듭<br>제곱', q:'답의 부호는?',
+  rule:'음수의 거듭제곱은 지수가 <b>짝수면 +</b>, <b>홀수면 −</b> &nbsp;/&nbsp; <b>−3²</b>은 3²에 −를 붙인 것 → <b>−</b>',
+  // 0 (−a)ⁿ 짝수 · 1 (−a)ⁿ 홀수 · 2 −aⁿ · 3 −(−a)ⁿ 짝수 · 4 −(−a)ⁿ 홀수 · 5 (−1)ⁿ 큰 지수
+  types:6, gen(k){ const a=irPtR(2,9), ev=irPtR(1,4)*2, od=irPtR(1,4)*2+1, sup=n=>`<sup>${n}</sup>`;
+    if(k===5){ const n=irPtR(10,99); return {e:`(−1)${sup(n)}`, ans:n%2?'−':'+', ch:['+','−']}; }
+    const n=k===0||k===3?ev:k===1||k===4?od:irPtR(2,9);
+    const e=k<2?`(−${a})${sup(n)}`:k===2?`−${a}${sup(n)}`:`−(−${a})${sup(n)}`;
+    return {e, ans:k===0||k===4?'+':'−', ch:['+','−']}; }}
 ];
-const irPt={st:0,qi:0,cur:null,marks:[],done:new Set(),score:0,lock:false};
+const irPt={st:0,qi:0,cur:null,marks:[],deck:[],done:new Set(),score:0,lock:false};
 function irPtTabs(){ document.getElementById('pt-stages').innerHTML=IR_PT.map((p,i)=>`<button class="pt-st${i===irPt.st?' on':''}${irPt.done.has(i)?' done':''}" onclick="irPtGo(${i})">${i+1}<br>${p.tab}</button>`).join('');
   document.getElementById('pt-score').textContent=`⭐ ${irPt.score}`; }
-function irPtGo(i){ irPt.st=i; irPt.qi=0; irPt.marks=[]; irPtTabs(); irPtLoad(); }
-function irPtLoad(){ irPt.lock=false; irPt.cur=IR_PT[irPt.st].gen(); const p=IR_PT[irPt.st];
+function irPtGo(i){ irPt.st=i; irPt.qi=0; irPt.marks=[]; irPt.deck=irPtDeck(IR_PT[i].types); irPtTabs(); irPtLoad(); }
+function irPtLoad(){ irPt.lock=false; irPt.cur=IR_PT[irPt.st].gen(irPt.deck[irPt.qi]); const p=IR_PT[irPt.st];
   document.getElementById('pt-box').innerHTML=`<div class="pt-name">${p.name}</div>
-  <div class="pt-dots">${[0,1,2,3,4].map(k=>`<span class="pt-dot${irPt.marks[k]?' '+irPt.marks[k]:''}${k===irPt.qi?' now':''}"></span>`).join('')}</div>
+  <div class="pt-dots">${[...Array(IR_PT_N).keys()].map(k=>`<span class="pt-dot${irPt.marks[k]?' '+irPt.marks[k]:''}${k===irPt.qi?' now':''}"></span>`).join('')}</div>
   <div class="pt-expr">${irPt.cur.e}</div><div class="pt-q">${p.q}</div>
   <div class="pt-ch">${irPt.cur.ch.map((c,k)=>`<button class="pt-btn" data-v="${c}" onclick="irPtPick(this)">${c}</button>`).join('')}</div>
   <div class="pt-fb" id="pt-fb"></div>`; }
@@ -17004,10 +17019,10 @@ function irPtPick(el){ if(irPt.lock) return; irPt.lock=true;
   if(ok){ el.classList.add('right'); irPt.score+=10; irPtTabs(); fb.className='pt-fb ok'; fb.innerHTML='✅ 맞아요!'; irPt.to=setTimeout(irPtNext,700); }
   else{ el.classList.add('wrong'); fb.className='pt-fb ng'; fb.innerHTML=`❌ 초록색이 정답이에요.<br><span class="pt-rule">${IR_PT[irPt.st].rule}</span><br><button class="pt-next" onclick="irPtNext()">다음 →</button>`; }
 }
-function irPtNext(){ irPt.qi++; if(irPt.qi<5) return irPtLoad();
+function irPtNext(){ irPt.qi++; if(irPt.qi<IR_PT_N) return irPtLoad();
   const okN=irPt.marks.filter(m=>m==='ok').length; irPt.done.add(irPt.st); irPtTabs();
   const last=irPt.st===IR_PT.length-1;
-  document.getElementById('pt-box').innerHTML=`<div class="pt-end"><h3>${IR_PT[irPt.st].name} 끝!</h3><p>5문제 중 <b>${okN}</b>문제 맞힘</p>
+  document.getElementById('pt-box').innerHTML=`<div class="pt-end"><h3>${IR_PT[irPt.st].name} 끝!</h3><p>${IR_PT_N}문제 중 <b>${okN}</b>문제 맞힘</p>
   <button class="pt-next" onclick="irPtGo(${irPt.st})">🔄 한 번 더</button> ${last?`<button class="pt-next" onclick="goBack()">🎮 계산 게임으로</button>`:`<button class="pt-next" onclick="irPtGo(${irPt.st+1})">다음 단계 →</button>`}</div>`; }
 function irPtOpen(){ clearTimeout(irPt.to); irPt.done=new Set(); irPt.score=0; showScreen('ir-pt'); irPtGo(0); window.scrollTo(0,0); }
 // 개념 공부: 게임 화면 아래에 있던 개념 상자·팁 문장을 그대로 모아 보여 준다 (정수는 새 카드 세 장을 앞에)
