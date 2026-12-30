@@ -15935,10 +15935,9 @@ const irCONCEPTS = {
   int_easy:{
     title:'정수의 덧셈 · 뺄셈',
     rules:[
-      '(+) + (+) → 절댓값의 합, 양수(+)',
-      '(−) + (−) → 절댓값의 합, 음수(−)',
-      '부호가 다를 때 → 절댓값의 차, 큰 쪽 부호',
-      '뺄셈: a − b = a + (−b) 로 변환'
+      '1단계 괄호 풀기: 괄호 앞의 부호와 괄호 안의 부호가 같으면 +, 다르면 −',
+      '2단계 같은 부호는 덧셈: 절댓값을 더하고, 부호는 두 수의 부호',
+      '2단계 다른 부호는 뺄셈: 큰 절댓값에서 작은 절댓값을 빼고, 부호는 절댓값이 큰 수의 부호'
     ],
     ex:'(-3) + 8 = ?  →  |8|−|3| = 5,  큰 쪽(8)이 양수 → 답: 5'
   },
@@ -15967,21 +15966,21 @@ const irCONCEPTS = {
     title:'유리수의 덧셈 · 뺄셈 (같은 분모)',
     rules:[
       '분모가 같으면 → 분자만 계산, 분모 그대로',
-      '결과는 항상 약분(기약분수)으로',
-      '부호가 같으면 절댓값의 합, 다르면 절댓값의 차에 큰 쪽 부호',
-      '빼기는 부호를 바꿔 더하기로: a − (−b) = a + b'
+      '1단계 괄호 풀기: 괄호 앞의 부호와 괄호 안의 부호가 같으면 +, 다르면 −',
+      '2단계: 같은 부호는 덧셈(부호는 두 수의 부호), 다른 부호는 뺄셈(부호는 절댓값이 큰 수의 부호)',
+      '결과는 항상 약분(기약분수)으로'
     ],
-    ex:'('+irFh(-3,5)+') + '+irFh(1,5)+' = '+irFh(-2,5)+',  '+irFh(1,4)+' − ('+irFh(-1,4)+') = '+irFh(2,4)+' = '+irFh(1,2)
+    ex:irFh(1,4)+' − ('+irFh(-1,4)+') = '+irFh(1,4)+' + '+irFh(1,4)+' = '+irFh(2,4)+' = '+irFh(1,2)
   },
   rat_medium:{
     title:'유리수의 연산 (다른 분모 · 곱셈)',
     rules:[
-      '다른 분모 덧셈: 최소공배수(LCM)로 통분 후 계산',
+      '다른 분모 덧셈: 최소공배수로 통분 후 계산',
       '곱셈: 분자×분자, 분모×분모',
       '곱셈 부호: 음수가 짝수 개면 +, 홀수 개면 −',
       '결과는 항상 약분'
     ],
-    ex:'('+irFh(-1,3)+') + '+irFh(1,4)+': LCM=12 → ('+irFh(-4,12)+') + '+irFh(3,12)+' = '+irFh(-1,12)+',  ('+irFh(-2,3)+') × '+irFh(3,4)+' = '+irFh(-1,2)
+    ex:'('+irFh(-1,3)+') + '+irFh(1,4)+': 최소공배수 12 → ('+irFh(-4,12)+') + '+irFh(3,12)+' = '+irFh(-1,12)+',  ('+irFh(-2,3)+') × '+irFh(3,4)+' = '+irFh(-1,2)
   },
   rat_hard:{
     title:'유리수 복합 연산 (괄호·혼합·4분수)',
@@ -15997,11 +15996,11 @@ const irCONCEPTS = {
 };
 
 const irTIPS = {
-  int_easy:'💡 부호가 같으면 절댓값 합, 다르면 절댓값 차  /  뺄셈은 더하기로 변환',
+  int_easy:'💡 1단계 괄호 풀기: 같으면 +, 다르면 −  /  2단계: 같은 부호는 덧셈, 다른 부호는 뺄셈(절댓값이 큰 수의 부호)',
   int_medium:'💡 곱셈·나눗셈: 같은 부호=양수, 다른 부호=음수  /  × ÷ 먼저 계산',
   int_hard:'💡 순서: ① 괄호(){}[] ② × ÷ ③ + −  /  가감승제 혼합: × ÷ 모두 계산 후 + −',
-  rat_easy:'💡 분모가 같으면 분자끼리만 계산 → 약분 확인  /  부호가 다르면 절댓값의 차, 큰 쪽 부호',
-  rat_medium:'💡 다른 분모: LCM으로 통분  /  곱셈: 분자×분자, 분모×분모  /  곱셈 부호: 음수 짝수 개 +, 홀수 개 −',
+  rat_easy:'💡 분모가 같으면 분자끼리 → 약분 확인  /  같은 부호는 덧셈, 다른 부호는 뺄셈(절댓값이 큰 수의 부호)',
+  rat_medium:'💡 다른 분모: 최소공배수로 통분  /  곱셈: 분자×분자, 분모×분모  /  곱셈 부호: 음수 짝수 개 +, 홀수 개 −',
   rat_hard:'💡 괄호 먼저 → × ÷ 우선 → 통분 → + −  /  연속 × ÷는 왼→오  /  4분수: ÷와 × 각각 계산 후 통분!'
 };
 
@@ -16019,38 +16018,7 @@ function irGenIntRaw(diff){
     let a,b,op;
     do{ a=irRi(-20,20); b=irRi(-20,20); op=Math.random()<.5?'+':'-'; answer=op==='+'?a+b:a-b; }while(answer===0||(a>=0&&b>=0&&(op==='+'||answer>0)));
     question = `${irWrapNum(a)} ${op} ${irWrapNum(b)} = ?`;
-    if(op==='+'){
-      if(a>=0&&b>=0){
-        steps=['두 양수(+)의 합',`${a} + ${b} = <strong>${answer}</strong>`];
-      }else if(a<0&&b<0){
-        steps=[
-          '두 음수(−)의 합: 절댓값을 더하고 음수(−) 부호',
-          `|${a}| + |${b}| = ${Math.abs(a)} + ${Math.abs(b)} = ${Math.abs(a)+Math.abs(b)}`,
-          `두 음수이므로 → <strong>${answer}</strong>`
-        ];
-      }else{
-        const big=Math.abs(a)>=Math.abs(b)?a:b;
-        const small=Math.abs(a)<Math.abs(b)?a:b;
-        steps=[
-          '부호가 다른 두 수의 합 → 절댓값의 차, 큰 쪽 부호',
-          `절댓값의 차: ${Math.abs(big)} − ${Math.abs(small)} = ${Math.abs(big)-Math.abs(small)}`,
-          `절댓값이 큰 수(${Math.abs(big)})는 ${big>0?'양수(+)':'음수(−)'}`,
-          `정답: <strong>${answer}</strong>`
-        ];
-      }
-    }else{
-      const b2=-b;
-      steps=['뺄셈 → 덧셈으로 변환: a − b = a + (−b)',
-             `${irWrapNum(a)} − ${irWrapNum(b)} = ${irWrapNum(a)} + (${b2})`];
-      if(a>=0&&b2>=0) steps.push(`두 양수의 합: ${a} + ${b2} = <strong>${answer}</strong>`);
-      else if(a<0&&b2<0) steps.push(`두 음수의 합: −(${Math.abs(a)}+${Math.abs(b2)}) = <strong>${answer}</strong>`);
-      else{
-        const big=Math.abs(a)>=Math.abs(b2)?a:b2;
-        const small=Math.abs(a)<Math.abs(b2)?a:b2;
-        steps.push(`절댓값의 차: ${Math.abs(big)} − ${Math.abs(small)} = ${Math.abs(big)-Math.abs(small)}`);
-        steps.push(`큰 쪽(${big>0?'양수':'음수'}) 부호 → <strong>${answer}</strong>`);
-      }
-    }
+    irAsChain(irO(op==='+'?'+':'−',irN(irF1(a)),irN(irF1(b))),'int',steps);
 
   }else if(diff==='medium'){
     const t=irRi(0,2);
@@ -16080,7 +16048,7 @@ function irGenIntRaw(diff){
       steps=[
         '연산 순서: 곱셈(×)을 덧셈(+)보다 먼저!',
         `① 곱셈 먼저: ${irWrapNum(b)} × ${irWrapNum(c)} = <strong>${b*c}</strong>`,
-        `② 덧셈: ${irWrapNum(a)} + ${irWrapNum(b*c)} = <strong>${answer}</strong>`
+        `② ${irAsLine(irF1(a),irF1(b*c),'+','int')}`
       ];
     }
 
@@ -16091,7 +16059,7 @@ function irGenIntRaw(diff){
       answer=(a+b)*c; question=`(${a} + ${irWrapNum(b)}) × ${irWrapNum(c)} = ?`;
       steps=[
         '소괄호 안을 먼저 계산!',
-        `① 소괄호(): ${a} + ${irWrapNum(b)} = <strong>${a+b}</strong>`,
+        `① 소괄호(): ${irAsLine(irF1(a),irF1(b),'+','int')}`,
         `② 곱셈: ${irWrapNum(a+b)} × ${irWrapNum(c)} = <strong>${answer}</strong>`
       ];
     }else if(t===1){
@@ -16100,7 +16068,7 @@ function irGenIntRaw(diff){
       steps=[
         '연산 순서: 곱셈(×) 먼저, 그 다음 뺄셈',
         `① 곱셈: ${irWrapNum(a)} × ${irWrapNum(b)} = <strong>${a*b}</strong>`,
-        `② 뺄셈: ${irWrapNum(a*b)} − ${irWrapNum(c)} = <strong>${answer}</strong>`
+        `② ${irAsLine(irF1(a*b),irF1(c),'−','int')}`
       ];
     }else if(t===2){
       const x=irRi(-4,4),b=irRi(-6,6),a=irRi(-6,6),c=irRnz(-3,3);
@@ -16110,8 +16078,8 @@ function irGenIntRaw(diff){
       steps=[
         '순서: 소괄호() → 중괄호{} → 대괄호[] → 곱셈',
         `① 소괄호(): ${irWrapNum(x)} = ${x}`,
-        `② 중괄호{}: ${b} − (${x}) = <strong>${inner}</strong>`,
-        `③ 대괄호[]: ${a} + ${inner} = <strong>${mid}</strong>`,
+        `② 중괄호{}: ${irAsLine(irF1(b),irF1(x),'−','int')}`,
+        `③ 대괄호[]: ${irAsLine(irF1(a),irF1(inner),'+','int')}`,
         `④ 곱셈: ${irWrapNum(c)} × ${mid} = <strong>${answer}</strong>`
       ];
     }else if(t===3){
@@ -16122,8 +16090,8 @@ function irGenIntRaw(diff){
       steps=[
         '규칙: × ÷ 먼저, 그 다음 + − (왼→오)!',
         `① 곱셈 먼저: ${irWrapNum(b)} × ${irWrapNum(c)} = <strong>${bc}</strong>`,
-        `② 덧셈: ${irWrapNum(a)} + ${irWrapNum(bc)} = <strong>${a+bc}</strong>`,
-        `③ 뺄셈: ${irWrapNum(a+bc)} − ${irWrapNum(d)} = <strong>${answer}</strong>`
+        `② ${irAsLine(irF1(a),irF1(bc),'+','int')}`,
+        `③ ${irAsLine(irF1(a+bc),irF1(d),'−','int')}`
       ];
     }else{
       const dv=irRnz(-4,4), cv=dv*irRnz(-3,3);
@@ -16135,8 +16103,8 @@ function irGenIntRaw(diff){
         '가감승제 모두! 규칙: × ÷ 먼저, 왼쪽부터',
         `① 곱셈: ${irWrapNum(a)} × ${irWrapNum(b)} = <strong>${mult}</strong>`,
         `② 나눗셈: ${irWrapNum(cv)} ÷ ${irWrapNum(dv)} = <strong>${div}</strong>`,
-        `③ 덧셈: ${mult} + ${div} = <strong>${mult+div}</strong>`,
-        `④ 뺄셈: ${irWrapNum(mult+div)} − ${irWrapNum(e)} = <strong>${answer}</strong>`
+        `③ ${irAsLine(irF1(mult),irF1(div),'+','int')}`,
+        `④ ${irAsLine(irF1(mult+div),irF1(e),'−','int')}`
       ];
     }
   }
@@ -16159,13 +16127,56 @@ function irPickF(dens){ const d=dens[irRi(0,dens.length-1)]; let n; do{n=irRi(1,
 function irNegSome(fs){ fs=fs.map(f=>Math.random()<.5?irFneg(f):f); if(!fs.some(f=>f.n<0)){const i=irRi(0,fs.length-1);fs[i]=irFneg(fs[i]);} return fs; }
 const irFF=f=>irFh(f.n,f.d);                       // 결과로 쓸 때
 const irFO=f=>f.n<0?`<span class="ir-nw">(${irFh(f.n,f.d)})</span>`:irFh(f.n,f.d); // 식 안의 수(음수는 괄호, 좁은 화면에서 괄호가 끊기지 않게)
-// 덧셈·뺄셈 한 줄 풀이: 분모가 다르면 통분(LCM)한 분자를 보여 준다
-function irStepAS(a,b,op,res){
-  if(a.d===b.d) return `${irFO(a)} ${op} ${irFO(b)} = <strong>${irFF(res)}</strong>`;
-  const L=irLcm(a.d,b.d),x=a.n*L/a.d,y=b.n*L/b.d,z=op==='+'?x+y:x-y;
-  const zF=irSimp(z,L);
-  return `통분(LCM=${L}): ${irFO({n:x,d:L})} ${op} ${irFO({n:y,d:L})} = ${irFh(z,L)}${zF.d!==L?` = <strong>${irFF(res)}</strong>`:''}`;
+const irF1=v=>({n:v,d:1});
+// ── 덧셈·뺄셈 풀이: 개념 카드와 같은 방법(1단계 괄호 풀기 → 2단계 같은 부호는 덧셈, 다른 부호는 뺄셈) ──
+function irAsNum(f,mode){ return mode==='int'||f.d===1?String(Math.abs(f.n)):irFh(Math.abs(f.n),f.d); }
+function irAsTerm(f,mode,first){ const a=irAsNum(f,mode); return first?(f.n<0?'−'+a:a):(f.n<0?' − '+a:' + '+a); }
+// op 다음의 수 v: 음수면 식에 괄호가 있으므로 괄호를 푼다
+function irAsOpen(op,v,mode){
+  const val=op==='+'?v:irFneg(v);
+  if(v.n>=0) return {val, why:''};
+  return {val, why:`<span class="ir-nw">${op}(−${irAsNum(v,mode)}) → ${op==='−'?'+':'−'}${irAsNum(v,mode)}</span> (${op==='−'?'같으므로 +':'다르므로 −'})`};
 }
+// 괄호를 푼 두 수 a, b(부호 포함)의 계산: 분모가 다르면 통분한 식, 약분 전 값을 함께 보여 준다
+function irAsCalc(a,b,mode){
+  const r=irFadd(a,b);
+  if(mode==='int'||(a.d===1&&b.d===1)) return {x:a,y:b,shown:` = ${irOpShowR(r,mode)}`,r};
+  const L=irLcm(a.d,b.d), x={n:a.n*L/a.d,d:L}, y={n:b.n*L/b.d,d:L}, rn=x.n+y.n;
+  let s=a.d!==b.d?` = <span class="ir-nw">${irAsTerm(x,mode,true)}${irAsTerm(y,mode,false)}</span>`:'';
+  const raw=rn<0?'−'+irFh(-rn,L):irFh(rn,L);
+  s+=(r.d!==L||r.n!==rn)?` = ${raw} = ${irOpShowR(r,mode)}`:` = ${irOpShowR(r,mode)}`;
+  return {x,y,shown:s,r};
+}
+function irAsWhy(x,y,mode){
+  if(x.n===0||y.n===0) return '0을 더하거나 빼면 다른 수가 그대로 남습니다';
+  if((x.n<0)===(y.n<0)) return `같은 부호는 덧셈 → ${irAsNum(x,mode)} + ${irAsNum(y,mode)}, 부호는 두 수의 부호 ${x.n<0?'−':'+'}`;
+  if(Math.abs(x.n)===Math.abs(y.n)) return `다른 부호는 뺄셈 → ${irAsNum(x,mode)} − ${irAsNum(y,mode)} = 0`;
+  const big=Math.abs(x.n)>Math.abs(y.n)?x:y, sm=big===x?y:x;
+  return `다른 부호는 뺄셈 → ${irAsNum(big,mode)} − ${irAsNum(sm,mode)}, 부호는 절댓값이 큰 수의 부호 ${big.n<0?'−':'+'}`;
+}
+// 혼합 계산 속 덧셈·뺄셈 한 줄: 식 = 괄호를 푼 식 = (통분) = 답 (이유)
+function irAsLine(a,b,op,mode){
+  const o=irAsOpen(op,b,mode), c=irAsCalc(a,o.val,mode);
+  const orig=`${irOpShowN(a,mode)} ${op} ${irOpShowN(b,mode)}`, open=irAsTerm(a,mode,true)+irAsTerm(o.val,mode,false);
+  const plain=h=>h.replace(/<[^>]+>/g,'');
+  return `${orig}${plain(orig)!==plain(open)?` = <span class="ir-nw">${open}</span>`:''}${c.shown} (${irAsWhy(c.x,c.y,mode)})`;
+}
+// 덧셈과 뺄셈만 있는 식: 1단계에서 괄호를 모두 풀고, 2단계에서 왼쪽부터 두 수씩
+function irAsChain(tree,mode,out){
+  const ts=[]; (function fl(x){ if(x.t==='op'&&(x.op==='+'||x.op==='−')){ fl(x.a); ts.push([x.op,irOpVal(x.b)]); } else ts.push(['',irOpVal(x)]); })(tree);
+  const first=ts[0][1], rest=ts.slice(1).map(([op,v])=>irAsOpen(op,v,mode));
+  const whys=[first.n<0?`<span class="ir-nw">(−${irAsNum(first,mode)}) → −${irAsNum(first,mode)}</span>`:'',...rest.map(o=>o.why)].filter(Boolean);
+  out.push(whys.length?`1단계 괄호 풀기: ${whys.join(', ')}`:'괄호 없음: 남은 +, −는 수의 부호');
+  out.push(`괄호를 푼 식: <span class="ir-nw">${irAsTerm(first,mode,true)}${rest.map(o=>irAsTerm(o.val,mode,false)).join('')}</span>`);
+  let acc=first;
+  rest.forEach((o,i)=>{
+    const c=irAsCalc(acc,o.val,mode);
+    out.push(`${i===0?'2단계 ':''}${rest.length>1?'①②③④'[i]+' ':''}<span class="ir-nw">${irAsTerm(acc,mode,true)}${irAsTerm(o.val,mode,false)}</span>${c.shown} (${irAsWhy(c.x,c.y,mode)})`);
+    acc=c.r;
+  });
+  return acc;
+}
+function irStepAS(a,b,op,res){ return irAsLine(a,b,op,'rat'); }
 function irGenRat(diff){
   let q; do{ q=irGenRat1(diff); }while(!q);
   return q;
@@ -16180,13 +16191,8 @@ function irGenRat1(diff){
     if(rn%d===0) return null;
     ansF=irF(rn,d);
     question=`${irFO(a)} ${op} ${irFO(b)} = ?`;
-    steps=[
-      `분모가 같아요(${d}) → 분자끼리만 계산, 분모는 그대로!`,
-      `분자 계산: ${irWrapNum(a.n)} ${op} ${irWrapNum(b.n)} = <strong>${rn}</strong>`,
-      `결과: ${irFh(rn,d)}`
-    ];
-    if(ansF.d!==d) steps.push(`약분 (÷${irGcd(Math.abs(rn),d)}): ${irFh(rn,d)} = <strong>${irFF(ansF)}</strong>`);
-    else steps.push(`이미 기약분수: <strong>${irFF(ansF)}</strong>`);
+    steps=[`분모가 같아요(${d}) → 분자끼리만 계산, 분모는 그대로!`];
+    irAsChain(irO(op,irN(a),irN(b)),'rat',steps);
     mist=[irF(op==='+'?a.n-b.n:a.n+b.n,d), irF(rn,2*d), irFneg(ansF)];
   }else if(diff==='medium'){
     if(Math.random()<.5){
@@ -16198,15 +16204,8 @@ function irGenRat1(diff){
       if(rn===0) return null;
       ansF=irF(rn,L);
       question=`${irFO(a)} ${op} ${irFO(b)} = ?`;
-      steps=[
-        `분모가 달라요(${a.d}${irWa(a.d)} ${b.d}) → 통분 필요!`,
-        `최소공배수(LCM) = <strong>${L}</strong>`,
-        `${irFO(a)} = ${irFO({n:a.n*m1,d:L})} (분자·분모에 ${m1} 곱함)`,
-        `${irFO(b)} = ${irFO({n:b.n*m2,d:L})} (분자·분모에 ${m2} 곱함)`,
-        `분자 계산: ${irWrapNum(a.n*m1)} ${op} ${irWrapNum(b.n*m2)} = ${rn} → ${irFh(rn,L)}`
-      ];
-      if(ansF.d!==L) steps.push(`약분 (÷${irGcd(Math.abs(rn),L)}): <strong>${irFF(ansF)}</strong>`);
-      else steps.push(`기약분수: <strong>${irFF(ansF)}</strong>`);
+      steps=[`분모가 달라요(${a.d}${irWa(a.d)} ${b.d}) → 최소공배수 ${L}로 통분`];
+      irAsChain(irO(op,irN(a),irN(b)),'rat',steps);
       const nn=op==='+'?a.n+b.n:a.n-b.n;
       mist=[irF(nn,a.d+b.d), irF(nn,L), irFneg(ansF), irF(op==='+'?a.n*m1-b.n*m2:a.n*m1+b.n*m2,L)];
     }else{
@@ -16288,8 +16287,8 @@ function irGenRat1(diff){
 Object.assign(irCONCEPTS,{
   int_addsub:{
     title:'정수의 덧셈과 뺄셈',
-    rules:['부호가 같으면 → 절댓값의 합에 공통인 부호','부호가 다르면 → 절댓값의 차에 절댓값이 큰 쪽 부호','뺄셈은 빼는 수의 부호를 바꿔 덧셈으로: a − (−b) = a + b','세 수 이상은 왼쪽부터 차례로'],
-    ex:'(−7) + 12 − (−5) = 5 − (−5) = 5 + 5 = 10'
+    rules:['1단계 괄호 풀기: 괄호 앞의 부호와 괄호 안의 부호가 같으면 +, 다르면 −','2단계 같은 부호는 덧셈: 절댓값을 더하고, 부호는 두 수의 부호','2단계 다른 부호는 뺄셈: 큰 절댓값에서 작은 절댓값을 빼고, 부호는 절댓값이 큰 수의 부호','세 수 이상: 괄호를 모두 푼 뒤 왼쪽부터 두 수씩'],
+    ex:'(−7) + 12 − (−5) = −7 + 12 + 5 = 5 + 5 = 10'
   },
   int_muldiv:{
     title:'정수의 곱셈과 나눗셈',
@@ -16308,8 +16307,8 @@ Object.assign(irCONCEPTS,{
   },
   rat_addsub:{
     title:'유리수의 덧셈과 뺄셈',
-    rules:['분모가 다르면 최소공배수로 통분한 뒤 분자끼리 계산','부호 규칙은 정수와 같아요','빼기는 부호를 바꿔 더하기로','답은 기약분수로'],
-    ex:'('+irFh(-1,2)+') − ('+irFh(-1,3)+') = ('+irFh(-3,6)+') + '+irFh(2,6)+' = '+irFh(-1,6)
+    rules:['1단계 괄호 풀기: 괄호 앞의 부호와 괄호 안의 부호가 같으면 +, 다르면 −','분모가 다르면 최소공배수로 통분한 뒤 분자끼리 계산','2단계: 같은 부호는 덧셈(부호는 두 수의 부호), 다른 부호는 뺄셈(부호는 절댓값이 큰 수의 부호)','답은 기약분수로'],
+    ex:'('+irFh(-1,2)+') − ('+irFh(-1,3)+') = '+irFh(-1,2)+' + '+irFh(1,3)+' = '+irFh(-3,6)+' + '+irFh(2,6)+' = '+irFh(-1,6)
   },
   rat_muldiv:{
     title:'유리수의 곱셈과 나눗셈',
@@ -16328,11 +16327,11 @@ Object.assign(irCONCEPTS,{
   }
 });
 Object.assign(irTIPS,{
-  int_addsub:'💡 부호가 같으면 절댓값 합, 다르면 절댓값 차  /  빼기는 부호를 바꿔 더하기로',
+  int_addsub:'💡 괄호를 모두 풀고(같으면 +, 다르면 −) 왼쪽부터  /  같은 부호는 덧셈, 다른 부호는 뺄셈',
   int_muldiv:'💡 음수가 짝수 개면 +, 홀수 개면 −  /  × ÷ 는 왼쪽부터',
   int_mix:'💡 괄호 → × ÷ → + −  /  같은 단계는 왼쪽부터',
   int_mixhard:'💡 거듭제곱 → 괄호 ( ) { } [ ] → × ÷ → + −  /  −3² = −9, (−3)² = 9',
-  rat_addsub:'💡 분모가 다르면 통분  /  빼기는 부호를 바꿔 더하기로  /  답은 기약분수',
+  rat_addsub:'💡 괄호 풀기(같으면 +, 다르면 −) → 통분  /  같은 부호는 덧셈, 다른 부호는 뺄셈  /  답은 기약분수',
   rat_muldiv:'💡 ÷ 는 역수의 곱으로  /  음수가 짝수 개면 +, 홀수 개면 −',
   rat_mix:'💡 괄호 → × ÷ → + −  /  ± 는 통분해서',
   rat_mixhard:'💡 거듭제곱 → 괄호 → × ÷ → + −  /  ('+irFh(-1,2)+')² = '+irFh(1,4)+',  −2² = −4'
@@ -16409,7 +16408,7 @@ function irOpSteps(nd,mode,out){
   let r;
   if(nd.op==='+'||nd.op==='−'){
     r=nd.op==='+'?irFadd(a,b):irFsub(a,b);
-    out.push(mode==='rat'?irStepAS(a,b,nd.op,r):`${L} ${nd.op} ${R} = ${irOpShowR(r,mode)}`);
+    out.push(irAsLine(a,b,nd.op,mode));
   }else if(nd.op==='×'){
     r=irFmul(a,b); out.push(`${L} × ${R} = ${irOpShowR(r,mode)}`);
   }else{
@@ -16450,9 +16449,9 @@ const irAS=()=>Math.random()<.5?'+':'−', irMD=()=>Math.random()<.5?'×':'÷';
 // 문제 틀: [안내 한 줄, 나무 만드는 함수]. 어려운 혼합연산의 마지막 두 틀은 거듭제곱(10문제 중 4문제 정도)
 const IR_OPT={
   int_addsub:[
-    ['부호를 보고 왼쪽부터 차례로! 빼기는 부호를 바꿔 더하기로',()=>irO(irAS(),irI(1,30),irI(1,30))],
-    ['왼쪽부터 차례로! 빼기는 부호를 바꿔 더하기로',()=>irO(irAS(),irO(irAS(),irI(1,20),irI(1,20)),irI(1,20))],
-    ['왼쪽부터 차례로! 빼기는 부호를 바꿔 더하기로',()=>irO(irAS(),irO(irAS(),irO(irAS(),irI(1,15),irI(1,15)),irI(1,15)),irI(1,15))]
+    ['괄호를 먼저 풀고, 같은 부호는 덧셈 · 다른 부호는 뺄셈',()=>irO(irAS(),irI(1,30),irI(1,30))],
+    ['괄호를 모두 풀고 왼쪽부터 두 수씩',()=>irO(irAS(),irO(irAS(),irI(1,20),irI(1,20)),irI(1,20))],
+    ['괄호를 모두 풀고 왼쪽부터 두 수씩',()=>irO(irAS(),irO(irAS(),irO(irAS(),irI(1,15),irI(1,15)),irI(1,15)),irI(1,15))]
   ],
   int_muldiv:[
     ['곱셈 부호: 음수가 짝수 개면 +, 홀수 개면 −',()=>irO('×',irI(2,12),irI(2,12))],
@@ -16476,8 +16475,8 @@ const IR_OPT={
     ['−3² 은 −(3×3), (−2)³ 은 (−2)×(−2)×(−2)',()=>irO(irAS(),irNpw({n:irRi(2,4),d:1},2),irO('÷',irPw({n:-irRi(2,3),d:1},irRi(2,3)),irI(2,4)))]
   ],
   rat_addsub:[
-    ['분모가 다르면 통분! 빼기는 부호를 바꿔 더하기로',()=>irO(irAS(),irQ(),irQ())],
-    ['왼쪽부터 차례로, 통분해서 계산',()=>irO(irAS(),irO(irAS(),irQ([2,3,4,6]),irQ([2,3,4,6])),irQ([2,3,4,6]))]
+    ['괄호를 먼저 풀고, 분모가 다르면 통분',()=>irO(irAS(),irQ(),irQ())],
+    ['괄호를 모두 풀고 왼쪽부터, 통분해서 계산',()=>irO(irAS(),irO(irAS(),irQ([2,3,4,6]),irQ([2,3,4,6])),irQ([2,3,4,6]))]
   ],
   rat_muldiv:[
     ['곱셈: 분자×분자, 분모×분모 — 부호 먼저 정하기',()=>irO('×',irQ(),irQ())],
@@ -16510,8 +16509,9 @@ function irGenOp1(mode,kind){
   if(!ansF||ansF.n===0||!irOpHasNeg(tree)||irOpDepth(tree)>3||irOpParZero(tree)) return null;
   if(mode==='int'){ if(!irOpAllInt(tree)||Math.abs(ansF.n)>300||irOpBig(tree,{n:300,d:1})) return null; }
   else{ if(ansF.d===1&&Math.random()<.7) return null; if(irOpBig(tree,{n:60,d:72})||Math.abs(ansF.n)>60||ansF.d>72) return null; }
-  const steps=[guide]; irOpSteps(tree,mode,steps);
-  if(steps.length>2) steps.splice(1,steps.length-1,...steps.slice(1).map((s,i)=>`${'①②③④⑤⑥⑦⑧'[i]} ${s}`));
+  const steps=[guide];
+  if(kind==='addsub') irAsChain(tree,mode,steps); else irOpSteps(tree,mode,steps);
+  if(kind!=='addsub'&&steps.length>2) steps.splice(1,steps.length-1,...steps.slice(1).map((s,i)=>`${'①②③④⑤⑥⑦⑧'[i]} ${s}`));
   steps.push(`✅ 정답: ${irOpShowR(ansF,mode)}`);
   // 보기: 정답·부호 바꾼 정답 + 흔한 실수 하나·그 부호 바꾼 것(부호만 보고 찍을 수 없게)
   const ca=irFs(ansF), bad=new Set([ca,irFs(irFneg(ansF))]);
