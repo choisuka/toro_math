@@ -16248,7 +16248,7 @@ function irGenRat1(diff){
       if(rn===0) return null;
       ansF=irF(rn,L);
       question=`${irFO(a)} ${op} ${irFO(b)} = ?`;
-      steps=[`분모가 달라요(${a.d}${irWa(a.d)} ${b.d}) → 최소공배수 ${L}로 통분`];
+      steps=[`분모가 달라요(${a.d}${irWa(a.d)} ${b.d}) → 최소공배수 ${L}${/[0368]$/.test(String(L))?'으로':'로'} 통분`];
       irAsChain(irO(op,irN(a),irN(b)),'rat',steps);
       const nn=op==='+'?a.n+b.n:a.n-b.n;
       mist=[irF(nn,a.d+b.d), irF(nn,L), irFneg(ansF), irF(op==='+'?a.n*m1-b.n*m2:a.n*m1+b.n*m2,L)];
@@ -16954,7 +16954,7 @@ function irStudyOpen(m){
 }
 
 // ── 개념 공부 · 정수의 계산 카드 (2026-12-27 원장님 승인 초안) ──
-const IRC_TABS=['① 괄호가 있는 식','② 괄호가 없는 식','③ 곱셈과 나눗셈','🔑 원리'];
+const IRC_TABS=['① 괄호가 있는 식','② 괄호가 없는 식','③ 곱셈과 나눗셈','④ 거듭제곱','🔑 원리'];
 function ircN(n){ return n<0?'−'+(-n):String(n); }
 function ircRand(lo,hi){ return lo+Math.floor(Math.random()*(hi-lo+1)); }
 function ircPair(lo,hi){ const a=ircRand(lo,hi); let b; do{ b=ircRand(lo,hi); }while(b===a); return [a,b]; }
@@ -17109,6 +17109,7 @@ ${ircPractice('괄호 없는 식과 괄호가 하나 남은 식을 섞어 냅니
 ${ircPractice('곱셈 4가지, 나눗셈 4가지, 세 수의 곱셈 중 하나를 골라 다른 수로 한 문제를 냅니다. 머릿속으로 풀어 본 뒤 [풀이 보기]로 확인하세요.')}
 <div class="irc-note">📘 교과서에서는 이 내용을 「유리수의 곱셈과 나눗셈」에서 배웁니다. 분수와 소수도 부호를 정하는 방법은 똑같습니다.</div>
 </div>`;
+  if(i===3) return ircPowCard();
   return `<div class="irc-title">🔑 원리: 왜 (−)×(−) = + 일까?</div><div class="irc-sub">분배법칙을 지키면 답이 하나로 정해진다</div>
 <div id="irc-rest">
 <div class="irc-h">💡 음수는 눈에 보이는 수가 아니다</div>
@@ -17167,11 +17168,59 @@ function ircNewQ(){
       `2단계: ${ircStep2(r.x,r.y)}`, `답: <b class="irc-m">${ircN(r.ans)}</b>`]};
   } else if(ircIdx===2){
     q=ircMulQ();
+  } else if(ircIdx===3){
+    q=ircPowQ();
   } else return; // 원리 카드는 이해에 집중: 확인 질문 없음
   ircQ=q;
   document.getElementById('irc-prob').innerHTML=q.q;
   const s=document.getElementById('irc-sol'); s.style.display='none'; s.innerHTML=q.sol.join('<br>');
   document.getElementById('irc-sol-btn').style.display='';
+}
+// 카드 ④ 거듭제곱의 부호: f 모양 — 'p'=(−a)ⁿ, 'n'=−aⁿ, 'np'=−(−a)ⁿ
+function ircPowRow(f,a,n){
+  const sup=`<sup>${n}</sup>`, mul=Array(n).fill(a).join(' × '), m=Math.pow(a,n), even=n%2===0;
+  if(f==='p') return {q:`(−${a})${sup}`, s1:`음수 ${n}개(${even?'짝수':'홀수'}) → ${even?'+':'−'}`, s2:`${mul} = ${m}`, ans:even?m:-m};
+  if(f==='n') return {q:`−${a}${sup}`, s1:`${a}${sup}을 먼저, 그다음 앞의 − → −`, s2:`${mul} = ${m}`, ans:-m};
+  return {q:`−(−${a})${sup}`, s1:`(−${a})${sup} = ${ircN(even?m:-m)}, 앞의 −는 반대로 → ${even?'−':'+'}`, s2:`${mul} = ${m}`, ans:even?-m:m};
+}
+function ircPowEx(){
+  return [['p',2,2],['p',2,3],['p',2,4],['n',2,4],['p',3,2],['n',3,2],['np',3,2],['np',3,3]].map(([f,a,n])=>{ const r=ircPowRow(f,a,n);
+    return `<tr><td class="irc-m">${r.q}</td><td>${r.s1}</td><td class="irc-m">${r.s2}</td><td class="irc-m" data-l="답">${ircN(r.ans)}</td></tr>`; });
+}
+function ircPowCard(){
+  return `<div class="irc-title">④ 거듭제곱의 부호</div><div class="irc-sub">(−3)²과 −3²처럼 비슷하게 생긴 식</div>
+<div id="irc-rest">
+<div class="irc-h">💡 왜 그럴까?</div>
+<p class="irc-p">거듭제곱은 <b>같은 수를 여러 번 곱한 것</b>입니다. 그래서 부호는 <b>카드 ③의 규칙</b>(음수가 짝수 개면 +, 홀수 개면 −) 그대로입니다.</p>
+${ircrT(['식','곱셈으로 쓰면','음수의 개수','값'],[
+ '<tr><td class="irc-m">(−2)<sup>2</sup></td><td class="irc-m">(−2) × (−2)</td><td>2개(짝수) → +</td><td class="irc-m" data-l="값">4</td></tr>',
+ '<tr><td class="irc-m">(−2)<sup>3</sup></td><td class="irc-m">(−2) × (−2) × (−2)</td><td>3개(홀수) → −</td><td class="irc-m" data-l="값">−8</td></tr>',
+ '<tr><td class="irc-m">(−2)<sup>4</sup></td><td class="irc-m">(−2) × (−2) × (−2) × (−2)</td><td>4개(짝수) → +</td><td class="irc-m" data-l="값">16</td></tr>'])}
+<div class="irc-warn"><b>⚠️ 가장 헷갈리는 곳: 괄호가 있느냐 없느냐</b>
+${ircrT(['식','몇 번 곱하는 수','계산','값'],[
+ '<tr><td class="irc-m">(−3)<sup>2</sup></td><td>괄호 안의 <b>−3</b></td><td class="irc-m">(−3) × (−3)</td><td class="irc-m" data-l="값">9</td></tr>',
+ '<tr><td class="irc-m">−3<sup>2</sup></td><td><b>3</b>만 (−는 앞에 그대로)</td><td class="irc-m">−(3 × 3)</td><td class="irc-m" data-l="값">−9</td></tr>'])}
+지수는 <b>바로 앞의 수(또는 괄호)</b>에만 붙습니다. 괄호가 없으면 거듭제곱을 먼저 하고, −는 마지막에 붙입니다.</div>
+<div class="irc-h">📏 규칙</div>
+${ircT(['경우','규칙'],[
+ '<tr><td style="white-space:nowrap"><b>양수</b>의 거듭제곱</td><td>항상 +</td></tr>',
+ '<tr><td style="white-space:nowrap"><b>음수</b>의 거듭제곱</td><td>지수가 <b>짝수</b>이면 +, <b>홀수</b>이면 −</td></tr>',
+ '<tr><td style="white-space:nowrap"><b>−a<sup>n</sup></b> 모양</td><td>a<sup>n</sup>을 먼저 계산하고, 앞의 −를 붙입니다</td></tr>'])}
+<div class="irc-h">✏️ 예시 8개</div>
+${ircrT(['식','1단계 부호','2단계 계산','답'],ircPowEx())}
+<div class="irc-key">🔍 <b>발견:</b> 2단계 칸은 괄호가 있든 없든 <b>똑같습니다</b>(2 × 2 × 2 × 2 = 16, 3 × 3 = 9). 답이 달라지는 것은 1단계의 <b>부호</b>뿐입니다.</div>
+${ircPractice('(−a)ⁿ, −aⁿ, −(−a)ⁿ 모양 중 하나를 냅니다. 머릿속으로 풀어 본 뒤 [풀이 보기]로 확인하세요.')}
+<div class="irc-note">📘 교과서에서는 「세 개 이상의 수의 곱셈」 다음에 「거듭제곱의 부호」로 배웁니다.</div>
+</div>`;
+}
+function ircPowQ(){
+  const f=['p','p','n','n','np'][ircRand(0,4)], a=f==='p'&&Math.random()<.25?1:ircRand(2,3);
+  const n=a===1?ircRand(2,9):a===2?ircRand(2,5):ircRand(2,3), r=ircPowRow(f,a,n), sup=`<sup>${n}</sup>`, m=Math.pow(a,n), even=n%2===0;
+  let sol;
+  if(f==='p') sol=[`1단계 부호: 괄호 안의 −${a}${/[013678]$/.test(String(a))?'을':'를'} ${n}번 곱함 → 음수 ${n}개(${even?'짝수':'홀수'}) → ${even?'+':'−'}`, `2단계 계산: ${r.s2}`];
+  else if(f==='n') sol=[`괄호가 없으므로 ${a}${sup}을 먼저: ${r.s2}`, `앞의 −를 붙이면 ${ircN(-m)}`];
+  else sol=[`(−${a})${sup} 먼저: 음수 ${n}개(${even?'짝수':'홀수'}) → ${ircN(even?m:-m)}`, `앞의 −는 반대로 → ${ircN(r.ans)}`];
+  return {q:`${r.q} = ?`, sol:[...sol, `답: <b class="irc-m">${ircN(r.ans)}</b>`]};
 }
 // 카드 ③ 확인 질문: 곱셈·나눗셈·세 수의 곱셈 중 하나
 function ircSgnN(n){ return `(${n<0?'−':'+'}${Math.abs(n)})`; }
