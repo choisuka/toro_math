@@ -554,6 +554,33 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 .irc-prob{font-size:1.35em;text-align:center;margin:.6em 0;color:#111}
 .irc-sol{display:none;font-size:.95em;color:#222;line-height:1.8;background:#eef3fc;border-radius:8px;padding:.65em .9em;margin-top:.5em}
 .irc-old{margin-top:1.4rem}
+/* 원리 훈련 */
+.ir-pt-entry{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:.8rem;margin-bottom:.9rem;border-radius:14px;border:2px solid rgba(251,191,36,.55);background:rgba(251,191,36,.12);color:#fde68a;font-family:inherit;font-size:1rem;font-weight:800;cursor:pointer}
+.ir-pt-entry span{font-size:.75rem;font-weight:600;color:#fcd34d}
+.pt{width:100%;margin:0 auto 40px}
+.pt-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pt-head h2{font-size:1.15rem;color:#fbbf24;margin:0}
+.pt-score{font-size:.9rem;color:#a7f3d0}
+.pt-stages{display:flex;gap:6px;margin-bottom:14px}
+.pt-st{flex:1;padding:7px 2px;border-radius:10px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#94a3b8;font:700 .78rem inherit;font-family:inherit;cursor:pointer;line-height:1.3}
+.pt-st.on{border-color:#60a5fa;color:#fff;background:rgba(96,165,250,.2)}
+.pt-st.done{border-color:#34d399;color:#a7f3d0}
+.pt-box{background:rgba(255,255,255,.06);border:2px solid rgba(167,139,250,.35);border-radius:18px;padding:18px 16px 20px;text-align:center}
+.pt-name{font-size:.85rem;color:#c4b5fd;margin-bottom:4px}
+.pt-dots{display:flex;justify-content:center;gap:6px;margin:4px 0 12px}
+.pt-dot{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.18)}
+.pt-dot.ok{background:#34d399}.pt-dot.ng{background:#f87171}.pt-dot.now{outline:2px solid #fbbf24}
+.pt-expr{font-family:'Cambria Math','Times New Roman',serif;font-size:1.9rem;color:#fff;margin:6px 0 4px;white-space:nowrap}
+.pt-q{font-size:1.05rem;color:#fde68a;font-weight:700;margin:6px 0 14px}
+.pt-ch{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pt-btn{min-width:110px;padding:14px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-family:'Cambria Math','Malgun Gothic',serif;font-size:1.35rem;cursor:pointer}
+.pt-btn.right{border-color:#34d399;background:rgba(52,211,153,.25)}
+.pt-btn.wrong{border-color:#f87171;background:rgba(248,113,113,.25)}
+.pt-fb{min-height:3.2em;margin-top:14px;font-size:.95rem;line-height:1.6}
+.pt-fb.ok{color:#6ee7b7}.pt-fb.ng{color:#fca5a5}
+.pt-rule{display:inline-block;margin-top:6px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);color:#fde68a;border-radius:10px;padding:6px 10px}
+.pt-next{margin-top:12px;padding:10px 22px;border-radius:12px;border:0;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font:800 1rem inherit;font-family:inherit;cursor:pointer}
+.pt-end h3{color:#fbbf24;margin:.3em 0}
 .ir-concept-box .irc-t{background:rgba(0,0,0,.18);color:#e2e8f0;font-size:.8rem;font-family:'Nanum Gothic',sans-serif;margin:.4rem 0 .8rem}
 .ir-concept-box .irc-t th,.ir-concept-box .irc-t td{border-color:rgba(255,255,255,.15)}
 .ir-concept-box .irc-t th{background:rgba(167,139,250,.18);color:#ddd6fe}
@@ -1215,6 +1242,21 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
   </div>
 </div>
 
+<div id="ir-pt" class="screen">
+  <div style="width:100%;max-width:620px">
+    <div class="nav-bar" style="max-width:620px">
+      <button class="nav-back" onclick="clearTimeout(irPt.to);goBack()">← 뒤로</button>
+      <h2 style="flex:1;font-family:'Jua',sans-serif;font-size:.95rem;text-align:center;color:#93c5fd">🧩 원리 훈련</h2>
+      <div style="width:60px"></div>
+    </div>
+    <div class="pt">
+      <div class="pt-head"><h2>단계를 골라 시작</h2><div class="pt-score" id="pt-score"></div></div>
+      <div class="pt-stages" id="pt-stages"></div>
+      <div class="pt-box" id="pt-box"></div>
+    </div>
+  </div>
+</div>
+
 <div id="ir-menu" class="screen">
   <div style="width:100%;max-width:620px">
     <div class="nav-bar" style="max-width:620px">
@@ -1223,6 +1265,7 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
       <div style="width:60px"></div>
     </div>
     <div class="ir-card">
+      <button class="ir-pt-entry" onclick="irPtOpen()">🧩 원리 훈련<span>게임 전에 규칙 익히기 · 5단계</span></button>
       <div class="ir-sec-label">📚 학습 유형</div>
       <div class="ir-grid2" style="margin-bottom:.85rem">
         <button class="ir-sel-btn" id="ir-btn-int" onclick="irPickMode('int')">
@@ -16707,8 +16750,9 @@ function irCheckAns(idx){
     const cbtn=q.choices.findIndex(c=>c===q.answer);
     if(cbtn>=0) document.getElementById('ir-ab'+cbtn).classList.add('correct');
     const fb=document.getElementById('ir-feedback');
-    fb.className='ir-feedback ng'; fb.textContent='❌ 틀렸어요. 풀이를 확인해봐요!';
-    irShowExplanation(q, false);
+    fb.className='ir-feedback ng'; fb.textContent='❌ 틀렸어요. 초록색이 정답이에요.';
+    // 풀이 창은 띄우지 않는다: 정답만 보여 주고 다음 문제로 (원리는 원리 훈련에서)
+    irS.nextTO=setTimeout(()=>irNextQ(),1800);
   }
 }
 
@@ -16722,8 +16766,8 @@ function irTimeUp(){
   const cbtn=q.choices.findIndex(c=>c===q.answer);
   if(cbtn>=0) document.getElementById('ir-ab'+cbtn).classList.add('correct');
   const fb=document.getElementById('ir-feedback');
-  fb.className='ir-feedback ng'; fb.textContent='⏰ 시간 초과!';
-  irShowExplanation(q, true);
+  fb.className='ir-feedback ng'; fb.textContent='⏰ 시간 초과! 초록색이 정답이에요.';
+  irS.nextTO=setTimeout(()=>irNextQ(),1800);
 }
 
 function irDisableAnswers(){
@@ -16832,6 +16876,64 @@ function irCloseHint(){
 }
 
 function irGoMenu(){ showScreen('ir-menu'); }
+// ── 원리 훈련: 계산 게임 전에 규칙 하나씩 고르기 (5단계 × 5문제, 계산 없음) ──
+const irPtR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const irPtS=()=>Math.random()<.5?1:-1;
+const irPtN=v=>v<0?'−'+(-v):String(v);
+const irPtP=v=>`(${v<0?'−':'+'}${Math.abs(v)})`;           // 괄호 있는 수
+const irPtW=v=>v<0?`(−${-v})`:String(v);                    // 음수만 괄호
+const irPtShuf=a=>a.sort(()=>Math.random()-.5);
+const irPtOps=(x,y)=>`${irPtN(x)} ${y<0?'−':'+'} ${Math.abs(y)}`; // 괄호를 푼 식
+function irPtPair(){ const a=irPtR(1,9); let b; do{b=irPtR(1,9);}while(b===a); return [a,b]; }
+const IR_PT=[
+ {name:'1단계 · 괄호 풀기', tab:'괄호<br>풀기', q:'괄호를 풀면?',
+  rule:'괄호 앞의 부호와 괄호 안의 부호가 <b>같으면 +</b>, <b>다르면 −</b>',
+  gen(){ const [a,b]=irPtPair(), x=irPtS()*a, op=Math.random()<.5?'+':'−', y=irPtS()*b, yy=(op==='+'?1:-1)*y;
+    return {e:`${irPtP(x)} ${op} ${irPtP(y)}`, ans:irPtOps(x,yy), ch:irPtShuf([irPtOps(x,yy),irPtOps(x,-yy)])}; }},
+ {name:'2단계 · 괄호 없는 식의 부호', tab:'괄호<br>없는 식', q:'답의 부호는?',
+  rule:'같은 부호는 덧셈 → <b>두 수의 부호</b> / 다른 부호는 뺄셈 → <b>절댓값이 큰 수의 부호</b>',
+  gen(){ const [a,b]=irPtPair(), k=irPtR(0,5), x=[a,-a,-a,a,-a,-a][k];
+    const e=[`${a} − ${b}`,`−${a} − ${b}`,`−${a} + ${b}`,`${a} − (−${b})`,`−${a} − (−${b})`,`−${a} + (−${b})`][k];
+    const v=[a-b,-a-b,-a+b,a+b,-a+b,-a-b][k];
+    return {e, ans:v<0?'−':'+', ch:['+','−']}; }},
+ {name:'3단계 · 곱셈·나눗셈의 부호', tab:'곱셈<br>나눗셈', q:'답의 부호는?',
+  rule:'음수가 <b>짝수 개면 +</b>, <b>홀수 개면 −</b> (나눗셈도 같음)',
+  gen(){ const n=Math.random()<.5?2:3, v=Array.from({length:n},()=>irPtS()*irPtR(1,9)), o=v.slice(1).map(()=>Math.random()<.6?'×':'÷');
+    const neg=v.filter(t=>t<0).length; return {e:v.map((t,i)=>(i?` ${o[i-1]} `:'')+irPtW(t)).join(''), ans:neg%2?'−':'+', ch:['+','−']}; }},
+ {name:'4단계 · 계산 순서', tab:'계산<br>순서', q:'먼저 계산할 곳은?',
+  rule:'<b>괄호</b> → <b>× ÷</b> → <b>+ −</b> 순서',
+  gen(){ const a=irPtR(1,9),b=irPtS()*irPtR(2,9),c=irPtS()*irPtR(2,9),pm=Math.random()<.5?'+':'−',md=Math.random()<.5?'×':'÷', k=irPtR(0,2);
+    if(k===0) return {e:`${a} ${pm} ${irPtW(b)} ${md} ${irPtW(c)}`, ans:`${irPtW(b)} ${md} ${irPtW(c)}`, ch:irPtShuf([`${a} ${pm} ${irPtW(b)}`,`${irPtW(b)} ${md} ${irPtW(c)}`])};
+    if(k===1) return {e:`${irPtW(b)} ${md} ${irPtW(c)} ${pm} ${a}`, ans:`${irPtW(b)} ${md} ${irPtW(c)}`, ch:irPtShuf([`${irPtW(b)} ${md} ${irPtW(c)}`,`${irPtW(c)} ${pm} ${a}`])};
+    const L=c<0?'{':'(', Rr=c<0?'}':')'; return {e:`${irPtW(b)} ${md} ${L}${a} ${pm} ${irPtW(c)}${Rr}`, ans:`${a} ${pm} ${irPtW(c)}`, ch:irPtShuf([`${irPtW(b)} ${md} ${a}`,`${a} ${pm} ${irPtW(c)}`])}; }},
+ {name:'5단계 · 거듭제곱의 부호', tab:'거듭<br>제곱', q:'값은?',
+  rule:'<b>(−3)²</b> = (−3)×(−3) = 9 &nbsp;/&nbsp; <b>−3²</b> = −(3×3) = −9',
+  gen(){ const a=irPtR(2,4), e=a===4?2:irPtR(2,3), br=Math.random()<.5, v=br?Math.pow(-a,e):-Math.pow(a,e);
+    return {e:br?`(−${a})<sup>${e}</sup>`:`−${a}<sup>${e}</sup>`, ans:irPtN(v), ch:irPtShuf([irPtN(v),irPtN(-v)])}; }}
+];
+const irPt={st:0,qi:0,cur:null,marks:[],done:new Set(),score:0,lock:false};
+function irPtTabs(){ document.getElementById('pt-stages').innerHTML=IR_PT.map((p,i)=>`<button class="pt-st${i===irPt.st?' on':''}${irPt.done.has(i)?' done':''}" onclick="irPtGo(${i})">${i+1}<br>${p.tab}</button>`).join('');
+  document.getElementById('pt-score').textContent=`⭐ ${irPt.score}`; }
+function irPtGo(i){ irPt.st=i; irPt.qi=0; irPt.marks=[]; irPtTabs(); irPtLoad(); }
+function irPtLoad(){ irPt.lock=false; irPt.cur=IR_PT[irPt.st].gen(); const p=IR_PT[irPt.st];
+  document.getElementById('pt-box').innerHTML=`<div class="pt-name">${p.name}</div>
+  <div class="pt-dots">${[0,1,2,3,4].map(k=>`<span class="pt-dot${irPt.marks[k]?' '+irPt.marks[k]:''}${k===irPt.qi?' now':''}"></span>`).join('')}</div>
+  <div class="pt-expr">${irPt.cur.e}</div><div class="pt-q">${p.q}</div>
+  <div class="pt-ch">${irPt.cur.ch.map((c,k)=>`<button class="pt-btn" data-v="${c}" onclick="irPtPick(this)">${c}</button>`).join('')}</div>
+  <div class="pt-fb" id="pt-fb"></div>`; }
+function irPtPick(el){ if(irPt.lock) return; irPt.lock=true;
+  const ok=el.dataset.v===irPt.cur.ans, fb=document.getElementById('pt-fb');
+  document.querySelectorAll('.pt-btn').forEach(b=>{ if(b.dataset.v===irPt.cur.ans) b.classList.add('right'); });
+  irPt.marks[irPt.qi]=ok?'ok':'ng';
+  if(ok){ el.classList.add('right'); irPt.score+=10; irPtTabs(); fb.className='pt-fb ok'; fb.innerHTML='✅ 맞아요!'; irPt.to=setTimeout(irPtNext,700); }
+  else{ el.classList.add('wrong'); fb.className='pt-fb ng'; fb.innerHTML=`❌ 초록색이 정답이에요.<br><span class="pt-rule">${IR_PT[irPt.st].rule}</span><br><button class="pt-next" onclick="irPtNext()">다음 →</button>`; }
+}
+function irPtNext(){ irPt.qi++; if(irPt.qi<5) return irPtLoad();
+  const okN=irPt.marks.filter(m=>m==='ok').length; irPt.done.add(irPt.st); irPtTabs();
+  const last=irPt.st===IR_PT.length-1;
+  document.getElementById('pt-box').innerHTML=`<div class="pt-end"><h3>${IR_PT[irPt.st].name} 끝!</h3><p>5문제 중 <b>${okN}</b>문제 맞힘</p>
+  <button class="pt-next" onclick="irPtGo(${irPt.st})">🔄 한 번 더</button> ${last?`<button class="pt-next" onclick="goBack()">🎮 계산 게임으로</button>`:`<button class="pt-next" onclick="irPtGo(${irPt.st+1})">다음 단계 →</button>`}</div>`; }
+function irPtOpen(){ clearTimeout(irPt.to); irPt.done=new Set(); irPt.score=0; showScreen('ir-pt'); irPtGo(0); window.scrollTo(0,0); }
 // 개념 공부: 게임 화면 아래에 있던 개념 상자·팁 문장을 그대로 모아 보여 준다 (정수는 새 카드 세 장을 앞에)
 function irStudyOpen(m){
   const order=['easy','medium','hard','addsub','muldiv','mix','mixhard'];
