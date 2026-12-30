@@ -684,6 +684,81 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 .ir-mistake-item{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:12px;padding:.75rem 1rem;font-size:.83rem;color:#cbd5e1}
 .ir-mistake-item .ir-mq{font-weight:700;color:#fca5a5;margin-bottom:.2rem}
 .ir-mistake-item .ir-ma{color:#94a3b8}
+/* 연산 게임 밝은 화면: 개념 카드와 같은 종이색·파란 글씨 */
+#ir-menu.screen,#ir-game.screen,#ir-result.screen,#ir-pt.screen{background:#f4f4f0;color:#222;font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+:is(#ir-menu,#ir-game,#ir-result,#ir-pt) .nav-back{background:#fff;color:#1d4fa8;border:1.5px solid #c9d3e6}
+:is(#ir-menu,#ir-pt) .nav-bar h2{color:#1d4fa8 !important}
+:is(#ir-menu,#ir-result) .ir-card{background:#fff;border:1px solid #dde3ee;box-shadow:0 2px 10px rgba(30,60,120,.06);backdrop-filter:none}
+#ir-menu .ir-sec-label{color:#5b6b8a}
+#ir-menu .ir-sel-btn{border-color:#d6dbe6;background:#fafbfd;color:#334155}
+#ir-menu .ir-sel-btn:hover{border-color:#3b6fd8;background:#eef3fc;color:#1d4fa8}
+#ir-menu .ir-sel-btn.active{border-color:#3b6fd8;background:#e3ecfc;color:#1d4fa8;box-shadow:0 0 0 3px rgba(59,111,216,.15)}
+#ir-menu .ir-sel-btn .ir-sub{color:#64748b}
+#ir-menu .ir-pt-entry{background:#fff7d6;border-color:#e0a800;color:#6b4e00}
+#ir-menu .ir-pt-entry span{color:#8a6d00}
+#ir-menu .ir-start-btn{background:#3b6fd8;box-shadow:0 4px 14px rgba(59,111,216,.3)}
+#ir-menu .ir-start-btn:disabled{background:#cbd5e1;color:#fff;box-shadow:none}
+#ir-game .ir-prog-bar,#ir-game .ir-timer-bar{background:#e2e8f0}
+#ir-game .ir-prog-fill{background:#3b6fd8}
+#ir-game .ir-prog-label,#ir-game .ir-timer-num{color:#64748b}
+#ir-game .ir-streak-badge{background:#ffedd5;border-color:#fdba74;color:#c2410c}
+#ir-game .ir-quit-btn{background:#fff;border-color:#cbd5e1;color:#475569}
+#ir-game .ir-prob-card{background:#fff;border:2px solid #c9d6ee;box-shadow:0 4px 18px rgba(30,60,120,.08)}
+#ir-game .ir-prob-label{color:#3b6fd8}
+#ir-game .ir-prob-expr{color:#1e293b;text-shadow:none;font-family:'Cambria Math','Times New Roman',serif;font-weight:700}
+@media(max-width:480px){#ir-game .ir-prob-expr{font-size:2.1rem;line-height:1.9}}
+#ir-game .ir-hint-btn{background:#fff7d6;border-color:#e0a800;color:#6b4e00}
+#ir-game .ir-calc-btn{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1}
+#ir-game .ir-ans-btn{background:#fff;border-color:#d6dbe6;color:#1e293b;font-family:'Cambria Math','Times New Roman',serif}
+#ir-game .ir-ans-btn:hover:not(:disabled){border-color:#3b6fd8;background:#eef3fc}
+#ir-game .ir-ans-btn.correct{border-color:#16a34a !important;background:#dcfce7 !important;color:#166534 !important}
+#ir-game .ir-ans-btn.wrong{border-color:#dc2626 !important;background:#fee2e2 !important;color:#991b1b !important}
+#ir-game .ir-feedback.ok{color:#15803d}
+#ir-game .ir-feedback.ng{color:#dc2626}
+#ir-game .ir-calc{background:#fff;border-color:#93c5fd;box-shadow:0 8px 30px rgba(30,60,120,.18)}
+#ir-game .ir-calc-head{color:#1d4fa8}
+#ir-game .ir-calc-keys button{background:#eef2f7;color:#1e293b}
+#ir-game .ir-calc-keys button.op{background:#e0ecfb;color:#1d4fa8}
+#ir-game .ir-calc-keys button.eq{background:#3b6fd8;color:#fff}
+#ir-result .ir-result-score{background:#fff;border:2px solid #c9d6ee}
+#ir-result .ir-result-score .ir-num{color:#1d4fa8}
+#ir-result .ir-result-score .ir-lbl{color:#64748b}
+#ir-result .ir-result-msg{color:#1e293b}
+#ir-result .ir-result-stats .ir-stat{background:#fff;border-color:#dde3ee}
+#ir-result .ir-result-stats .ir-v{color:#1d4fa8}
+#ir-result .ir-result-stats .ir-k{color:#64748b}
+#ir-result .ir-mistake-item{background:#fef2f2;border-color:#fecaca;color:#334155}
+#ir-result .ir-mistake-item .ir-mq{color:#b91c1c}
+#ir-result .ir-mistake-item .ir-ma{color:#475569}
+#ir-result .ir-btn-main{background:#fff;color:#1d4fa8;border-color:#3b6fd8}
+#ir-result .ir-btn-retry{background:#3b6fd8}
+#ir-pt .pt-head h2{color:#1d4fa8}
+#ir-pt .pt-score{color:#15803d}
+#ir-pt .pt-st{background:#fff;border-color:#d6dbe6;color:#64748b}
+#ir-pt .pt-st.on{border-color:#3b6fd8;background:#eef3fc;color:#1d4fa8}
+#ir-pt .pt-st.done{border-color:#16a34a;color:#15803d}
+#ir-pt .pt-box{background:#fff;border-color:#c9d6ee;box-shadow:0 4px 18px rgba(30,60,120,.08)}
+#ir-pt .pt-name{color:#5b6b8a}
+#ir-pt .pt-dot{background:#e2e8f0}
+#ir-pt .pt-dot.ok{background:#16a34a}
+#ir-pt .pt-dot.ng{background:#dc2626}
+#ir-pt .pt-dot.now{outline-color:#e0a800}
+#ir-pt .pt-expr{color:#1e293b}
+#ir-pt .pt-q{color:#b45309}
+#ir-pt .pt-btn{background:#fafbfd;border-color:#d6dbe6;color:#1e293b}
+#ir-pt .pt-btn.right{border-color:#16a34a;background:#dcfce7;color:#166534}
+#ir-pt .pt-btn.wrong{border-color:#dc2626;background:#fee2e2;color:#991b1b}
+#ir-pt .pt-fb.ok{color:#15803d}
+#ir-pt .pt-fb.ng{color:#b91c1c}
+#ir-pt .pt-rule{background:#fff7d6;border-color:#e0a800;color:#4a3700}
+#ir-pt .pt-next{background:#3b6fd8}
+#ir-pt .pt-end h3{color:#1d4fa8}
+#ir-hint-overlay{background:rgba(15,23,42,.45)}
+#ir-hint-overlay .ir-hint-modal{background:#fffdf5;border-color:#e0a800;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+#ir-hint-overlay .ir-hint-title{color:#b45309}
+#ir-hint-overlay .ir-hint-tip{background:#fff7d6;border-color:#f1d78a;color:#4a3700}
+#ir-hint-overlay .ir-hint-rules li{background:#fffbeb;color:#3d3200;border-left-color:#e0a800}
+#ir-hint-overlay .ir-hint-close{background:#3b6fd8;color:#fff}
 .ir-abs-entry-btn{width:100%;padding:.85rem;margin-bottom:.85rem;border:2px solid rgba(45,212,191,.4);border-radius:14px;background:rgba(45,212,191,.08);color:#5eead4;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s}
 .ir-abs-entry-btn:hover{background:rgba(45,212,191,.16);transform:translateY(-2px)}
 .ir-abs-wrap{width:100%;max-width:620px;margin:0 auto}
