@@ -572,6 +572,7 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 .pt-dot{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.18)}
 .pt-dot.ok{background:#34d399}.pt-dot.ng{background:#f87171}.pt-dot.now{outline:2px solid #fbbf24}
 .pt-expr{font-family:'Cambria Math','Times New Roman',serif;font-size:1.9rem;color:#fff;margin:6px 0 4px;white-space:nowrap}
+.pt-cond{font-family:'Malgun Gothic',sans-serif;font-size:.85rem;font-weight:700;margin-bottom:2px}
 .pt-q{font-size:1.05rem;color:#fde68a;font-weight:700;margin:6px 0 14px}
 .pt-ch{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .pt-btn{min-width:110px;padding:14px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-family:'Cambria Math','Malgun Gothic',serif;font-size:1.35rem;cursor:pointer}
@@ -744,6 +745,7 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 #ir-pt .pt-dot.ng{background:#dc2626}
 #ir-pt .pt-dot.now{outline-color:#e0a800}
 #ir-pt .pt-expr{color:#1e293b}
+#ir-pt .pt-cond{color:#5b6b8a}
 #ir-pt .pt-q{color:#b45309}
 #ir-pt .pt-btn{background:#fafbfd;border-color:#d6dbe6;color:#1e293b}
 #ir-pt .pt-btn.right{border-color:#16a34a;background:#dcfce7;color:#166534}
@@ -1349,7 +1351,7 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
       <div style="width:60px"></div>
     </div>
     <div class="ir-card">
-      <button class="ir-pt-entry" onclick="irPtOpen()">🧩 원리 훈련<span>게임 전에 규칙 익히기 · 5단계 × 10문제</span></button>
+      <button class="ir-pt-entry" onclick="irPtOpen()">🧩 원리 훈련<span>게임 전에 규칙 익히기 · 7단계 × 10문제</span></button>
       <div class="ir-sec-label">📚 학습 유형</div>
       <div class="ir-grid2" style="margin-bottom:.85rem">
         <button class="ir-sel-btn" id="ir-btn-int" onclick="irPickMode('int')">
@@ -16960,7 +16962,7 @@ function irCloseHint(){
 }
 
 function irGoMenu(){ showScreen('ir-menu'); }
-// ── 원리 훈련: 계산 게임 전에 규칙 하나씩 고르기 (5단계 × 10문제, 계산 없음) ──
+// ── 원리 훈련: 계산 게임 전에 규칙 하나씩 고르기 (7단계 × 10문제, 계산 없음) ──
 const irPtR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const irPtS=()=>Math.random()<.5?1:-1;
 const irPtN=v=>v<0?'−'+(-v):String(v);
@@ -17000,7 +17002,23 @@ const IR_PT=[
     if(k===5){ const n=irPtR(10,99); return {e:`(−1)${sup(n)}`, ans:n%2?'−':'+', ch:['+','−']}; }
     const n=k===0||k===3?ev:k===1||k===4?od:irPtR(2,9);
     const e=k<2?`(−${a})${sup(n)}`:k===2?`−${a}${sup(n)}`:`−(−${a})${sup(n)}`;
-    return {e, ans:k===0||k===4?'+':'−', ch:['+','−']}; }}
+    return {e, ans:k===0||k===4?'+':'−', ch:['+','−']}; }},
+ {name:'6단계 · 짝수와 홀수', tab:'짝수<br>홀수', q:'짝수일까, 홀수일까?',
+  rule:'2 × (자연수)는 <b>짝수</b> / 짝수에 <b>짝수</b>를 더하면 짝수, <b>홀수</b>를 더하거나 빼면 홀수',
+  // 0 n 자연수·짝수 꼴 · 1 n 자연수·홀수 꼴 · 2 n이 짝수 · 3 n이 홀수
+  types:4, gen(k){ const N='<i>n</i>', x=t=>t.replace(/n/g,N).replace(/-/g,'−'), c=w=>`<div class="pt-cond">${N}이 ${w}일 때</div>`;
+    if(k<2){ const t=k===0?['2n','4n','6n','2n+2','4n+2','2n+4'][irPtR(0,5)]:['2n-1','2n+1','2n+3','4n+1','4n-1','6n+1'][irPtR(0,5)];
+      return {e:c('자연수')+x(t), ans:k===0?'짝수':'홀수', ch:['짝수','홀수']}; }
+    const d=irPtR(1,4), ev=k===2?d%2===0:d%2===1;
+    return {e:c(k===2?'짝수':'홀수')+x('n+'+d), ans:ev?'짝수':'홀수', ch:['짝수','홀수']}; }},
+ {name:'7단계 · 지수가 문자인 거듭제곱', tab:'지수<br>문자', q:'값은?',
+  rule:'지수가 <b>짝수</b>면 <span style="white-space:nowrap">(−1)<sup>짝수</sup> = <b>1</b></span>, <b>홀수</b>면 <span style="white-space:nowrap">(−1)<sup>홀수</sup> = <b>−1</b></span>',
+  // 0 지수 짝수 꼴 · 1 지수 홀수 꼴 · 2 n이 짝수 · 3 n이 홀수
+  types:4, gen(k){ const N='<i>n</i>', x=t=>`(−1)<sup>${t.replace(/n/g,N).replace(/-/g,'−')}</sup>`, c=w=>`<div class="pt-cond">${N}이 ${w}일 때</div>`;
+    if(k<2){ const t=k===0?['2n','4n','2n+2','4n+2'][irPtR(0,3)]:['2n-1','2n+1','2n+3','4n+1'][irPtR(0,3)];
+      return {e:c('자연수')+x(t), ans:k===0?'1':'−1', ch:['1','−1']}; }
+    const d=irPtR(1,3), ev=k===2?d%2===0:d%2===1;
+    return {e:c(k===2?'짝수':'홀수')+x('n+'+d), ans:ev?'1':'−1', ch:['1','−1']}; }}
 ];
 const irPt={st:0,qi:0,cur:null,marks:[],deck:[],done:new Set(),score:0,lock:false};
 function irPtTabs(){ document.getElementById('pt-stages').innerHTML=IR_PT.map((p,i)=>`<button class="pt-st${i===irPt.st?' on':''}${irPt.done.has(i)?' done':''}" onclick="irPtGo(${i})">${i+1}<br>${p.tab}</button>`).join('');
@@ -17044,7 +17062,7 @@ function irStudyOpen(m){
 }
 
 // ── 개념 공부 · 정수의 계산 카드 (2026-12-27 원장님 승인 초안) ──
-const IRC_TABS=['① 괄호가 있는 식','② 괄호가 없는 식','③ 곱셈과 나눗셈','④ 거듭제곱','🔑 원리'];
+const IRC_TABS=['① 괄호가 있는 식','② 괄호가 없는 식','③ 곱셈과 나눗셈','④ 거듭제곱','⑤ 지수가 문자인 거듭제곱','🔑 원리'];
 function ircN(n){ return n<0?'−'+(-n):String(n); }
 function ircRand(lo,hi){ return lo+Math.floor(Math.random()*(hi-lo+1)); }
 function ircPair(lo,hi){ const a=ircRand(lo,hi); let b; do{ b=ircRand(lo,hi); }while(b===a); return [a,b]; }
@@ -17200,6 +17218,7 @@ ${ircPractice('곱셈 4가지, 나눗셈 4가지, 세 수의 곱셈 중 하나�
 <div class="irc-note">📘 교과서에서는 이 내용을 「유리수의 곱셈과 나눗셈」에서 배웁니다. 분수와 소수도 부호를 정하는 방법은 똑같습니다.</div>
 </div>`;
   if(i===3) return ircPowCard();
+  if(i===4) return ircOddCard();
   return `<div class="irc-title">🔑 원리: 왜 (−)×(−) = + 일까?</div><div class="irc-sub">분배법칙을 지키면 답이 하나로 정해진다</div>
 <div id="irc-rest">
 <div class="irc-h">💡 음수는 눈에 보이는 수가 아니다</div>
@@ -17260,6 +17279,8 @@ function ircNewQ(){
     q=ircMulQ();
   } else if(ircIdx===3){
     q=ircPowQ();
+  } else if(ircIdx===4){
+    q=ircOddQ();
   } else return; // 원리 카드는 이해에 집중: 확인 질문 없음
   ircQ=q;
   document.getElementById('irc-prob').innerHTML=q.q;
@@ -17311,6 +17332,41 @@ function ircPowQ(){
   else if(f==='n') sol=[`괄호가 없으므로 ${a}${sup}을 먼저: ${r.s2}`, `앞의 −를 붙이면 ${ircN(-m)}`];
   else sol=[`(−${a})${sup} 먼저: 음수 ${n}개(${even?'짝수':'홀수'}) → ${ircN(even?m:-m)}`, `앞의 −는 반대로 → ${ircN(r.ans)}`];
   return {q:`${r.q} = ?`, sol:[...sol, `답: <b class="irc-m">${ircN(r.ans)}</b>`]};
+}
+// 카드 ⑤ 지수가 문자인 거듭제곱: 먼저 짝수·홀수를 가린 뒤 (−1)의 거듭제곱 값을 정한다
+const ircNi='<i>n</i>';
+const ircOx=t=>t.replace(/n/g,ircNi);                       // '2n+1' → 2<i>n</i>+1
+const ircOs=t=>ircOx(t).replace(/-/g,'−').replace(/\+/g,'+');
+const ircOm1=t=>`(−1)<sup>${ircOs(t)}</sup>`;
+// [지수 식, n에 1·2·3을 넣었을 때 함수, 짝수인가]
+const IRC_OF=[['2n',n=>2*n,1],['4n',n=>4*n,1],['2n+2',n=>2*n+2,1],['4n+2',n=>4*n+2,1],['2n-1',n=>2*n-1,0],['2n+1',n=>2*n+1,0],['2n+3',n=>2*n+3,0]];
+function ircOddCard(){
+  const r1=IRC_OF.map(([t,f,ev])=>`<tr><td class="irc-m">${ircOs(t)}</td><td class="irc-m">${f(1)}</td><td class="irc-m">${f(2)}</td><td class="irc-m">${f(3)}</td><td data-l="→"><b>${ev?'짝수':'홀수'}</b></td></tr>`);
+  const r2=[['n+1','홀수','2+1=3','짝수','3+1=4'],['n+2','짝수','2+2=4','홀수','3+2=5'],['n+3','홀수','2+3=5','짝수','3+3=6'],['2n','짝수','2×2=4','짝수','2×3=6']]
+    .map(([t,a,x,b,y])=>`<tr><td class="irc-m">${ircOs(t)}</td><td><b>${a}</b> <span class="irc-m">(${x})</span></td><td><b>${b}</b> <span class="irc-m">(${y})</span></td></tr>`);
+  const ex=[['2n',1],['4n',1],['2n+2',1],['4n+2',1],['2n-1',0],['2n+1',0],['2n+3',0]].map(([t,ev])=>`<tr><td class="irc-m">${ircOm1(t)}</td><td>${ircOs(t)}은 ${ev?'짝수':'홀수'}</td><td class="irc-m" data-l="값">${ev?'1':'−1'}</td></tr>`);
+  return `<div class="irc-title">⑤ 지수가 문자인 거듭제곱</div><div class="irc-sub">(−1)<sup>2${ircNi}</sup>, (−1)<sup>2${ircNi}+1</sup>처럼 지수에 문자가 있는 식</div>
+<div id="irc-rest">
+<div class="irc-h">💡 왜 그럴까?</div>
+<p class="irc-p">−1을 여러 번 곱하면 값은 <b>1 아니면 −1</b>입니다. 카드 ④의 규칙대로 지수가 <b>짝수면 1</b>, <b>홀수면 −1</b>. 그래서 지수에 문자가 있어도 <b>지수가 짝수인지 홀수인지</b>만 알면 됩니다.</p>
+<div class="irc-h">1️⃣ 먼저 짝수와 홀수 가리기 (${ircNi}은 자연수)</div>
+${ircT(['지수',`${ircNi}=1`,`${ircNi}=2`,`${ircNi}=3`,'짝수? 홀수?'],r1)}
+<div class="irc-key">2 × (자연수)는 항상 <b>짝수</b> → <span style="white-space:nowrap">2${ircNi}, 4${ircNi}은 짝수</span><br>짝수에 <b>짝수</b>를 더하면 짝수, <b>홀수</b>(1, 3)를 더하거나 빼면 홀수</div>
+<div class="irc-h">2️⃣ ${ircNi}이 짝수 또는 홀수라고 주어질 때</div>
+${ircT(['지수',`${ircNi}이 짝수`,`${ircNi}이 홀수`],r2)}
+<div class="irc-h">✏️ 예시: (−1)의 거듭제곱</div>
+${ircT(['식','지수는','값'],ex)}
+<div class="irc-key">🔍 <b>발견:</b> <span style="white-space:nowrap">(−1)<sup>짝수</sup> = 1</span>, <span style="white-space:nowrap">(−1)<sup>홀수</sup> = −1</span>. 계산은 필요 없고 <b>지수만</b> 보면 됩니다.</div>
+${ircPractice(`${ircNi}이 자연수·짝수·홀수일 때의 (−1)의 거듭제곱을 냅니다. 머릿속으로 풀어 본 뒤 [풀이 보기]로 확인하세요.`)}
+<div class="irc-note">📘 문제집에서는 「지수가 문자로 주어진 거듭제곱의 계산」으로 나옵니다.</div>
+</div>`;
+}
+function ircOddQ(){
+  const k=ircRand(0,2);
+  if(k===0){ const [t,,ev]=IRC_OF[ircRand(0,IRC_OF.length-1)];
+    return {q:`${ircNi}이 자연수일 때, ${ircOm1(t)} = ?`, sol:[`지수 ${ircOs(t)}은 ${ev?'짝수':'홀수'}`, `답: <b class="irc-m">${ev?'1':'−1'}</b>`]}; }
+  const nEven=k===1, d=ircRand(1,3), ev=nEven?d%2===0:d%2===1, t='n+'+d;
+  return {q:`${ircNi}이 ${nEven?'짝수':'홀수'}일 때, ${ircOm1(t)} = ?`, sol:[`${ircNi}이 ${nEven?'짝수':'홀수'}이므로 지수 ${ircOs(t)}은 ${ev?'짝수':'홀수'}`, `답: <b class="irc-m">${ev?'1':'−1'}</b>`]};
 }
 // 카드 ③ 확인 질문: 곱셈·나눗셈·세 수의 곱셈 중 하나
 function ircSgnN(n){ return `(${n<0?'−':'+'}${Math.abs(n)})`; }
