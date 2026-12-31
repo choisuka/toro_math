@@ -711,6 +711,12 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 #ir-game .ir-prob-label{color:#3b6fd8}
 #ir-game .ir-prob-expr{color:#1e293b;text-shadow:none;font-family:'Cambria Math','Times New Roman',serif;font-weight:700}
 @media(max-width:480px){#ir-game .ir-prob-expr{font-size:2.1rem;line-height:1.9}}
+#ir-game .ir-prob-expr.ir-prob-text{display:block;font-size:1.08rem;line-height:1.8;font-family:'Nanum Gothic',sans-serif;font-weight:700;text-align:left;word-break:keep-all}
+#ir-game .ir-prob-expr.ir-prob-text .ir-frac{font-size:.95em}
+#ir-game .ir-abs-list{display:block;text-align:center;font-family:'Cambria Math','Times New Roman',serif;font-size:1.25rem;margin-top:.4rem}
+#ir-game .ir-ans-grid.ir-ans-text .ir-ans-btn{font-family:'Nanum Gothic',sans-serif;font-size:1.05rem;line-height:1.45;padding:.7rem .6rem;word-break:keep-all}
+#ir-game .ir-ans-grid.ir-ans-long{grid-template-columns:1fr}
+#ir-game .ir-ans-grid.ir-ans-long .ir-ans-btn{font-size:.95rem;min-height:52px;justify-content:flex-start;text-align:left}
 #ir-game .ir-hint-btn{background:#fff7d6;border-color:#e0a800;color:#6b4e00}
 #ir-game .ir-calc-btn{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1}
 #ir-game .ir-ans-btn{background:#fff;border-color:#d6dbe6;color:#1e293b;font-family:'Cambria Math','Times New Roman',serif}
@@ -1364,15 +1370,19 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
         <button class="ir-sel-btn" id="ir-btn-rat" onclick="irPickMode('rat')">
           <span class="ir-icon">🔣</span>유리수 연산<div class="ir-sub">분수 + − × ÷</div>
         </button>
+        <button class="ir-sel-btn" id="ir-btn-abs" onclick="irPickMode('abs')" style="grid-column:1/-1">
+          <span class="ir-icon">📏</span>절댓값<div class="ir-sub">조건 · 대소 · 개수 · 새 기호</div>
+        </button>
       </div>
       <div class="ir-sec-label">⚡ 난이도</div>
       <div class="ir-grid3" style="margin-bottom:.85rem">
         <button class="ir-sel-btn" id="ir-btn-easy" onclick="irPickDiff('easy')"><span class="ir-icon">😊</span>쉬움</button>
         <button class="ir-sel-btn" id="ir-btn-medium" onclick="irPickDiff('medium')"><span class="ir-icon">🤔</span>보통</button>
         <button class="ir-sel-btn" id="ir-btn-hard" onclick="irPickDiff('hard')"><span class="ir-icon">🔥</span>어려움</button>
+        <button class="ir-sel-btn" id="ir-btn-vhard" onclick="irPickDiff('vhard')" style="display:none;word-break:keep-all"><span class="ir-icon">🏔️</span>아주 어려움</button>
       </div>
-      <div class="ir-sec-label">🎯 연산별로</div>
-      <div class="ir-grid2" style="margin-bottom:.85rem">
+      <div class="ir-sec-label" id="ir-ops-label">🎯 연산별로</div>
+      <div class="ir-grid2" id="ir-ops-grid" style="margin-bottom:.85rem">
         <button class="ir-sel-btn" id="ir-btn-addsub" onclick="irPickDiff('addsub')"><span class="ir-icon">➕</span>덧셈과 뺄셈</button>
         <button class="ir-sel-btn" id="ir-btn-muldiv" onclick="irPickDiff('muldiv')"><span class="ir-icon">✖️</span>곱셈과 나눗셈</button>
         <button class="ir-sel-btn" id="ir-btn-mix" onclick="irPickDiff('mix')"><span class="ir-icon">🔀</span>혼합연산</button>
@@ -16137,6 +16147,32 @@ const irTIPS = {
   rat_hard:'💡 괄호 먼저 → × ÷ 우선 → 통분 → + −  /  연속 × ÷는 왼→오  /  4분수: ÷와 × 각각 계산 후 통분!'
 };
 
+Object.assign(irCONCEPTS,{
+  abs_medium:{title:'절댓값 (보통)',rules:[
+    '절댓값 = 수직선에서 0을 나타내는 점까지의 거리 (0 또는 양수)',
+    '양수의 절댓값은 그대로, 음수의 절댓값은 부호를 뗀 수: a&lt;0이면 |a|=−a',
+    '절댓값이 k(k&gt;0)인 수는 k와 −k, 2개',
+    '|A|+|B|=0이면 A=0, B=0 (절댓값은 음수가 될 수 없으니까)',
+    '두 점으로부터 같은 거리에 있는 점은 두 점의 한가운데']},
+  abs_hard:{title:'절댓값 (어려움)',rules:[
+    '조건은 하나씩: 부호 먼저 정하고, 그다음 절댓값',
+    '|a|=p, |b|=q이면 a, b가 각각 두 가지 → 네 경우를 모두 따져 본다',
+    '음수끼리는 절댓값이 큰 수가 더 작다',
+    '범위 문제는 수직선에 경계를 표시하고, 경계가 들어가는지(이상·이하) 빠지는지(초과·미만) 확인',
+    '새 기호는 정의대로, 괄호 안부터']},
+  abs_vhard:{title:'절댓값 (아주 어려움)',rules:[
+    '조건을 수직선 위에 하나씩 그려 본다',
+    '절댓값이 같은 두 수는 0을 가운데 두고 양쪽에 같은 거리',
+    '개수 → 범위: 개수에 맞는 정수를 먼저 쓰고, 경계가 어디까지 움직일 수 있는지 본다',
+    '순서쌍 개수: 한 수를 정하고 나머지를 세어 모두 더한다 (0일 때 주의)',
+    '곱이 정해지면, 곱해서 그 수가 되는 경우를 모두 나눠 본다']}
+});
+Object.assign(irTIPS,{
+  abs_medium:'💡 절댓값은 0까지의 거리  /  음수의 절댓값은 부호를 뗀 수  /  절댓값이 k인 수는 k와 −k',
+  abs_hard:'💡 부호 먼저, 절댓값 다음  /  가능한 경우를 모두 써 보기  /  경계가 들어가는지 확인',
+  abs_vhard:'💡 조건을 수직선에 하나씩 그리기  /  거꾸로 생각하기  /  0인 경우를 빠뜨리지 않기'
+});
+
 // ── 정수 문제 생성 ──────────────────────────────────────
 // 보통·어려움: 음수가 하나도 없는 문제(초등 계산)는 다시 뽑는다. 쉬움은 irGenIntRaw 안에서 거른다
 function irGenInt(diff){
@@ -16657,15 +16693,243 @@ function irGenOp1(mode,kind){
   return{type:mode,question:irOpExpr(tree,mode)+' = ?',answer:ca,choices,steps};
 }
 
+// ── 절댓값 게임: 보통·어려움·아주 어려움 (쎈·우공비·일품·블랙라벨·에이급 유형, 2026-12-31) ──
+const irAN=v=>v<0?'−'+(-v):String(v);
+const irALT='&lt;', irAGT='&gt;';
+const irAEul=n=>/[013678]$/.test(String(n))?'을':'를';
+const irAPick=a=>a[Math.floor(Math.random()*a.length)];
+const irAShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+// 분수·소수·정수 하나: v=값, h=문제용 HTML, s=보기용 문자열
+function irANum(n,d,dec){
+  if(dec) return {v:n,h:irAN(n),s:irAN(n)};
+  const f=irSimp(n,d);
+  return {v:f.n/f.d,h:irFh(f.n,f.d),s:f.d===1?irAN(f.n):(f.n<0?'−':'')+Math.abs(f.n)+'/'+f.d};
+}
+function irAQ(text,ans,wrongs,meta){
+  ans=String(ans); const seen=new Set([ans]),ch=[ans];
+  for(let w of wrongs){ if(ch.length>=4)break; if(w==null)continue; w=String(w); if(seen.has(w)||(/개$/.test(w)&&!(parseInt(w)>0)))continue; seen.add(w); ch.push(w); }
+  if(ch.length<4) return null;
+  return {type:'abs',question:`<div class="ir-abs-q">${text}</div>`,answer:ans,choices:irAShuf(ch),steps:[],meta};
+}
+// 수직선 위 비분수(정수가 아니고 x.5도 아닌) 분수 하나
+function irAFrac(lo,hi){ let n,d; do{ d=irAPick([3,4,5]); n=irRi(lo*d,hi*d); }while(n%d===0||2*Math.abs(n%d)===d||irGcd(n,d)!==1); return {n,d}; }
+
+// ── 보통 ──
+function irAm1(){ // 같은 거리에 있는 점 (쎈 06)
+  const m=irRnz(-6,6),d=irRi(2,8),a=m-d,b=m+d,sm=Math.random()<.5,ans=sm?a:b;
+  return irAQ(`수직선에서 두 수 a, b (a ${irALT} b)를 나타내는 두 점 사이의 거리는 ${2*d}이고, 두 점으로부터 같은 거리에 있는 점이 나타내는 수는 ${irAN(m)}이다. ${sm?'a':'b'}의 값은?`,
+    irAN(ans),[irAN(sm?b:a),irAN(sm?m-2*d:m+2*d),irAN(-ans),irAN(sm?-d:d),irAN(ans+1)],{t:'m1',m,d,sm});
+}
+function irAm2(){ // 절댓값이 같고 부호가 반대인 두 수 (쎈 08)
+  const k=irRi(2,12);
+  if(Math.random()<.5){ const big=Math.random()<.5;
+    return irAQ(`절댓값이 같고 부호가 반대인 두 수를 수직선 위에 나타낸 두 점 사이의 거리가 ${2*k}일 때, 두 수 중 ${big?'큰':'작은'} 수는?`,
+      irAN(big?k:-k),[irAN(big?-k:k),irAN(big?2*k:-2*k),irAN(big?-2*k:2*k),irAN(big?k+2:-k-2)],{t:'m2',k,big}); }
+  return irAQ(`두 수 a, b의 절댓값이 같고, a가 b보다 ${2*k}만큼 크다. a의 값은?`,irAN(k),[irAN(-k),irAN(2*k),irAN(-2*k),irAN(k+1)],{t:'m2b',k});
+}
+function irAm3(){ // 절댓값의 대소 (쎈 10)
+  const pool=[]; const used=new Set();
+  while(pool.length<4){
+    const r=Math.random(); let x;
+    if(r<.4) x=irANum(irRnz(-9,9),1);
+    else if(r<.75){ const f=irAFrac(-5,5); x=irANum(f.n,f.d); }
+    else x=irANum((Math.random()<.5?-1:1)*irRi(1,49)/10,1,true);
+    const key=Math.abs(x.v).toFixed(4); if(used.has(key)||x.v===0||(x.s.indexOf('.')<0&&r>=.75)) continue;
+    used.add(key); pool.push(x);
+  }
+  const big=Math.random()<.5, srt=pool.slice().sort((p,q)=>Math.abs(p.v)-Math.abs(q.v)), ans=big?srt[3]:srt[0];
+  const q=big?irAPick(['절댓값이 가장 큰 수는?','수직선에서 원점으로부터 가장 멀리 떨어진 점이 나타내는 수는?']):irAPick(['절댓값이 가장 작은 수는?','수직선에서 원점에 가장 가까운 점이 나타내는 수는?']);
+  return irAQ('다음 중 '+q,ans.s,pool.filter(p=>p!==ans).map(p=>p.s),{t:'m3',vals:pool.map(p=>p.v),big,ansV:ans.v});
+}
+function irAm4(){ // 주어진 범위의 정수 개수 (쎈 11)
+  const t=irRi(0,3); let txt,ans,meta;
+  if(t===0){ const k=irRi(2,9); txt=`절댓값이 ${k} 이하인 정수의 개수는?`; ans=2*k+1; meta={t:'m4',lo:-1,hi:k,inc:true}; }
+  else if(t===1){ const k=irRi(2,9); txt=`절댓값이 ${k} 미만인 정수의 개수는?`; ans=2*k-1; meta={t:'m4',lo:-1,hi:k,inc:false}; }
+  else if(t===2){ const p=irRi(1,4),q=p+irRi(1,4); txt=`${p} ${irALT} |x| ≤ ${q}${irAEul(q)} 만족하는 정수 x의 개수는?`; ans=2*(q-p); meta={t:'m4r',p,q}; }
+  else { const f=irAFrac(1,7); txt=`절댓값이 ${irFh(f.n,f.d)} 이하인 정수의 개수는?`; ans=2*Math.floor(f.n/f.d)+1; meta={t:'m4f',v:f.n/f.d}; }
+  return irAQ(txt,ans+'개',[(ans-1)+'개',(ans+1)+'개',(ans-2)+'개',(ans+2)+'개'].filter(s=>parseInt(s)>0),meta);
+}
+function irATerm(A,B){ // 2a−2b 꼴로 쓰기
+  let s=''; [[A,'a'],[B,'b']].forEach(([c,v])=>{ if(!c)return; const m=Math.abs(c)===1?'':Math.abs(c); s+=(c<0?'−':(s?'+':''))+m+v; }); return s||'0';
+}
+function irAm5(){ // 부호를 판단해 절댓값 기호 없애기 (에이급 B24)
+  const conds=[[`a−b ${irALT} 0, a×b ${irALT} 0`,-1,1],[`a−b ${irAGT} 0, a×b ${irALT} 0`,1,-1],[`a ${irALT} 0 ${irALT} b`,-1,1],[`b ${irALT} 0 ${irALT} a`,1,-1]];
+  const [cd,sa,sb]=irAPick(conds), c1=irAPick([1,-1]),c2=irAPick([1,-1]),c3=irAPick([1,-1]);
+  const ex=`|a|${c1>0?'+':'−'}|b|${c2>0?'+':'−'}a${c3>0?'+':'−'}b`;
+  const f=(x,y)=>irATerm(x+c2,c1*y+c3);
+  return irAQ(`${cd}일 때, ${ex}를 간단히 하면?`,f(sa,sb),[f(-sa,sb),f(sa,-sb),f(-sa,-sb),irATerm(2,2),irATerm(-2,0),irATerm(0,2),'0'],{t:'m5',sa,sb,c1,c2,c3});
+}
+function irAm6(){ // 절댓값의 합이 0 (에이급 A26)
+  let x0,y0; do{ x0=irRnz(-9,9); y0=irRnz(-9,9); }while(Math.abs(x0)===Math.abs(y0));
+  const ins=(v,c)=>`|${v}${c>0?'−'+c:'+'+(-c)}|`, ask=irRi(0,1);
+  const ans=ask?x0+y0:x0*y0;
+  const w=ask?[x0-y0,-x0+y0,-x0-y0,ans+1]:[-ans,x0+y0,-(x0+y0),ans+1];
+  return irAQ(`${ins('x',x0)}+${ins('y',y0)}=0일 때, ${ask?'x+y':'x×y'}의 값은?`,irAN(ans),w.map(irAN),{t:'m6',x0,y0,ask});
+}
+
+// ── 어려움 ──
+function irAh5(){ // 조건을 모두 만족하는 정수 개수 (우공비·일품)
+  const L=Math.random()<.6?irAFrac(-6,-1):{n:irRi(-6,-2),d:1}, U=Math.random()<.6?irAFrac(1,6):{n:irRi(2,6),d:1}, k=irRi(1,3);
+  const lv=L.n/L.d, uv=U.n/U.d, lInc=Math.random()<.5, uInc=Math.random()<.5;
+  const lw=lInc?'보다 작지 않고':'보다 크고', uw=uInc?irAPick(['보다 크지 않으며',' 이하이며']):irAPick([' 미만이며','보다 작으며']);
+  let c=0; for(let x=Math.ceil(lv)-1;x<=Math.floor(uv)+1;x++){ if((lInc?x>=lv:x>lv)&&(uInc?x<=uv:x<uv)&&Math.abs(x)>=k) c++; }
+  if(c<2) return null;
+  return irAQ(`${irFh(L.n,L.d)}${lw} ${irFh(U.n,U.d)}${uw} 절댓값이 ${k} 이상인 정수의 개수는?`,c+'개',[(c+1)+'개',(c-1)+'개',(c+2)+'개',(c-2)+'개'],{t:'h5',lv,uv,lInc,uInc,k});
+}
+function irAh6(){ // 두 유리수 사이 정수 중 절댓값이 가장 큰 수 (일품)
+  const L=irAFrac(-6,-1),U=irAFrac(1,6),lv=L.n/L.d,uv=U.n/U.d,lo=Math.ceil(lv),hi=Math.floor(uv);
+  if(Math.abs(lo)===Math.abs(hi)) return null;
+  const ans=Math.abs(lo)>Math.abs(hi)?lo:hi;
+  return irAQ(`${irFh(L.n,L.d)}${irWa(Math.abs(L.n))} ${irFh(U.n,U.d)} 사이에 있는 정수 중 절댓값이 가장 큰 수는?`,irAN(ans),[irAN(ans===lo?hi:lo),irAN(ans===lo?lo-1:hi+1),irAN(-ans),irAN(ans===lo?-hi:-lo)],{t:'h6',lv,uv});
+}
+function irAh7(){ // 새 기호 (우공비·블랙라벨)
+  let xs; do{ xs=[irRnz(-9,9),irRnz(-9,9),irRnz(-9,9)]; }while(new Set(xs.map(Math.abs)).size<3);
+  const [x,y,z]=xs;
+  const defs=Math.random()<.5?[['▲','큰 수',(p,q)=>Math.max(p,q)],['☆','절댓값이 큰 수',(p,q)=>Math.abs(p)>Math.abs(q)?p:q]]
+                             :[['▲','절댓값이 큰 수',(p,q)=>Math.abs(p)>Math.abs(q)?p:q],['☆','절댓값이 작은 수',(p,q)=>Math.abs(p)<Math.abs(q)?p:q]];
+  const o=Math.random()<.5?[defs[0],defs[1]]:[defs[1],defs[0]];
+  const ans=o[1][2](o[0][2](x,y),z);
+  const P=v=>v<0?`(−${-v})`:String(v);
+  return irAQ(`서로 다른 두 수 a, b에 대하여<br>a${defs[0][0]}b = (a, b 중에서 ${defs[0][1]}),<br>a${defs[1][0]}b = (a, b 중에서 ${defs[1][1]})<br>라 하자. (${P(x)}${o[0][0]}${P(y)})${o[1][0]}${P(z)}의 값은?`,
+    irAN(ans),xs.filter(v=>v!==ans).concat([-ans,-x,-y,-z]).map(irAN),{t:'h7'});
+}
+function irAh8(){ // 절댓값이 주어진 두 수의 최대·최소 (우공비)
+  let p,q; do{ p=irRi(1,9); q=irRi(1,9); }while(p===q);
+  const op=Math.random()<.5?'+':'−', big=Math.random()<.5;
+  const vals=[p+q,p-q,-p+q,-p-q], ans=big?Math.max(...vals):Math.min(...vals);
+  return irAQ(`|a|=${p}, |b|=${q}일 때, a${op}b의 값 중 가장 ${big?'큰':'작은'} 값은?`,irAN(ans),vals.map(irAN).concat([irAN(-ans),irAN(ans+1)]),{t:'h8',p,q,op,big});
+}
+const IR_ABS_T=['|a|=a이면 a는 0 또는 양수이다.','a '+irALT+' 0이면 |a|=−a이다.','음수끼리는 절댓값이 큰 수가 더 작다.','절댓값이 가장 작은 수는 0이다.','절댓값이 3인 수는 3과 −3, 2개이다.','수직선에서 원점으로부터 멀리 떨어질수록 절댓값이 크다.','|a|=|b|이고 a, b가 모두 양수이면 a=b이다.'];
+const IR_ABS_F=['|a|=a이면 a는 양수이다.','|a|=|b|이면 a=b이다.','a '+irALT+' b이면 |a| '+irALT+' |b|이다.','음수의 절댓값은 음수이다.','절댓값이 2 이하인 정수는 4개이다.','|a| '+irAGT+' |b|이면 a '+irAGT+' b이다.','절댓값이 같은 두 수는 항상 부호가 반대이다.','양수끼리는 절댓값이 큰 수가 더 작다.'];
+function irAh9(){ // 성질 함정 (우공비·일품)
+  const ok=Math.random()<.5;
+  const [one,many]=ok?[IR_ABS_T,IR_ABS_F]:[IR_ABS_F,IR_ABS_T];
+  return irAQ(`다음 중 ${ok?'옳은':'옳지 <u>않은</u>'} 것은?`,irAPick(one),irAShuf(many),{t:'h9',ok});
+}
+function irAh10(){ // 부호와 절댓값으로 대소 (일품)
+  const cases=[[`a ${irALT} 0, b ${irALT} 0, |a| ${irAGT} |b|`,-5,-2],[`a ${irALT} 0, b ${irALT} 0, |a| ${irALT} |b|`,-2,-5],[`a ${irAGT} 0, b ${irALT} 0, |a| ${irALT} |b|`,2,-5],[`a ${irALT} 0, b ${irAGT} 0, |a| ${irAGT} |b|`,-5,2]];
+  const [cd,a,b]=irAPick(cases), items=[['a',a],['b',b],['−a',-a],['−b',-b]].sort((p,q)=>q[1]-p[1]);
+  const w=irRi(0,2), lbl=['가장 큰','두 번째로 큰','가장 작은'][w], ans=w===2?items[3][0]:items[w][0];
+  return irAQ(`${cd}일 때, 네 수 a, b, −a, −b 중 ${lbl} 수는?`,ans,['a','b','−a','−b'],{t:'h10',a,b,w});
+}
+function irAh11(){ // 절댓값이 가장 큰 수·작은 수로 식의 값 (일품·우공비)
+  let A,B; do{ A=irRnz(-9,9); B=irRnz(-3,3); }while(Math.abs(A)<=Math.abs(B)+2);
+  const mids=[]; const used=new Set([Math.abs(A),Math.abs(B)]);
+  while(mids.length<3){ const f=Math.random()<.5?irAFrac(-Math.abs(A)+1,Math.abs(A)-1):{n:irRnz(-Math.abs(A)+1,Math.abs(A)-1),d:1};
+    const v=Math.abs(f.n/f.d); if(v<=Math.abs(B)||v>=Math.abs(A)||used.has(v)) continue; used.add(v); mids.push(f); }
+  const list=irAShuf([{n:A,d:1},{n:B,d:1},...mids]).map(f=>irFh(f.n,f.d)).join(', &nbsp;');
+  const op=irRi(0,2), ex=['a+b','a−b','a×b'][op], ans=[A+B,A-B,A*B][op];
+  const w=[[A-B,-A-B,Math.abs(A)+Math.abs(B)],[A+B,B-A,Math.abs(A)-Math.abs(B)],[-A*B,A+B,Math.abs(A*B)]][op];
+  return irAQ(`다음 수 중 절댓값이 가장 큰 수를 a, 절댓값이 가장 작은 수를 b라 할 때, ${ex}의 값은?<br><span class="ir-abs-list">${list}</span>`,irAN(ans),w.concat([-ans,ans+1]).map(irAN),{t:'h11',A,B,op});
+}
+function irAh12(){ // 부호 조건 + 절댓값으로 수 정하기 (에이급 B13·A18, 블랙라벨 08)
+  const t=irRi(0,2);
+  if(t===0){ const n=irRi(2,12),k=irRi(1,9),neg=Math.random()<.5, a=neg?-n:n, ans=neg?n+k:-(n+k);
+    return irAQ(`b의 절댓값은 a의 절댓값보다 ${k}만큼 크고 a×b ${irALT} 0, a=${irAN(a)}이다. b의 값은?`,irAN(ans),[irAN(-ans),irAN(neg?n-k:-(n-k)),irAN(neg?-(n-k):n-k),irAN(neg?k:-k)],{t:'h12a',a,k}); }
+  if(t===1){ const n=irRi(2,9), ans=-n*(n+1)/2;
+    return irAQ(`두 정수 a, b는 |a| ${irAGT} |b|, a×b ${irALT} 0이다. b=${n}일 때, a의 값이 될 수 <u>없는</u> 음의 정수의 합은?`,irAN(ans),[irAN(-n*(n-1)/2),irAN(-(n+1)*(n+2)/2),irAN(-ans),irAN(-n)],{t:'h12b',n}); }
+  let p,q,s; do{ p=irRi(1,6); q=irRi(1,6); s=p+q+irRi(1,6); }while(p===q);
+  const ans=s-p-q;
+  return irAQ(`세 정수 a, b, c에 대하여 수직선에서 a를 나타내는 점은 0을 나타내는 점으로부터 ${p}만큼 떨어져 있고, |b|=|−${q}|, |a|+|b|+|c|=${s}이다. c가 양수일 때, c의 값은?`,irAN(ans),[irAN(-ans),irAN(s-p+q),irAN(s),irAN(p+q)],{t:'h12c',p,q,s});
+}
+function irAh13(){ // 사이에 있는 정수들의 절댓값의 합 (블랙라벨 10)
+  const m=irRi(2,11), fr=irAPick([1,2,3,4,6,7,8,9]), xv=-(m+fr/10), a=fr<5?-m:-(m+1);
+  const U=irAFrac(2,11), uv=U.n/U.d, b=Math.round(uv);
+  let s=0; for(let x=a+1;x<b;x++) s+=Math.abs(x);
+  const inc=s+Math.abs(a)+Math.abs(b);
+  return irAQ(`−${m}.${fr}에 가장 가까운 정수를 a, ${irFh(U.n,U.d)}에 가장 가까운 정수를 b라 할 때, 두 정수 a, b 사이에 있는 모든 정수의 절댓값의 합은?`,
+    String(s),[inc,s-Math.abs(b)+1,s+Math.abs(a),s+Math.abs(b),s-1].map(String),{t:'h13',xv,uv});
+}
+function irAh14(){ // 개수·거리에서 거꾸로 (블랙라벨 09·05)
+  if(Math.random()<.5){ const N=2*irRi(2,12)+1, ans=(N+1)/2;
+    return irAQ(`절댓값이 같은 서로 다른 두 정수 사이에 ${N}개의 정수가 있다. 이 두 정수 중 큰 수는?`,irAN(ans),[irAN((N-1)/2),irAN(N),irAN(-ans),irAN((N+3)/2)],{t:'h14a',N}); }
+  let p,q; do{ p=irRi(1,9); q=irRi(1,9); }while(p===q);
+  const far=Math.random()<.5, ans=far?p+q:Math.abs(p-q);
+  return irAQ(`두 정수 x, y에 대하여 |x|=${p}, |y|=${q}이다. 수직선에서 x, y를 나타내는 두 점 사이의 거리가 가장 ${far?'멀':'가까울'} 때의 거리는?`,String(ans),[p+q,Math.abs(p-q),2*Math.max(p,q),2*Math.min(p,q),ans+1].map(String),{t:'h14b',p,q,far});
+}
+
+// ── 아주 어려움 ──
+function irAv1(){ // 조건 여러 개로 순서 정하기 (블랙라벨 16·18, 일품)
+  const L=irAShuf(['a','b','c','d']), t=irRi(0,2); let txt,order,vars;
+  if(t===0){ const [A,B,C]=L, k=irRi(2,5), m=k+irRi(1,3);
+    txt=`서로 다른 세 정수 ${A}, ${B}, ${C}가 다음 조건을 모두 만족시킨다.<br>(가) ${B}는 음수이고, ${B}의 절댓값은 ${k}이다.<br>(나) ${C}는 −${m}보다 작다.<br>(다) 수직선 위에서 ${A}를 나타내는 점은 ${B}를 나타내는 점보다 0을 나타내는 점에 더 가깝다.<br>세 수의 대소 관계는?`; order=[C,B,A]; vars=3; }
+  else if(t===1){ const [A,B,C]=L, n=irRi(1,3);
+    txt=`세 수 ${A}, ${B}, ${C}에 대하여 ${A}, ${B}는 −${n}보다 작고 |${A}| ${irAGT} |${B}|이다. ${C}는 ${B}보다 원점에 가깝다. 세 수의 대소 관계는?`; order=[A,B,C]; vars=3; }
+  else { const [A,B,C,D]=L;
+    txt=`서로 다른 네 유리수 ${A}, ${B}, ${C}, ${D}가 다음 조건을 모두 만족시킨다.<br>(가) |${C}| ${irAGT} |${D}|<br>(나) ${C}는 음수이다.<br>(다) ${B}는 ${C}보다 작다.<br>(라) ${A}와 ${B}를 나타내는 점은 원점으로부터 거리가 같다.<br>작은 수부터 차례대로 나열한 것은?`; order=[B,C,D,A]; vars=4; }
+  const fmt=o=>vars===4?o.join(', '):o.join(' '+irALT+' ');
+  const perms=[]; const pm=(arr,acc)=>{ if(!arr.length){perms.push(acc);return;} arr.forEach((x,i)=>pm(arr.filter((_,j)=>j!==i),acc.concat(x))); }; pm(order,[]);
+  return irAQ(txt,fmt(order),irAShuf(perms.map(fmt)),{t:'v1',tt:t});
+}
+function irAv2(){ // 절댓값이 같은 두 수와 등분점 (우공비)
+  let k,n,s; do{ k=irRi(2,12); n=irRi(3,8); s=2*k/n; }while(!Number.isInteger(s));
+  const j=irRi(1,Math.min(3,n-1)), right=Math.random()<.5, ans=right?k-j*s:-k+j*s;
+  if(ans===0) return null;
+  return irAQ(`두 수 a, b의 절댓값이 같고 a ${irALT} b이다. 수직선에서 두 수를 나타내는 두 점 사이의 거리가 ${2*k}일 때, 두 점 사이를 ${n}등분하는 점 중 ${right?'오른쪽':'왼쪽'}에서 ${j}번째 점이 나타내는 수는?`,
+    irAN(ans),[irAN(right?k-(j+1)*s:-k+(j+1)*s),irAN(right?k-(j-1)*s:-k+(j-1)*s),irAN(-ans),irAN(ans+1),irAN(ans-1)],{t:'v2',k,n,j,right});
+}
+function irAv3(){ // 같은 거리의 점 역추적 (우공비)
+  const m=irRnz(-6,6),p=irRi(1,9); const y1=2*m-p,y2=2*m+p; if(y1===y2) return null;
+  const pr=(u,v)=>{const a=[u,v].sort((x,y)=>x-y);return irAN(a[0])+', '+irAN(a[1]);};
+  return irAQ(`두 수 x, y를 나타내는 두 점의 한가운데에 있는 점이 나타내는 수가 ${irAN(m)}이고 |x|=${p}일 때, y가 될 수 있는 수를 모두 고르면?`,
+    pr(y1,y2),[pr(m-p,m+p),pr(-y1,-y2),pr(2*m-2*p,2*m+2*p),pr(m-2*p,m+2*p),pr(y1+1,y2+1)],{t:'v3',m,p});
+}
+function irAv4(){ // 개수에서 범위 거꾸로 (일품)
+  const t=irRi(2,25), N=2*t+1, le=Math.random()<.5;
+  const f=(x,o1,y,o2,z)=>`${x} ${o1} A ${o2} ${z}`;
+  const c=[f(t,'≤',0,irALT,t+1),f(t,irALT,0,'≤',t+1),f(t-1,'≤',0,irALT,t),f(t,irALT,0,irALT,t+1),f(t-1,irALT,0,'≤',t)];
+  return irAQ(`양수 A에 대하여 절댓값이 A ${le?'이하':'미만'}인 정수가 ${N}개일 때, A의 값의 범위는?`,le?c[0]:c[1],le?[c[1],c[2],c[3]]:[c[0],c[4],c[3]],{t:'v4',N,le});
+}
+function irAv5(){ // 절댓값 조건을 만족하는 정수 순서쌍 개수 (블랙라벨 11·Step3-02, 쎈)
+  if(Math.random()<.5){ const n=irRi(2,7), ans=4*n;
+    return irAQ(`|a|+|b|=${n}${irAEul(n)} 만족시키는 두 정수 a, b를 (a, b)로 나타낼 때, (a, b)의 개수는?`,ans+'개',[(4*n-4)+'개',(2*n+2)+'개',(4*n+2)+'개',(ans-2)+'개',(ans+4)+'개'],{t:'v5a',n}); }
+  const p=irRi(0,3),q=p+irRi(1,3),r=irRi(1,3),s=r+irRi(1,3);
+  const M=[],Nn=[]; for(let x=-q;x<=q;x++){ if(Math.abs(x)>p&&Math.abs(x)<=q) M.push(x); } for(let x=-s;x<=s;x++){ if(Math.abs(x)>=r&&Math.abs(x)<s) Nn.push(x); }
+  let c=0; M.forEach(m=>Nn.forEach(n=>{ if(m<n) c++; }));
+  if(c<2) return null;
+  return irAQ(`두 정수 m, n이 다음 조건을 모두 만족시킬 때, (m, n)의 개수는?<br>(가) ${p} ${irALT} |m| ≤ ${q}, &nbsp;${r} ≤ |n| ${irALT} ${s}<br>(나) m ${irALT} n`,c+'개',[(c+2)+'개',(c-2)+'개',(M.length*Nn.length)+'개',(c+1)+'개',(c-1)+'개'],{t:'v5b',p,q,r,s});
+}
+function irAv6(){ // 절댓값의 비 + 거리·곱 (블랙라벨 13, 에이급 A11)
+  const k=irRi(2,4);
+  if(Math.random()<.5){ const mn=Math.random()<.5; let D; do{ D=irRi(2,12)*(k-1); }while(D>24);
+    const ans=mn?D:(k+1)*D/(k-1);
+    return irAQ(`두 유리수 a, b에 대하여 a의 절댓값은 b의 절댓값의 ${k}배이고, 두 수 a, b를 나타내는 두 점 사이의 거리가 ${D}일 때, |a|+|b|의 값이 될 수 있는 수 중에서 가장 ${mn?'작은':'큰'} 수는?`,
+      String(ans),[(k+1)*D/(k-1),D,2*D,D/2,(k-1)*D,D+k].filter(Number.isInteger).map(String),{t:'v6a',k,D,mn}); }
+  const t=irRi(1,4), pos=Math.random()<.5, P=(pos?1:-1)*k*t*t, X=pos?(k+1)*t:(k-1)*t, Y=pos?(k-1)*t:(k+1)*t;
+  const pr=v=>`${irAN(-v)}, ${v}`;
+  return irAQ(`두 정수 a, b에 대하여 a의 절댓값은 b의 절댓값의 ${k}배이고 a×b=${irAN(P)}일 때, a+b의 값이 될 수 있는 수를 모두 고르면?`,pr(X),[pr(Y),String(X),irAN(-X),pr(k*t),pr(X+1)],{t:'v6b',k,P});
+}
+function irAv7(){ // a×|a−b|=P (에이급 A10)
+  const P=irAPick([2,3,5,6,7,8,10,12]); const dv=[]; for(let d=1;d<=P;d++) if(P%d===0) dv.push(d);
+  if(Math.random()<.5){ const ans=2*dv.length;
+    return irAQ(`두 정수 a, b가 a×|a−b|=${P}${irAEul(P)} 만족시킬 때, (a, b)의 개수는?`,ans+'개',[dv.length+'개',(4*dv.length)+'개',(ans-2)+'개',(ans+2)+'개'],{t:'v7a',P}); }
+  return irAQ(`두 정수 a, b가 a×|a−b|=${P}${irAEul(P)} 만족시킬 때, b의 값이 될 수 있는 수 중에서 가장 큰 수는?`,String(P+1),[P,2*P,P-1,P+2].map(String),{t:'v7b',P});
+}
+
+const IR_ABS_GEN={medium:[irAm1,irAm2,irAm3,irAm4,irAm5,irAm6],hard:[irAh5,irAh6,irAh7,irAh8,irAh9,irAh10,irAh11,irAh12,irAh13,irAh14],vhard:[irAv1,irAv2,irAv3,irAv4,irAv5,irAv6,irAv7]};
+// 10문제: 유형이 고르게 섞이게 (유형 수보다 많으면 한 바퀴 더)
+function irGenAbsSet(diff){
+  const gs=IR_ABS_GEN[diff]; let deck=[];
+  while(deck.length<10) deck=deck.concat(irAShuf(gs.map((_,i)=>i)));
+  return deck.slice(0,10).map(i=>{ let q=null,g=0; while(!q&&g++<200) q=gs[i](); return q; });
+}
+
 // ── 메뉴 ──────────────────────────────────────────────
 function irPickMode(m){
   irS.mode=m;
-  ['int','rat'].forEach(k=>document.getElementById('ir-btn-'+k).classList.toggle('active',k===m));
+  ['int','rat','abs'].forEach(k=>document.getElementById('ir-btn-'+k).classList.toggle('active',k===m));
+  // 절댓값: 쉬움·연산별 없음, 아주 어려움 있음
+  const ab=m==='abs';
+  document.getElementById('ir-btn-easy').style.display=ab?'none':'';
+  document.getElementById('ir-btn-vhard').style.display=ab?'':'none';
+  document.getElementById('ir-ops-label').style.display=ab?'none':'';
+  document.getElementById('ir-ops-grid').style.display=ab?'none':'';
+  if(ab?(irS.diff==='easy'||IR_OPK.includes(irS.diff)):irS.diff==='vhard') irPickDiff(null);
   irUpdateConceptPreview(); irUpdateStartBtn();
 }
 function irPickDiff(d){
   irS.diff=d;
-  ['easy','medium','hard',...IR_OPK].forEach(k=>document.getElementById('ir-btn-'+k).classList.toggle('active',k===d));
+  ['easy','medium','hard','vhard',...IR_OPK].forEach(k=>document.getElementById('ir-btn-'+k).classList.toggle('active',k===d));
   irUpdateConceptPreview(); irUpdateStartBtn();
 }
 // 제한 시간: 이 기기에 기억(기본 60초). 0 = 제한 없음(시간 보너스 없음)
@@ -16700,7 +16964,7 @@ function irUpdateConceptPreview(){
 
 // ── 게임 시작 ──────────────────────────────────────────
 function irStartGame(){
-  irS.qs=Array.from({length:10},()=>IR_OPK.includes(irS.diff)?irGenOp(irS.mode,irS.diff):irS.mode==='int'?irGenInt(irS.diff):irGenRat(irS.diff));
+  irS.qs=irS.mode==='abs'?irGenAbsSet(irS.diff):Array.from({length:10},()=>IR_OPK.includes(irS.diff)?irGenOp(irS.mode,irS.diff):irS.mode==='int'?irGenInt(irS.diff):irGenRat(irS.diff));
   clearTimeout(irS.nextTO);irS.cur=0;irS.score=0;irS.correct=0;irS.wrong=0;irS.streak=0;irS.mistakes=[];irPadReset();
   showScreen('ir-game');
   document.getElementById('ir-tip-card').innerHTML=irTIPS[irS.mode+'_'+irS.diff]||'';
@@ -16716,6 +16980,7 @@ function irLoadQ(){
   document.getElementById('ir-prog-fill').style.width=`${irS.cur/10*100}%`;
   document.getElementById('ir-score-badge').textContent=`⭐ ${irS.score}`;
   document.getElementById('ir-prob-expr').innerHTML=q.question;
+  document.getElementById('ir-prob-expr').classList.toggle('ir-prob-text',irS.mode==='abs');
   irPadReset(); // 문제마다 새 종이
   document.getElementById('ir-feedback').textContent='';
   document.getElementById('ir-feedback').className='ir-feedback';
@@ -16726,9 +16991,11 @@ function irLoadQ(){
   else sb.classList.remove('show');
 
   const grid=document.getElementById('ir-ans-grid');
+  grid.classList.toggle('ir-ans-text',irS.mode==='abs');
+  grid.classList.toggle('ir-ans-long',irS.mode==='abs'&&q.choices.some(c=>c.length>14));
   grid.innerHTML=q.choices.map((c,i)=>`
     <button class="ir-ans-btn" id="ir-ab${i}" onclick="irCheckAns(${i})">
-      ${irS.mode==='rat'?irFhFromStr(c):irMinus(c)}
+      ${irS.mode==='rat'||irS.mode==='abs'?irFhFromStr(c):irMinus(c)}
     </button>`).join('');
 
   clearInterval(irS.timerID);
