@@ -21750,7 +21750,15 @@ function renderNotebook(){
     root.querySelectorAll('*').forEach(function(el){
       if(el.hasAttribute('data-lm-bg') || el.closest('#lmPick') || el.namespaceURI.indexOf('svg')>=0) return;
       var cs = getComputedStyle(el), bi = cs.backgroundImage;
-      if(!bi || bi==='none' || bi.indexOf('gradient')<0) return;
+      if(!bi || bi==='none' || bi.indexOf('gradient')<0){
+        // 다크 화면용 반투명 검은 상자(rgba(0,0,0,.25) 등)는 흰 바탕 위에서 회색으로 보이므로 흰색으로 바꾼다. 진한 가림막(.5 이상)은 그대로
+        var k = rgbOf(cs.backgroundColor);
+        if(k && Math.max(k.r,k.g,k.b)<60 && k.a>=.1 && k.a<.5){
+          el.setAttribute('data-lm-bg', JSON.stringify({i:el.style.backgroundImage||'', c:el.style.backgroundColor||''}));
+          el.style.setProperty('background-color','#ffffff','important');
+        }
+        return;
+      }
       var stops = bi.match(/rgba?\([^)]+\)/g) || []; if(!stops.length) return;
       var allDark = stops.every(function(t){ var s = rgbOf(t); return s && s.a>.8 && lumOf(s)<.08; });
       if(!allDark) return;
