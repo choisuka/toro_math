@@ -16200,7 +16200,7 @@ function irGenIntRaw(diff){
         `② ${irAsLine(irF1(a*b),irF1(c),'−','int')}`
       ];
     }else if(t===2){
-      const x=irRi(-4,4),b=irRi(-6,6),a=irRi(-6,6),c=irRnz(-3,3);
+      const x=-irRi(1,4),b=irRi(-6,6),a=irRi(-6,6),c=irRnz(-3,3);
       const inner=b-x, mid=a+inner;
       answer=c*mid;
       question=`${irWrapNum(c)} × [${a} + {${b} − (${x})}] = ?`;
@@ -16209,7 +16209,7 @@ function irGenIntRaw(diff){
         `① 소괄호(): ${irWrapNum(x)} = ${x}`,
         `② 중괄호{}: ${irAsLine(irF1(b),irF1(x),'−','int')}`,
         `③ 대괄호[]: ${irAsLine(irF1(a),irF1(inner),'+','int')}`,
-        `④ 곱셈: ${irWrapNum(c)} × ${mid} = <strong>${answer}</strong>`
+        `④ 곱셈: ${irWrapNum(c)} × ${irWrapNum(mid)} = <strong>${answer}</strong>`
       ];
     }else if(t===3){
       const a=irRi(-10,10),b=irRnz(-5,5),c=irRnz(-5,5),d=irRi(-8,8);
