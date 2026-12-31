@@ -696,6 +696,9 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
 #ir-menu .ir-sel-btn.active{border-color:#3b6fd8;background:#e3ecfc;color:#1d4fa8;box-shadow:0 0 0 3px rgba(59,111,216,.15)}
 #ir-menu .ir-sel-btn .ir-sub{color:#64748b}
 #ir-menu .ir-pt-entry{background:#fff7d6;border-color:#e0a800;color:#6b4e00}
+#ir-menu .ir-19-entry{background:#efeaff;border-color:#8b6cff;color:#3b2f8a}
+#ir-19-ov{position:fixed;inset:0;z-index:9999;background:#fbf8ff}
+#ir-19-ov iframe{width:100%;height:100%;border:0;display:block}
 #ir-menu .ir-pt-entry span{color:#8a6d00}
 #ir-menu .ir-start-btn{background:#3b6fd8;box-shadow:0 4px 14px rgba(59,111,216,.3)}
 #ir-menu .ir-start-btn:disabled{background:#cbd5e1;color:#fff;box-shadow:none}
@@ -1352,6 +1355,7 @@ body.lm-pick-on .screen.active{padding-bottom:64px}
     </div>
     <div class="ir-card">
       <button class="ir-pt-entry" onclick="irPtOpen()">🧩 원리 훈련<span>게임 전에 규칙 익히기 · 7단계 × 10문제</span></button>
+      <button class="ir-pt-entry ir-19-entry" onclick="ir19Open()">✖️ 19단 외우기<span>인도식 꿀팁 4개 → 11단~19단 게임 · 계산이 빨라지고 실수가 줄어요</span></button>
       <div class="ir-sec-label">📚 학습 유형</div>
       <div class="ir-grid2" style="margin-bottom:.85rem">
         <button class="ir-sel-btn" id="ir-btn-int" onclick="irPickMode('int')">
@@ -17042,6 +17046,9 @@ function irPtNext(){ irPt.qi++; if(irPt.qi<IR_PT_N) return irPtLoad();
   const last=irPt.st===IR_PT.length-1;
   document.getElementById('pt-box').innerHTML=`<div class="pt-end"><h3>${IR_PT[irPt.st].name} 끝!</h3><p>${IR_PT_N}문제 중 <b>${okN}</b>문제 맞힘</p>
   <button class="pt-next" onclick="irPtGo(${irPt.st})">🔄 한 번 더</button> ${last?`<button class="pt-next" onclick="goBack()">🎮 계산 게임으로</button>`:`<button class="pt-next" onclick="irPtGo(${irPt.st+1})">다음 단계 →</button>`}</div>`; }
+function ir19Open(){ if(document.getElementById('ir-19-ov')) return; const ov=document.createElement('div'); ov.id='ir-19-ov'; ov.innerHTML='<iframe src="game_19dan/index.html" title="19단 외우기"></iframe>'; document.body.appendChild(ov); document.body.style.overflow='hidden'; }
+function ir19Close(){ const ov=document.getElementById('ir-19-ov'); if(ov) ov.remove(); document.body.style.overflow=''; }
+window.addEventListener('message',e=>{ if(e.data==='close19') ir19Close(); });
 function irPtOpen(){ clearTimeout(irPt.to); irPt.done=new Set(); irPt.score=0; showScreen('ir-pt'); irPtGo(0); window.scrollTo(0,0); }
 // 개념 공부: 게임 화면 아래에 있던 개념 상자·팁 문장을 그대로 모아 보여 준다 (정수는 새 카드 세 장을 앞에)
 function irStudyOpen(m){

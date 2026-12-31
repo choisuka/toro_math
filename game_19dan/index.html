@@ -1,0 +1,406 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19단 외우기</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#241d46;
+  --ink-2:#4d4478;
+  --violet:#6d4aff;
+  --violet-d:#4a2fd6;
+  --sky:#2ea8ff;
+  --mint:#12c48b;
+  --amber:#ffb020;
+  --rose:#ff5d8f;
+  --line:#ded8f4;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  padding:0 14px 44px;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:'Nanum Gothic',system-ui,-apple-system,sans-serif;
+  line-height:1.55;
+  background:
+    radial-gradient(circle at 12% 2%,#ffe6f1 0,rgba(255,230,241,0) 42%),
+    radial-gradient(circle at 90% 0%,#ddedff 0,rgba(221,237,255,0) 40%),
+    radial-gradient(circle at 50% 104%,#dcfff0 0,rgba(220,255,240,0) 48%),
+    linear-gradient(180deg,#fbf8ff 0%,#f3f7ff 55%,#eefbf7 100%);
+  -webkit-tap-highlight-color:transparent;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(109,74,255,.16) 1.4px,rgba(0,0,0,0) 1.6px);
+  background-size:20px 20px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,0) 100%);
+}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:18px 0 8px}
+h1{
+  font-family:'Jua','Nanum Gothic',sans-serif;
+  font-size:clamp(1.25rem,5.6vw,1.55rem);
+  text-align:center;margin:0 0 14px;color:var(--ink);
+  letter-spacing:-.01em;
+  text-shadow:0 2px 0 #fff,0 4px 0 rgba(109,74,255,.14);
+}
+.card{
+  position:relative;
+  background:#fff;
+  background-image:linear-gradient(90deg,#6d4aff,#2ea8ff 38%,#12c48b 72%,#ffb020);
+  background-repeat:no-repeat;background-size:100% 7px;
+  border:2px solid rgba(36,29,70,.08);
+  border-radius:26px;
+  padding:24px 16px 20px;
+  box-shadow:0 1px 0 #fff inset,0 10px 0 -3px rgba(36,29,70,.10),0 22px 36px -18px rgba(36,29,70,.45);
+  animation:fadeUp .35s ease both;
+  overflow:hidden;
+}
+.hud{display:flex;align-items:stretch;gap:6px;font-weight:800}
+.hud span{
+  flex:1 1 0;min-width:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:7px 4px;border-radius:12px;
+  font-size:.82rem;letter-spacing:.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-variant-numeric:tabular-nums;
+  background:#eef4ff;border:1.5px solid #d3e4ff;color:#1d5fbf;
+  box-shadow:0 1px 0 #fff inset;
+}
+.hud span:nth-child(2){background:#fff5e8;border-color:#ffdcb8;color:#b05c00}
+.hud span:nth-child(3){background:#eafff5;border-color:#bff0d9;color:#0a7d59}
+.timer{
+  position:relative;height:14px;border-radius:999px;overflow:hidden;
+  margin:12px 0 16px;background:#eceaf7;
+  box-shadow:inset 0 2px 4px rgba(36,29,70,.16),0 1px 0 #fff;
+}
+.timer>div{
+  height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#12c48b,#6d4aff 62%,#ff5d8f);
+  box-shadow:0 0 10px rgba(109,74,255,.55);
+  width:100%;transition:width .2s linear;
+}
+.timer::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0) 58%);
+}
+.q{
+  font-family:'Jua','Nanum Gothic',sans-serif;
+  font-size:1.22rem;line-height:1.45;
+  margin:0 0 12px;text-align:center;
+  color:var(--ink);word-break:keep-all;
+  animation:fadeUp .24s ease both;
+}
+.q small{
+  font-family:'Nanum Gothic',sans-serif;font-weight:700;
+  font-size:.72rem;color:var(--ink-2);line-height:1.5;
+}
+button{
+  font:inherit;
+  font-family:'Nanum Gothic',sans-serif;font-weight:800;
+  color:var(--ink);cursor:pointer;
+  background:#fff;
+  border:2.5px solid var(--line);
+  border-bottom-width:5px;
+  border-radius:16px;
+  padding:10px 14px;
+  transition:transform .08s ease,border-bottom-width .08s ease,background .14s ease,border-color .14s ease,box-shadow .14s ease;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+button:active:not(:disabled){transform:translateY(3px);border-bottom-width:2.5px}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible{outline:3px solid rgba(109,74,255,.5);outline-offset:2px}
+button.ok{
+  border-color:#0f9d6f;border-bottom-color:#0a7a56;
+  background:linear-gradient(180deg,#d8ffef,#a9f3d6);
+  color:#065f46;opacity:1;
+  animation:pop .3s ease both;
+}
+button.no{
+  border-color:#e5344f;border-bottom-color:#b81f38;
+  background:linear-gradient(180deg,#ffe2e8,#ffc2cd);
+  color:#8c1030;opacity:1;
+  animation:shake .3s ease both;
+}
+.ans{
+  display:flex;gap:8px;justify-content:center;align-items:center;
+  flex-wrap:wrap;margin:2px 0;
+  font-family:'Jua',sans-serif;font-size:1.4rem;color:var(--violet-d);
+}
+.ans input{
+  flex:1 1 108px;min-width:0;width:auto;max-width:172px;
+  -webkit-appearance:none;appearance:none;
+  font-family:'Jua',sans-serif;font-size:1.5rem;font-weight:400;
+  text-align:center;padding:9px 8px;
+  color:var(--ink);background:#fbfaff;
+  border:2.5px solid #d9d3f5;border-bottom-width:5px;border-radius:16px;
+  box-shadow:inset 0 3px 0 rgba(109,74,255,.05);
+  outline:none;
+  transition:border-color .14s ease,box-shadow .14s ease,background .14s ease;
+}
+.ans input:focus{
+  border-color:var(--violet);background:#fff;
+  box-shadow:0 0 0 4px rgba(109,74,255,.16);
+}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:2px 0}
+.row>button{flex:1 1 118px;min-width:0}
+.pickc{
+  display:flex;align-items:center;justify-content:center;
+  min-height:92px;padding:12px 8px;
+  font-family:'Jua',sans-serif;font-size:1.5rem;
+  border-radius:20px;
+  border:2.5px solid #cdc4ff;border-bottom-width:6px;
+  background:linear-gradient(180deg,#f8f5ff,#e9e3ff);
+  color:#3b2f8a;
+  box-shadow:0 8px 16px -10px rgba(59,47,138,.65);
+}
+.pickc:nth-child(2){
+  border-color:#ffd0de;
+  background:linear-gradient(180deg,#fff7fa,#ffe4ee);
+  color:#a01a4a;
+  box-shadow:0 8px 16px -10px rgba(160,26,74,.55);
+}
+.pickc:active:not(:disabled){transform:translateY(3px);border-bottom-width:3px}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.tools button{
+  font-size:.84rem;padding:7px 13px;border-radius:999px;
+  border-width:2px;border-bottom-width:4px;
+  background:#f6f3ff;border-color:#ded6ff;color:#3b2f8a;
+}
+.tools button:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px}
+.msg{
+  margin-top:14px;padding:12px 14px;border-radius:16px;
+  font-size:.94rem;font-weight:700;word-break:keep-all;
+  background:#eef6ff;border:2px solid #cfe6ff;border-left:6px solid var(--sky);
+  color:#14436e;
+  animation:slide .24s ease both;
+}
+.msg.good{background:#eafff5;border-color:#b8f0d8;border-left-color:var(--mint);color:#07694b}
+.msg.bad{background:#fff1f3;border-color:#ffccd4;border-left-color:#e5344f;color:#8c1030}
+.main{
+  display:block;width:100%;margin-top:14px;
+  padding:13px 14px;border-radius:18px;
+  font-family:'Jua',sans-serif;font-size:1.15rem;letter-spacing:.01em;
+  color:#fff;
+  background:linear-gradient(180deg,#9075ff,#6d4aff 52%,#5230dd);
+  border:2.5px solid #4325c9;border-bottom-width:6px;
+  text-shadow:0 1px 0 rgba(0,0,0,.22);
+  box-shadow:0 12px 22px -12px rgba(84,50,224,.95),inset 0 1px 0 rgba(255,255,255,.42);
+}
+.main:active:not(:disabled){transform:translateY(3px);border-bottom-width:3px}
+.main+.main{margin-top:10px}
+.fr{
+  display:inline-flex;flex-direction:column;align-items:center;
+  vertical-align:middle;line-height:1.05;margin:0 3px;font-size:.9em;
+}
+.fr>span:first-child{border-bottom:2.5px solid currentColor;padding:0 5px 1px}
+.fr>span:last-child{padding-top:1px}
+.num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:2.3em;margin:2px 2px;padding:2px 8px;
+  font-family:'Jua',sans-serif;font-size:1.2rem;
+  vertical-align:middle;
+  color:#8a4b00;background:#fff8e6;
+  border:2px solid #ffcf6b;border-bottom-width:4px;border-radius:10px;
+}
+.sent .num{border-bottom-style:dashed}
+.calc{
+  margin:14px auto 0;max-width:270px;
+  padding:10px;border-radius:18px;
+  background:linear-gradient(180deg,#2b2650,#1a1636);
+  border:2px solid #100e26;
+  box-shadow:0 10px 20px -12px rgba(28,24,56,.9),inset 0 1px 0 rgba(255,255,255,.14);
+  animation:fadeUp .22s ease both;
+}
+.calc .disp{
+  font-family:'Jua',sans-serif;font-size:1.12rem;
+  text-align:right;padding:8px 10px;min-height:2.2em;
+  word-break:break-all;border-radius:10px;
+  background:#c9ffd9;color:#0d3b21;
+  box-shadow:inset 0 3px 6px rgba(0,0,0,.3);
+}
+.calc .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.calc .keys button{
+  padding:9px 0;border-radius:10px;font-size:1rem;
+  color:#fff;background:#4a4478;border:1px solid #6b64a2;border-bottom-width:3px;
+  box-shadow:none;
+}
+.calc .keys button:active:not(:disabled){background:#615aa3;transform:translateY(2px);border-bottom-width:1px}
+.big{
+  font-size:3.4rem;line-height:1.1;
+  font-family:'Jua',sans-serif;text-align:center;
+  margin:2px 0 8px;
+  animation:bob 2.8s ease-in-out infinite;
+  filter:drop-shadow(0 6px 10px rgba(36,29,70,.18));
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.93)}65%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}22%{transform:translateX(-5px)}66%{transform:translateX(5px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media (max-width:380px){
+  .card{padding:22px 13px 18px;border-radius:22px}
+  .q{font-size:1.14rem}
+  .pickc{font-size:1.34rem;min-height:86px}
+  .hud span{font-size:.76rem;padding:6px 3px}
+  .big{font-size:3rem}
+}
+
+/* 19단 전용 — 비율 게임(젠스파크) 디자인에 맞춤 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.grid button{font-family:'Jua',sans-serif;font-size:1.25rem;padding:12px 0;line-height:1.25;background:linear-gradient(180deg,#fff,#f6f3ff)}
+.grid button small{display:block;font-size:.8rem;color:#b05c00}
+.grid button:disabled{opacity:.45;background:#f1eff7}
+.q{font-size:2.6rem;margin:10px 0 4px;color:var(--violet-d)}
+.inp{font-family:'Jua',sans-serif;font-size:2.1rem;text-align:center;min-height:1.6em;margin:0 auto 12px;width:62%;border-radius:16px;background:#f6f3ff;border:2.5px solid var(--line);color:var(--ink)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{font-family:'Jua',sans-serif;font-size:1.45rem;padding:11px 0}
+.pad .go{color:#fff;background:linear-gradient(180deg,#9075ff,#6d4aff 52%,#5230dd);border-color:#4325c9;text-shadow:0 1px 0 rgba(0,0,0,.22)}
+.sub{width:100%;margin-top:10px}
+.p{text-align:center;word-break:keep-all;font-weight:700;color:var(--ink-2)}
+.big{color:var(--amber);text-shadow:0 2px 0 #b05c00}
+.toro-wrap{text-align:center;height:104px;margin:0 0 4px}
+#toro{height:100px;width:auto;animation:bob 2.8s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(80,60,120,.18))}
+#toro.pop{animation:pop .35s ease both}
+@media (prefers-reduced-motion:reduce){#toro{animation:none!important}}
+
+.back19{position:absolute;left:0;top:14px;font-size:.85rem;padding:6px 12px;border-radius:999px;border-width:2px;border-bottom-width:4px;background:#fff;color:#4d4478}
+.tip-step{font-size:.8rem;font-weight:800;color:#6d4aff;text-align:center;margin-bottom:4px}
+.tip-t{font-family:'Jua',sans-serif;font-size:1.3rem;text-align:center;margin:0 0 10px}
+.tip-b{font-size:1rem;line-height:1.8;word-break:keep-all;background:#f8f6ff;border:2px solid #e6e0ff;border-radius:16px;padding:12px 14px}
+.tip-b b{color:#4a2fd6}
+.tip-ex{font-family:'Jua',sans-serif;font-size:1.25rem;text-align:center;margin:10px 0;color:#241d46;line-height:1.7}
+.tip-ex em{font-style:normal;color:#e5344f}
+.tip-q{margin-top:14px;font-weight:800;text-align:center}
+.sq{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.sq span{background:#fff8e6;border:2px solid #ffcf6b;border-radius:10px;text-align:center;padding:6px 0;font-family:'Jua',sans-serif;font-size:1.05rem}
+.dots{text-align:center;margin-bottom:8px;letter-spacing:4px;color:#cfc7f5}
+.dots b{color:#6d4aff}
+</style></head><body>
+<div class="wrap"><button class="back19" onclick="back19()">← 나가기</button><h1 style="padding-top:30px">✖️ 인도식 19단</h1><div class="toro-wrap"><img id="toro" src="img/toro_basic.png" alt="토로"></div><div class="card" id="app"></div></div>
+<script>
+var TORO={basic:'toro_basic',correct:'toro_correct',cheer:'toro_cheer',combo:'toro_combo',hint:'toro_hint'};
+Object.keys(TORO).forEach(function(k){new Image().src='img/'+TORO[k]+'.png'});
+function setToro(k){var t=document.getElementById('toro');if(!t)return;t.src='img/'+TORO[k]+'.png';t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}
+
+var KEY='toro_19dan_v1',PASS_MISS=2;
+var app=document.getElementById('app'),S,D=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(D))}
+D.clear=D.clear||{};D.best=D.best||{};D.stars=D.stars||{};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(x,c,f){var b=el('button',c,x);b.onclick=f;return b}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function isOpen(d){return d===11||!!D.clear[d-1]}
+
+function back19(){if(window.parent!==window){window.parent.postMessage('close19','*')}else{location.href='../games.html'}}
+var TIPS=[
+ {t:'① 십의 자리부터 곱하기',b:'12단~19단의 수는 <b>10과 한 자리 수</b>로 나눌 수 있어.<br>13 = 10 + 3 이니까, 13×6은 <b>10×6</b>과 <b>3×6</b>을 더하면 돼.',
+  ex:'13×6 = 10×6 + 3×6<br>= 60 + 18 = <em>78</em>',q:'14×7 = 70 + ?',c:['28','21','35'],a:'28',w:'4×7 = 28 이야. 그래서 14×7 = 70 + 28 = 98'},
+ {t:'② 11~19끼리 곱하기 (인도식)',b:'13×14를 해 보자.<br>13×14 = 13×10 + 13×4<br>= 130 + 40 + 12<br>여기서 130 + 40 = <b>(13+4)×10</b> 이야.<br>그래서 <b>앞의 수에 뒤의 수의 일의 자리를 더하고 ×10</b>, 그 다음 <b>두 일의 자리를 곱해서 더하면</b> 끝!',
+  ex:'13×14 = (13+4)×10 + 3×4<br>= 170 + 12 = <em>182</em>',q:'12×15 = (12+5)×10 + 2×5 = ?',c:['180','170','190'],a:'180',w:'(12+5)×10 = 170, 2×5 = 10 이니까 170 + 10 = 180'},
+ {t:'③ 19와 18은 20에서 빼기',b:'19는 <b>20보다 1 작은 수</b>야.<br>그래서 19×7은 20×7을 먼저 하고, 7을 한 번 빼면 돼.<br>18은 20보다 2 작으니까 2번 빼.',
+  ex:'19×7 = 20×7 − 7<br>= 140 − 7 = <em>133</em>',q:'19×6 = 120 − ?',c:['6','1','19'],a:'6',w:'19×6 = 20×6 − 6 = 120 − 6 = 114'},
+ {t:'④ 같은 수끼리 곱한 9개는 통째로',b:'11×11부터 19×19까지 9개는 자주 나오니까 <b>노래처럼 통째로</b> 외워 두자.',
+  sq:1,q:'16×16 = ?',c:['256','236','266'],a:'256',w:'16×16 = 256 이야. ②번 방법으로 확인: (16+6)×10 + 6×6 = 220 + 36 = 256'}
+];
+var SQ=[[11,121],[12,144],[13,169],[14,196],[15,225],[16,256],[17,289],[18,324],[19,361]];
+function tips(i){
+  i=i||0;var T=TIPS[i];app.innerHTML='';setToro('basic');document.onkeydown=null;
+  var d=el('div','dots');d.innerHTML=TIPS.map(function(_,k){return k===i?'<b>●</b>':'●'}).join('');app.append(d);
+  app.append(el('div','tip-step','외우기 전에 꿀팁 '+(i+1)+' / '+TIPS.length));
+  app.append(el('div','tip-t',T.t));
+  var b=el('div','tip-b');b.innerHTML=T.b;app.append(b);
+  if(T.ex){var e=el('div','tip-ex');e.innerHTML=T.ex;app.append(e)}
+  if(T.sq){var g=el('div','sq');SQ.forEach(function(p){g.append(el('span',null,p[0]+'² = '+p[1]))});app.append(g)}
+  app.append(el('div','tip-q','확인: '+T.q));
+  var row=el('div','row'),msg=el('div','msg');msg.hidden=true;
+  shuffle(T.c.slice()).forEach(function(c){row.append(btn(c,'',function(){
+    if(c===T.a){this.className='ok';setToro('correct');msg.className='msg good';msg.textContent='맞아! '+T.w;msg.hidden=false;
+      row.querySelectorAll('button').forEach(function(x){x.disabled=true});nx.style.display=""}
+    else{this.className='no';this.disabled=true;setToro('cheer');msg.className='msg bad';msg.textContent='다시 생각해 봐. 위의 예시처럼 해 보자.';msg.hidden=false}
+  }))});
+  app.append(row,msg);
+  var nx=btn(i<TIPS.length-1?'다음 꿀팁 ▶':'🎮 19단 게임 시작','main',function(){i<TIPS.length-1?tips(i+1):menu()});nx.style.display="none";app.append(nx);
+  if(i>0)app.append(btn('◀ 이전','sub',function(){tips(i-1)}));
+}
+function menu(){
+  app.innerHTML='';setToro('basic');
+  app.append(el('p','p','단을 골라 봐. 틀린 게 '+PASS_MISS+'개 이하면 다음 단이 열려!'));
+  var g=el('div','grid');
+  for(var d=11;d<=19;d++)(function(d){
+    var b=el('button','dan');b.dataset.d=d;b.disabled=!isOpen(d);
+    b.innerHTML=(isOpen(d)?'':'🔒 ')+d+'단<small>'+(D.stars[d]?'★'.repeat(D.stars[d]):(isOpen(d)?'도전!':''))+'</small>';
+    b.onclick=function(){start([d])};g.append(b);
+  })(d);
+  app.append(g);
+  var cl=Object.keys(D.clear).map(Number);
+  var mix=btn('🔀 연 단 섞어서 (20문제)','main',function(){start(cl.length?cl:[11],true)});
+  app.append(mix);
+  app.append(btn('📖 꿀팁 다시 보기','sub',function(){tips(0)}));
+}
+function start(dans,mix){
+  var qs=[];
+  dans.forEach(function(d){for(var n=(d===11?10:1);n<=19;n++)qs.push([d,n])});
+  qs=shuffle(qs);if(mix)qs=qs.slice(0,20);
+  S={dans:dans,mix:!!mix,qs:qs,i:0,miss:0,hints:0,t0:Date.now(),combo:0};
+  render();
+}
+function hint(d,n){
+  var a=d-10;
+  if(n===10)return d+'×10 = '+d+'0';
+  if(n<10)return d+'×'+n+' = 10×'+n+' + '+a+'×'+n+' = '+(10*n)+' + '+(a*n)+' = ?';
+  var b=n-10;
+  return d+'×'+n+' = ('+d+'+'+b+')×10 + '+a+'×'+b+' = '+((d+b)*10)+' + '+(a*b)+' = ?';
+}
+function render(){
+  var Q=S.qs[S.i],d=Q[0],n=Q[1],val='',done=false,used=false;setToro('basic');
+  app.innerHTML='';
+  var h=el('div','hud');[(S.i+1)+' / '+S.qs.length,'❌ '+S.miss,'🔥 '+S.combo].forEach(function(t){h.append(el('span',null,t))});app.append(h);
+  app.append(el('div','q',d+' × '+n));
+  var box=el('div','inp','');app.append(box);
+  var pad=el('div','pad');app.append(pad);
+  var msg=el('div','msg');msg.hidden=true;app.append(msg);
+  var hb=btn('💡 힌트','sub hintbtn',function(){if(done)return;if(!used){used=true;S.hints++}setToro('hint');msg.hidden=false;msg.className='msg';msg.textContent=hint(d,n)});
+  app.append(hb);
+  function key(k){
+    if(done)return;
+    if(k==='⌫')val=val.slice(0,-1);else if(k==='확인'){if(val)check();return}else if(val.length<3)val+=k;
+    box.textContent=val;
+  }
+  ['1','2','3','4','5','6','7','8','9','⌫','0','확인'].forEach(function(k){var b=btn(k,k==='확인'?'go':'k',function(){key(k)});b.dataset.k=k;pad.append(b)});
+  document.onkeydown=function(e){if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('⌫');else if(e.key==='Enter')key('확인')};
+  function check(){
+    done=true;var ok=+val===d*n;msg.hidden=false;
+    if(ok){S.combo++;setToro(S.combo>=5?'combo':'correct');msg.className='msg good';msg.textContent='정답! '+d+'×'+n+' = '+(d*n)+(S.combo>=5?'  🔥'+S.combo+'연속!':'')}
+    else{S.miss++;S.combo=0;setToro('cheer');msg.className='msg bad';msg.textContent='정답은 '+(d*n)+'. '+hint(d,n).replace('?',d*n)}
+    pad.querySelectorAll('button').forEach(function(b){b.disabled=true});hb.disabled=true;
+    setTimeout(function(){if(S.i===S.qs.length-1)result();else{S.i++;render()}},ok?600:2200);
+  }
+}
+function result(){
+  document.onkeydown=null;
+  var sec=Math.round((Date.now()-S.t0)/1000),pass=S.miss<=PASS_MISS,d=S.dans[0],msgs=[];
+  app.innerHTML='';setToro(pass?'correct':'cheer');
+  if(!S.mix){
+    var st=S.miss===0&&S.hints===0?3:(pass?2:1);
+    if(pass){var first=!D.clear[d];D.clear[d]=true;if(first&&d<19)msgs.push('🔓 '+(d+1)+'단이 열렸어!')}
+    if(st>(D.stars[d]||0))D.stars[d]=st;
+    if(pass&&(!D.best[d]||sec<D.best[d])){D.best[d]=sec;msgs.push('⏱️ 최고 기록!')}
+    save();
+    app.append(el('div','big',pass?'★'.repeat(st):'💪'));
+    app.append(el('p','p',d+'단 · 틀린 문제 '+S.miss+'개 · 힌트 '+S.hints+'번 · '+sec+'초'));
+    app.append(el('p','p',pass?(msgs.join('  ')||'통과!'):'틀린 게 '+PASS_MISS+'개 이하면 통과야. 다시 해 볼까?'));
+  } else {
+    app.append(el('div','big','🔀'));
+    app.append(el('p','p',S.qs.length+'문제 중 '+(S.qs.length-S.miss)+'개 정답 · '+sec+'초'));
+  }
+  app.append(btn('다시 하기','main',function(){start(S.dans,S.mix)}),btn('단 고르기','sub',menu));
+}
+tips(0);
+</script></body></html>
