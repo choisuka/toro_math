@@ -16136,7 +16136,7 @@ const irTIPS = {
 // ── 정수 문제 생성 ──────────────────────────────────────
 // 보통·어려움: 음수가 하나도 없는 문제(초등 계산)는 다시 뽑는다. 쉬움은 irGenIntRaw 안에서 거른다
 function irGenInt(diff){
-  let q; do{ q=irGenIntRaw(diff); }while(diff!=='easy'&&!/−\d/.test(q.question));
+  let q; do{ q=irGenIntRaw(diff); }while((diff!=='easy'&&!/−\d/.test(q.question))||q.answer==='0'||Math.abs(+q.answer)>100);
   return q;
 }
 function irGenIntRaw(diff){
@@ -16145,14 +16145,14 @@ function irGenIntRaw(diff){
   if(diff==='easy'){
     // 초등 계산(양수+양수, 답이 양수인 양수−양수)과 답이 0인 문제는 내지 않는다
     let a,b,op;
-    do{ a=irRi(-20,20); b=irRi(-20,20); op=Math.random()<.5?'+':'-'; answer=op==='+'?a+b:a-b; }while(answer===0||(a>=0&&b>=0&&(op==='+'||answer>0)));
+    do{ a=irRnz(-20,20); b=irRnz(-20,20); op=Math.random()<.5?'+':'-'; answer=op==='+'?a+b:a-b; }while(answer===0||(a>=0&&b>=0&&(op==='+'||answer>0)));
     question = `${irWrapNum(a)} ${op} ${irWrapNum(b)} = ?`;
     irAsChain(irO(op==='+'?'+':'−',irN(irF1(a)),irN(irF1(b))),'int',steps);
 
   }else if(diff==='medium'){
     const t=irRi(0,2);
     if(t===0){
-      const a=irRnz(-12,12),b=irRnz(-12,12);
+      const a=irRnz(-9,9),b=irRnz(-9,9);
       answer=a*b; question=`${irWrapNum(a)} × ${irWrapNum(b)} = ?`;
       const same=(a>0&&b>0)||(a<0&&b<0);
       steps=[
@@ -16162,7 +16162,7 @@ function irGenIntRaw(diff){
         `정답: <strong>${answer}</strong>`
       ];
     }else if(t===1){
-      const b=irRnz(-10,10),r=irRnz(-10,10); const a=b*r;
+      const b=irRnz(-9,9),r=irRnz(-9,9); const a=b*r;
       answer=r; question=`${irWrapNum(a)} ÷ ${irWrapNum(b)} = ?`;
       const same=(a>0&&b>0)||(a<0&&b<0);
       steps=[
@@ -16172,7 +16172,7 @@ function irGenIntRaw(diff){
         `정답: <strong>${answer}</strong>`
       ];
     }else{
-      const a=irRi(-10,10),b=irRnz(-6,6),c=irRnz(-6,6);
+      const a=irRnz(-10,10),b=irRnz(-6,6),c=irRnz(-6,6);
       answer=a+b*c; question=`${irWrapNum(a)} + ${irWrapNum(b)} × ${irWrapNum(c)} = ?`;
       steps=[
         '연산 순서: 곱셈(×)을 덧셈(+)보다 먼저!',
@@ -16184,7 +16184,7 @@ function irGenIntRaw(diff){
   }else{
     const t=Math.floor(Math.random()*5);
     if(t===0){
-      const a=irRi(-10,10),b=irRi(-10,10),c=irRnz(-6,6);
+      const a=irRnz(-10,10),b=irRnz(-10,10),c=irRnz(-6,6);
       answer=(a+b)*c; question=`(${a} + ${irWrapNum(b)}) × ${irWrapNum(c)} = ?`;
       steps=[
         '소괄호 안을 먼저 계산!',
@@ -16192,7 +16192,7 @@ function irGenIntRaw(diff){
         `② 곱셈: ${irWrapNum(a+b)} × ${irWrapNum(c)} = <strong>${answer}</strong>`
       ];
     }else if(t===1){
-      const a=irRnz(-8,8),b=irRnz(-8,8),c=irRi(-10,10);
+      const a=irRnz(-8,8),b=irRnz(-8,8),c=irRnz(-10,10);
       answer=a*b-c; question=`${irWrapNum(a)} × ${irWrapNum(b)} − ${irWrapNum(c)} = ?`;
       steps=[
         '연산 순서: 곱셈(×) 먼저, 그 다음 뺄셈',
@@ -16200,7 +16200,7 @@ function irGenIntRaw(diff){
         `② ${irAsLine(irF1(a*b),irF1(c),'−','int')}`
       ];
     }else if(t===2){
-      const x=-irRi(1,4),b=irRi(-6,6),a=irRi(-6,6),c=irRnz(-3,3);
+      const x=-irRi(1,4),b=irRnz(-6,6),a=irRnz(-6,6),c=irRnz(-3,3);
       const inner=b-x, mid=a+inner;
       answer=c*mid;
       question=`${irWrapNum(c)} × [${a} + {${b} − (${x})}] = ?`;
@@ -16212,7 +16212,7 @@ function irGenIntRaw(diff){
         `④ 곱셈: ${irWrapNum(c)} × ${irWrapNum(mid)} = <strong>${answer}</strong>`
       ];
     }else if(t===3){
-      const a=irRi(-10,10),b=irRnz(-5,5),c=irRnz(-5,5),d=irRi(-8,8);
+      const a=irRnz(-10,10),b=irRnz(-5,5),c=irRnz(-5,5),d=irRnz(-8,8);
       const bc=b*c;
       answer=a+bc-d;
       question=`${irWrapNum(a)} + ${irWrapNum(b)} × ${irWrapNum(c)} − ${irWrapNum(d)} = ?`;
@@ -16224,7 +16224,7 @@ function irGenIntRaw(diff){
       ];
     }else{
       const dv=irRnz(-4,4), cv=dv*irRnz(-3,3);
-      const a=irRnz(-5,5), b=irRnz(-5,5), e=irRi(-8,8);
+      const a=irRnz(-5,5), b=irRnz(-5,5), e=irRnz(-8,8);
       const mult=a*b, div=cv/dv;
       answer=mult+div-e;
       question=`${irWrapNum(a)} × ${irWrapNum(b)} + ${irWrapNum(cv)} ÷ ${irWrapNum(dv)} − ${irWrapNum(e)} = ?`;
@@ -16307,7 +16307,7 @@ function irAsChain(tree,mode,out){
 }
 function irStepAS(a,b,op,res){ return irAsLine(a,b,op,'rat'); }
 function irGenRat(diff){
-  let q; do{ q=irGenRat1(diff); }while(!q);
+  let q; do{ q=irGenRat1(diff); }while(!q||+(String(q.answer).split('/')[1]||1)>36);
   return q;
 }
 function irGenRat1(diff){
@@ -16636,8 +16636,8 @@ function irGenOp1(mode,kind){
   const tree=mk();
   const ansF=irOpVal(tree);
   if(!ansF||ansF.n===0||!irOpHasNeg(tree)||irOpDepth(tree)>3||irOpParZero(tree)) return null;
-  if(mode==='int'){ if(!irOpAllInt(tree)||Math.abs(ansF.n)>300||irOpBig(tree,{n:300,d:1})) return null; }
-  else{ if(ansF.d===1&&Math.random()<.7) return null; if(irOpBig(tree,{n:60,d:72})||Math.abs(ansF.n)>60||ansF.d>72) return null; }
+  if(mode==='int'){ if(!irOpAllInt(tree)||Math.abs(ansF.n)>100||irOpBig(tree,{n:100,d:1})) return null; }
+  else{ if(ansF.d===1&&Math.random()<.7) return null; if(irOpBig(tree,{n:60,d:36})||Math.abs(ansF.n)>60||ansF.d>36) return null; }
   const steps=[guide];
   if(kind==='addsub') irAsChain(tree,mode,steps); else irOpSteps(tree,mode,steps);
   if(kind!=='addsub'&&steps.length>2) steps.splice(1,steps.length-1,...steps.slice(1).map((s,i)=>`${'①②③④⑤⑥⑦⑧'[i]} ${s}`));
