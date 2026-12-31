@@ -21644,6 +21644,9 @@ function renderNotebook(){
   function pref(){ try{ var v = localStorage.getItem(KEY); return (v==='dark'||v==='lm-a'||v==='lm-b') ? v : 'dark'; }catch(e){ return 'dark'; } }
   // 허브·선택 화면은 원래 모습 그대로 두고, 카드를 눌러 열린 카드 화면에서만 적용한다
   function inScope(name){ return name==='fm-problems' || name==='fm-scroll' || name==='fm-drawer' || name==='cardviewer'; }
+  // 중1 대수 화면은 고르지 않고 항상 흰 바탕(전체 배경까지). 카드 화면은 어느 목록에서 열었는지(CS.from)로 가린다
+  var M1 = ['func-hub','func-why','factmult','fm-concept','fm-talkhub','fm-scroll','fm-problems','fm-drawer','fm-quiz','fm-report','gc-clue','prime-hub','ir-study','ir-study-view','ir-absconcept','equation-hub','eq-cards-list','eq-identity-hub','eq-meaning-list','eq-meaning-prop','eq-concept','eq-havruta'];
+  function isM1(name){ if(name==='cardviewer') return typeof CS!=='undefined' && M1.indexOf(CS.from)>=0; return M1.indexOf(name)>=0; }
   function wrapPanel(id){
     var sc = document.getElementById(id); if(!sc || sc.querySelector('.lm-panel')) return;
     var nav = sc.querySelector('.nav-bar'); if(!nav) return;
@@ -21784,6 +21787,10 @@ function renderNotebook(){
   window.lmApply = lighten;
   window.lmChoose = function(m){ try{ localStorage.setItem(KEY, m); }catch(e){} setMode(m); };
   window.lmOnScreen = function(name){
+    if(isM1(name)){
+      document.getElementById('lmPick').classList.remove('show'); document.body.classList.remove('lm-pick-on');
+      setMode('lm-b'); return;
+    }
     var on = inScope(name);
     document.getElementById('lmPick').classList.toggle('show', on);
     document.body.classList.toggle('lm-pick-on', on);
